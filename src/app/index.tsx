@@ -5,6 +5,8 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AccountButton } from '@/components/auth/account-button';
+import { useProfile } from '@/components/auth/profile-provider';
 import { useIntro } from '@/components/brand/intro-state';
 import { useLandedStyle, useRevealStyle, useSplash } from '@/components/brand/splash-state';
 import { DiceButton } from '@/components/hub/dice-button';
@@ -32,6 +34,7 @@ function surprise() {
 export default function Hub() {
   const insets = useSafeAreaInsets();
   const { seen } = useIntro();
+  const { name } = useProfile();
   const { registerTitle } = useSplash();
   const title = useRef<ComponentRef<typeof View>>(null);
   const landed = useLandedStyle();
@@ -47,19 +50,25 @@ export default function Hub() {
   }, [registerTitle]);
 
   if (!seen) return <Redirect href="/intro" />;
+  if (!name) return <Redirect href="/welcome" />;
 
   return (
     <View style={styles.flex}>
       <Screen>
         <View style={styles.header}>
-          <Animated.View ref={title} collapsable={false} style={landed}>
-            <T variant="hero" accessibilityRole="header">
-              Reel
-              <T variant="hero" tone="accent">
-                Riot
+          <View style={styles.titleRow}>
+            <Animated.View ref={title} collapsable={false} style={landed}>
+              <T variant="hero" accessibilityRole="header">
+                Reel
+                <T variant="hero" tone="accent">
+                  Riot
+                </T>
               </T>
-            </T>
-          </Animated.View>
+            </Animated.View>
+            <Reveal order={0}>
+              <AccountButton />
+            </Reveal>
+          </View>
           <Reveal order={0}>
             <T variant="body" tone="dim">
               Telugu movie party games. Pick one, pass the phone.
@@ -148,6 +157,7 @@ function GameCard({ game, tint, tilt, wide }: { game: GameInfo; tint: string; ti
 
 const styles = StyleSheet.create({
   header: { gap: space.xs, paddingTop: space.xxl },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   fabSpace: { height: 80 },
   fabWrap: { position: 'absolute', right: space.xl },
   section: { gap: space.md, marginTop: space.sm },

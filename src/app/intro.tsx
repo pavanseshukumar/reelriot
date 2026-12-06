@@ -70,7 +70,7 @@ export default function Intro() {
 
   const finish = () => {
     markSeen();
-    router.replace('/');
+    router.replace('/welcome');
   };
 
   const next = () => {
@@ -85,9 +85,7 @@ export default function Intro() {
 
   return (
     <SafeAreaView style={styles.root} edges={['top', 'bottom']}>
-      <View style={styles.top}>
-        {!last && <Button variant="ghost" label="Skip" onPress={finish} />}
-      </View>
+      <View style={styles.top}>{!last && <Button variant="ghost" label="Skip" onPress={finish} />}</View>
 
       <ScrollView
         ref={scroller}
@@ -106,7 +104,12 @@ export default function Intro() {
               {card.avatars && (
                 <View style={styles.avatars}>
                   {TEAM_COLORS.slice(0, 3).map((c, k) => (
-                    <View key={c} style={[styles.avatar, { backgroundColor: c, marginLeft: k ? -10 : 0, transform: [{ rotate: `${(k - 1) * 8}deg` }] }]}>
+                    <View
+                      key={c}
+                      style={[
+                        styles.avatar,
+                        { backgroundColor: c, marginLeft: k ? -10 : 0, transform: [{ rotate: `${(k - 1) * 8}deg` }] },
+                      ]}>
                       <T variant="bodyStrong" tone="ink">
                         {'BMS'[k]}
                       </T>
