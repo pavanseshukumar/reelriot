@@ -1,0 +1,88 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+
+/** Every game state carries a version and a lastEvent (which is never saved). */
+export type GameEvent = { seq: number; type: string; [key: string]: unknown };
+export type Persistable = { version: number; lastEvent: GameEvent | null };
+
+type Options<S> = {
+  version: number;
+  /** Upgrade an older-shaped save; return null to drop it. */
+  migrate?: (raw: unknown) => unknown;
+  validate: (value: unknown) => value is S;
+  /** Fix up a restored state, e.g. pause a running clock. */
+  restore?: (state: S, now: number) => S;
+};
+
+const HYDRATE = '@@persist/HYDRATE';
+type Hydrate<S> = { type: typeof HYDRATE; state: S };
+
+export function storageKey(name: string) {
+  return `reelriot:${name}`;
+}
+
+/**
+ * A pure reducer whose state is saved on every change and restored on launch.
+ * Saves with the wrong version, or that fail validation, fall back to a fresh state.
+ */
+export function usePersistentReducer<S extends Persistable, A extends { type: string }>(
+  name: string,
+  reducer: (state: S, action: A) => S,
+  createInitialState: () => S,
+  options: Options<S>,
+) {
+  const key = storageKey(name);
+  const opts = useRef(options);
+  const [hydrated, setHydrated] = useState(false);
+
+  const wrapped = useCallback(
+    (state: S, action: A | Hydrate<S>) =>
+      action.type === HYDRATE ? (action as Hydrate<S>).state : reducer(state, action as A),
+    [reducer],
+  );
+  const [state, rawDispatch] = useReducer(wrapped, undefined, createInitialState);
+  const dispatch = rawDispatch as (action: A) => void;
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const text = await AsyncStorage.getItem(key);
+        if (!text || cancelled) return;
+        let raw: unknown = JSON.parse(text);
+        const { version, migrate, validate, restore } = opts.current;
+        if (migrate) raw = migrate(raw);
+        if (!raw || (raw as Persistable).version !== version) return;
+        const candidate = { ...(raw as object), lastEvent: null };
+        if (!validate(candidate)) return;
+        const restored = restore ? restore(candidate, Date.now()) : candidate;
+        rawDispatch({ type: HYDRATE, state: restored });
+      } catch {
+        // Corrupt save: start fresh.
+      } finally {
+        if (!cancelled) setHydrated(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [key]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const { lastEvent: _omit, ...rest } = state;
+    AsyncStorage.setItem(key, JSON.stringify(rest)).catch(() => {});
+  }, [key, state, hydrated]);
+
+  return [state, dispatch, hydrated] as const;
+}
+
+/** Plain JSON values shared across games, e.g. used item ids. */
+export async function loadValue<T>(name: string, fallback: T): Promise<T> {
+  try {
+    const text = await AsyncStorage.getItem(storageKey(name));
+    return text ? (JSON.parse(text) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
