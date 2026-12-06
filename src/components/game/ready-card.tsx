@@ -23,6 +23,8 @@ export function ReadyCard({
   accent = color.gold,
   onStart,
   extra,
+  disabled = false,
+  startLabel = 'Start',
 }: {
   heading: string;
   team: Team;
@@ -33,6 +35,9 @@ export function ReadyCard({
   accent?: string;
   onStart: () => void;
   extra?: ReactNode;
+  /** e.g. while a clip is still loading. */
+  disabled?: boolean;
+  startLabel?: string;
 }) {
   return (
     <Animated.View entering={FadeIn.duration(220)} style={styles.card}>
@@ -71,7 +76,8 @@ export function ReadyCard({
       </View>
       <Button
         size="hero"
-        label="Start"
+        label={startLabel}
+        disabled={disabled}
         fill
         onPress={onStart}
         icon={<Play size={22} color={color.goldInk} fill={color.goldInk} />}

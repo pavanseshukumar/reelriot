@@ -1,33 +1,5555 @@
 {
-  "_note": "SAMPLE ONLY. Replace this file with the real movie-games-data.json described in MOVIE_GAMES_SPEC.md. Only emojiMovies and teams are filled in here, so Emoji Talkies can be played before the real data arrives.",
+  "_about": "Hand-curated content exported from GameAdda. See MOVIE_GAMES_SPEC.md for which game uses what. Telugu titles are in common English spelling.",
+  "_generated": "2026-12-05",
   "teams": {
-    "names": ["Biryani Bandits", "Mirchi Mavericks", "Climax Kings", "Tollywood Tigers", "Gongura Gang", "Interval Bangers"],
-    "colors": ["#8b5cf6", "#ec4899", "#f59e0b", "#06b6d4", "#3b82f6", "#f97316"]
+    "defaultNames": [
+      "Biryani Bandits",
+      "Mirchi Mavericks",
+      "Climax Kings",
+      "Tollywood Tigers",
+      "Gongura Gang",
+      "Interval Bangers"
+    ],
+    "colors": [
+      "#8b5cf6",
+      "#ec4899",
+      "#f59e0b",
+      "#06b6d4",
+      "#3b82f6",
+      "#f97316"
+    ]
   },
-  "movies": [],
-  "fillTheFilmExtraMovies": [],
-  "songs": [],
-  "singers": [],
-  "songStoryCards": [],
-  "memeDialogueCards": [],
-  "soundAlikeMoviePuzzles": [],
-  "worldMovieWords": [],
+  "movies": [
+    {
+      "id": "mayabazar",
+      "title": "Mayabazar",
+      "year": 1957,
+      "lead": "NTR, ANR & Savitri",
+      "director": "K. V. Reddy",
+      "music": "Ghantasala"
+    },
+    {
+      "id": "shankarabharanam",
+      "title": "Shankarabharanam",
+      "year": 1980,
+      "lead": "J. V. Somayajulu",
+      "director": "K. Viswanath",
+      "music": "K. V. Mahadevan"
+    },
+    {
+      "id": "sagara-sangamam",
+      "title": "Sagara Sangamam",
+      "year": 1983,
+      "lead": "Kamal Haasan",
+      "director": "K. Viswanath",
+      "music": "Ilaiyaraaja"
+    },
+    {
+      "id": "siva",
+      "title": "Siva",
+      "year": 1989,
+      "lead": "Nagarjuna",
+      "director": "Ram Gopal Varma",
+      "music": "Ilaiyaraaja"
+    },
+    {
+      "id": "geethanjali",
+      "title": "Geethanjali",
+      "year": 1989,
+      "lead": "Nagarjuna",
+      "director": "Mani Ratnam",
+      "music": "Ilaiyaraaja"
+    },
+    {
+      "id": "tholi-prema",
+      "title": "Tholi Prema",
+      "year": 1998,
+      "lead": "Pawan Kalyan",
+      "director": "A. Karunakaran",
+      "music": "Deva"
+    },
+    {
+      "id": "nuvve-kavali",
+      "title": "Nuvve Kavali",
+      "year": 2000,
+      "lead": "Tarun",
+      "director": "K. Vijaya Bhaskar",
+      "music": "Koti"
+    },
+    {
+      "id": "khushi",
+      "title": "Khushi",
+      "year": 2001,
+      "lead": "Pawan Kalyan",
+      "director": "S. J. Suryah",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "murari",
+      "title": "Murari",
+      "year": 2001,
+      "lead": "Mahesh Babu",
+      "director": "Krishna Vamsi",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "nuvvu-naaku-nachav",
+      "title": "Nuvvu Naaku Nachav",
+      "year": 2001,
+      "lead": "Venkatesh",
+      "director": "K. Vijaya Bhaskar",
+      "music": "Koti"
+    },
+    {
+      "id": "indra",
+      "title": "Indra",
+      "year": 2002,
+      "lead": "Chiranjeevi",
+      "director": "B. Gopal",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "okkadu",
+      "title": "Okkadu",
+      "year": 2003,
+      "lead": "Mahesh Babu",
+      "director": "Gunasekhar",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "simhadri",
+      "title": "Simhadri",
+      "year": 2003,
+      "lead": "Jr NTR",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "arya",
+      "title": "Arya",
+      "year": 2004,
+      "lead": "Allu Arjun",
+      "director": "Sukumar",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "athadu",
+      "title": "Athadu",
+      "year": 2005,
+      "lead": "Mahesh Babu",
+      "director": "Trivikram Srinivas",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "chatrapathi",
+      "title": "Chatrapathi",
+      "year": 2005,
+      "lead": "Prabhas",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "pokiri",
+      "title": "Pokiri",
+      "year": 2006,
+      "lead": "Mahesh Babu",
+      "director": "Puri Jagannadh",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "bommarillu",
+      "title": "Bommarillu",
+      "year": 2006,
+      "lead": "Siddharth",
+      "director": "Bhaskar",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "happy-days",
+      "title": "Happy Days",
+      "year": 2007,
+      "lead": "Ensemble cast",
+      "director": "Sekhar Kammula",
+      "music": "Mickey J. Meyer"
+    },
+    {
+      "id": "yamadonga",
+      "title": "Yamadonga",
+      "year": 2007,
+      "lead": "Jr NTR",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "jalsa",
+      "title": "Jalsa",
+      "year": 2008,
+      "lead": "Pawan Kalyan",
+      "director": "Trivikram Srinivas",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "magadheera",
+      "title": "Magadheera",
+      "year": 2009,
+      "lead": "Ram Charan",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "kick",
+      "title": "Kick",
+      "year": 2009,
+      "lead": "Ravi Teja",
+      "director": "Surender Reddy",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "vedam",
+      "title": "Vedam",
+      "year": 2010,
+      "lead": "Allu Arjun & Anushka",
+      "director": "Krish Jagarlamudi",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "khaleja",
+      "title": "Khaleja",
+      "year": 2010,
+      "lead": "Mahesh Babu",
+      "director": "Trivikram Srinivas",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "ye-maaya-chesave",
+      "title": "Ye Maaya Chesave",
+      "year": 2010,
+      "lead": "Naga Chaitanya & Samantha",
+      "director": "Gautham Vasudev Menon",
+      "music": "A. R. Rahman"
+    },
+    {
+      "id": "dookudu",
+      "title": "Dookudu",
+      "year": 2011,
+      "lead": "Mahesh Babu",
+      "director": "Srinu Vaitla",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "eega",
+      "title": "Eega",
+      "year": 2012,
+      "lead": "Nani",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "gabbar-singh",
+      "title": "Gabbar Singh",
+      "year": 2012,
+      "lead": "Pawan Kalyan",
+      "director": "Harish Shankar",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "businessman",
+      "title": "Businessman",
+      "year": 2012,
+      "lead": "Mahesh Babu",
+      "director": "Puri Jagannadh",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "mirchi",
+      "title": "Mirchi",
+      "year": 2013,
+      "lead": "Prabhas",
+      "director": "Koratala Siva",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "attarintiki-daredi",
+      "title": "Attarintiki Daredi",
+      "year": 2013,
+      "lead": "Pawan Kalyan",
+      "director": "Trivikram Srinivas",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "manam",
+      "title": "Manam",
+      "year": 2014,
+      "lead": "ANR, Nagarjuna & Naga Chaitanya",
+      "director": "Vikram Kumar",
+      "music": "Anup Rubens"
+    },
+    {
+      "id": "baahubali",
+      "title": "Baahubali",
+      "year": 2015,
+      "lead": "Prabhas",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "srimanthudu",
+      "title": "Srimanthudu",
+      "year": 2015,
+      "lead": "Mahesh Babu",
+      "director": "Koratala Siva",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "pelli-choopulu",
+      "title": "Pelli Choopulu",
+      "year": 2016,
+      "lead": "Vijay Deverakonda",
+      "director": "Tharun Bhascker",
+      "music": "Vivek Sagar"
+    },
+    {
+      "id": "arjun-reddy",
+      "title": "Arjun Reddy",
+      "year": 2017,
+      "lead": "Vijay Deverakonda",
+      "director": "Sandeep Reddy Vanga",
+      "music": "Radhan"
+    },
+    {
+      "id": "fidaa",
+      "title": "Fidaa",
+      "year": 2017,
+      "lead": "Varun Tej & Sai Pallavi",
+      "director": "Sekhar Kammula",
+      "music": "Shakthikanth Karthick"
+    },
+    {
+      "id": "rangasthalam",
+      "title": "Rangasthalam",
+      "year": 2018,
+      "lead": "Ram Charan",
+      "director": "Sukumar",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "mahanati",
+      "title": "Mahanati",
+      "year": 2018,
+      "lead": "Keerthy Suresh",
+      "director": "Nag Ashwin",
+      "music": "Mickey J. Meyer"
+    },
+    {
+      "id": "jersey",
+      "title": "Jersey",
+      "year": 2019,
+      "lead": "Nani",
+      "director": "Gowtam Tinnanuri",
+      "music": "Anirudh Ravichander"
+    },
+    {
+      "id": "ala-vaikunthapurramuloo",
+      "title": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "lead": "Allu Arjun",
+      "director": "Trivikram Srinivas",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "bheeshma",
+      "title": "Bheeshma",
+      "year": 2020,
+      "lead": "Nithiin",
+      "director": "Venky Kudumula",
+      "music": "Mahati Swara Sagar"
+    },
+    {
+      "id": "pushpa",
+      "title": "Pushpa",
+      "year": 2021,
+      "lead": "Allu Arjun",
+      "director": "Sukumar",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "sita-ramam",
+      "title": "Sita Ramam",
+      "year": 2022,
+      "lead": "Dulquer Salmaan",
+      "director": "Hanu Raghavapudi",
+      "music": "Vishal Chandrasekhar"
+    },
+    {
+      "id": "hi-nanna",
+      "title": "Hi Nanna",
+      "year": 2023,
+      "lead": "Nani",
+      "director": "Shouryuv",
+      "music": "Hesham Abdul Wahab"
+    }
+  ],
+  "fillTheFilmExtraMovies": [
+    {
+      "id": "ftf-idiot",
+      "title": "Idiot",
+      "year": 2002,
+      "lead": "Ravi Teja",
+      "director": "Puri Jagannadh",
+      "music": "Chakri"
+    },
+    {
+      "id": "ftf-indra",
+      "title": "Indra",
+      "year": 2002,
+      "lead": "Chiranjeevi",
+      "director": "B. Gopal",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "ftf-iddarammayilatho",
+      "title": "Iddarammayilatho",
+      "year": 2013,
+      "lead": "Allu Arjun",
+      "director": "Puri Jagannadh",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-ishq",
+      "title": "Ishq",
+      "year": 2012,
+      "lead": "Nithiin",
+      "director": "Vikram Kumar",
+      "music": "Anup Rubens"
+    },
+    {
+      "id": "ftf-uppena",
+      "title": "Uppena",
+      "year": 2021,
+      "lead": "Panja Vaisshnav Tej",
+      "director": "Buchi Babu Sana",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-uyyala-jampala",
+      "title": "Uyyala Jampala",
+      "year": 2013,
+      "lead": "Raj Tarun",
+      "director": "Virinchi Varma",
+      "music": "Sunny M. R."
+    },
+    {
+      "id": "ftf-ullasamga-utsahamga",
+      "title": "Ullasamga Utsahamga",
+      "year": 2008,
+      "lead": "Yasho Sagar",
+      "director": "A. Karunakaran",
+      "music": "G. V. Prakash Kumar"
+    },
+    {
+      "id": "ftf-arya",
+      "title": "Arya",
+      "year": 2004,
+      "lead": "Allu Arjun",
+      "director": "Sukumar",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-athadu",
+      "title": "Athadu",
+      "year": 2005,
+      "lead": "Mahesh Babu",
+      "director": "Trivikram Srinivas",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "ftf-arundhati",
+      "title": "Arundhati",
+      "year": 2009,
+      "lead": "Anushka Shetty",
+      "director": "Kodi Ramakrishna",
+      "music": "Koti"
+    },
+    {
+      "id": "ftf-ala-modalaindi",
+      "title": "Ala Modalaindi",
+      "year": 2011,
+      "lead": "Nani",
+      "director": "B. V. Nandini Reddy",
+      "music": "Kalyani Malik"
+    },
+    {
+      "id": "ftf-attarintiki-daredi",
+      "title": "Attarintiki Daredi",
+      "year": 2013,
+      "lead": "Pawan Kalyan",
+      "director": "Trivikram Srinivas",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-ashta-chamma",
+      "title": "Ashta Chamma",
+      "year": 2008,
+      "lead": "Nani",
+      "director": "Mohana Krishna Indraganti",
+      "music": "Kalyani Malik"
+    },
+    {
+      "id": "ftf-yamadonga",
+      "title": "Yamadonga",
+      "year": 2007,
+      "lead": "N. T. Rama Rao Jr.",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "ftf-yevadu",
+      "title": "Yevadu",
+      "year": 2014,
+      "lead": "Ram Charan",
+      "director": "Vamshi Paidipally",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-yeto-vellipoyindhi-manasu",
+      "title": "Yeto Vellipoyindhi Manasu",
+      "year": 2012,
+      "lead": "Nani",
+      "director": "Gautham Vasudev Menon",
+      "music": "Ilaiyaraaja"
+    },
+    {
+      "id": "ftf-majili",
+      "title": "Majili",
+      "year": 2019,
+      "lead": "Naga Chaitanya",
+      "director": "Shiva Nirvana",
+      "music": "Gopi Sundar"
+    },
+    {
+      "id": "ftf-malliswari",
+      "title": "Malliswari",
+      "year": 2004,
+      "lead": "Venkatesh",
+      "director": "K. Vijaya Bhaskar",
+      "music": "Koti"
+    },
+    {
+      "id": "ftf-mirapakay",
+      "title": "Mirapakay",
+      "year": 2011,
+      "lead": "Ravi Teja",
+      "director": "Harish Shankar",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "ftf-hello",
+      "title": "Hello",
+      "year": 2017,
+      "lead": "Akhil Akkineni",
+      "director": "Vikram Kumar",
+      "music": "Anup Rubens"
+    },
+    {
+      "id": "ftf-hushaaru",
+      "title": "Hushaaru",
+      "year": 2018,
+      "lead": "Tejus Kancherla",
+      "director": "Sree Harsha Konuganti",
+      "music": "Radhan"
+    },
+    {
+      "id": "ftf-nuvve-kavali",
+      "title": "Nuvve Kavali",
+      "year": 2000,
+      "lead": "Tarun",
+      "director": "K. Vijaya Bhaskar",
+      "music": "Koti"
+    },
+    {
+      "id": "ftf-ninnu-kori",
+      "title": "Ninnu Kori",
+      "year": 2017,
+      "lead": "Nani",
+      "director": "Shiva Nirvana",
+      "music": "Gopi Sundar"
+    },
+    {
+      "id": "ftf-nenu-local",
+      "title": "Nenu Local",
+      "year": 2017,
+      "lead": "Nani",
+      "director": "Trinadha Rao Nakkina",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-nannaku-prematho",
+      "title": "Nannaku Prematho",
+      "year": 2016,
+      "lead": "N. T. Rama Rao Jr.",
+      "director": "Sukumar",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-sarrainodu",
+      "title": "Sarrainodu",
+      "year": 2016,
+      "lead": "Allu Arjun",
+      "director": "Boyapati Srinu",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "ftf-shatamanam-bhavati",
+      "title": "Shatamanam Bhavati",
+      "year": 2017,
+      "lead": "Sharwanand",
+      "director": "Satish Vegesna",
+      "music": "Mickey J. Meyer"
+    },
+    {
+      "id": "ftf-santosham",
+      "title": "Santosham",
+      "year": 2002,
+      "lead": "Nagarjuna",
+      "director": "Dasaradh",
+      "music": "R. P. Patnaik"
+    },
+    {
+      "id": "ftf-kotha-bangaru-lokam",
+      "title": "Kotha Bangaru Lokam",
+      "year": 2008,
+      "lead": "Varun Sandesh",
+      "director": "Srikanth Addala",
+      "music": "Mickey J. Meyer"
+    },
+    {
+      "id": "ftf-krack",
+      "title": "Krack",
+      "year": 2021,
+      "lead": "Ravi Teja",
+      "director": "Gopichand Malineni",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "ftf-evaru",
+      "title": "Evaru",
+      "year": 2019,
+      "lead": "Adivi Sesh",
+      "director": "Venkat Ramji",
+      "music": "Sricharan Pakala"
+    },
+    {
+      "id": "ftf-oopiri",
+      "title": "Oopiri",
+      "year": 2016,
+      "lead": "Nagarjuna",
+      "director": "Vamshi Paidipally",
+      "music": "Gopi Sundar"
+    },
+    {
+      "id": "ftf-oh-baby",
+      "title": "Oh Baby",
+      "year": 2019,
+      "lead": "Samantha",
+      "director": "B. V. Nandini Reddy",
+      "music": "Mickey J. Meyer"
+    },
+    {
+      "id": "ftf-vikramarkudu",
+      "title": "Vikramarkudu",
+      "year": 2006,
+      "lead": "Ravi Teja",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "ftf-venky",
+      "title": "Venky",
+      "year": 2004,
+      "lead": "Ravi Teja",
+      "director": "Srinu Vaitla",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-vedam",
+      "title": "Vedam",
+      "year": 2010,
+      "lead": "Allu Arjun",
+      "director": "Krish Jagarlamudi",
+      "music": "M. M. Keeravani"
+    },
+    {
+      "id": "ftf-vakeel-saab",
+      "title": "Vakeel Saab",
+      "year": 2021,
+      "lead": "Pawan Kalyan",
+      "director": "Venu Sriram",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "ftf-dookudu",
+      "title": "Dookudu",
+      "year": 2011,
+      "lead": "Mahesh Babu",
+      "director": "Srinu Vaitla",
+      "music": "S. Thaman"
+    },
+    {
+      "id": "ftf-darling",
+      "title": "Darling",
+      "year": 2010,
+      "lead": "Prabhas",
+      "director": "A. Karunakaran",
+      "music": "G. V. Prakash Kumar"
+    },
+    {
+      "id": "ftf-ready",
+      "title": "Ready",
+      "year": 2008,
+      "lead": "Ram Pothineni",
+      "director": "Srinu Vaitla",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-tagore",
+      "title": "Tagore",
+      "year": 2003,
+      "lead": "Chiranjeevi",
+      "director": "V. V. Vinayak",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "ftf-bujjigadu",
+      "title": "Bujjigadu",
+      "year": 2008,
+      "lead": "Prabhas",
+      "director": "Puri Jagannadh",
+      "music": "Sandeep Chowta"
+    },
+    {
+      "id": "ftf-billa",
+      "title": "Billa",
+      "year": 2009,
+      "lead": "Prabhas",
+      "director": "Meher Ramesh",
+      "music": "Mani Sharma"
+    },
+    {
+      "id": "ftf-gamyam",
+      "title": "Gamyam",
+      "year": 2008,
+      "lead": "Allari Naresh",
+      "director": "Krish Jagarlamudi"
+    },
+    {
+      "id": "ftf-gang-leader",
+      "title": "Gang Leader",
+      "year": 2019,
+      "lead": "Nani",
+      "director": "Vikram Kumar",
+      "music": "Anirudh Ravichander"
+    },
+    {
+      "id": "ftf-julayi",
+      "title": "Julayi",
+      "year": 2012,
+      "lead": "Allu Arjun",
+      "director": "Trivikram Srinivas",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-jalsa",
+      "title": "Jalsa",
+      "year": 2008,
+      "lead": "Pawan Kalyan",
+      "director": "Trivikram Srinivas",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-chandamama",
+      "title": "Chandamama",
+      "year": 2007,
+      "lead": "Navdeep",
+      "director": "Krishna Vamsi",
+      "music": "K. M. Radha Krishnan"
+    },
+    {
+      "id": "ftf-chalo",
+      "title": "Chalo",
+      "year": 2018,
+      "lead": "Naga Shaurya",
+      "director": "Venky Kudumula",
+      "music": "Mahati Swara Sagar"
+    },
+    {
+      "id": "ftf-prasthanam",
+      "title": "Prasthanam",
+      "year": 2010,
+      "lead": "Sharwanand",
+      "director": "Deva Katta",
+      "music": "Mahesh Shankar"
+    },
+    {
+      "id": "ftf-fidaa",
+      "title": "Fidaa",
+      "year": 2017,
+      "lead": "Varun Tej",
+      "director": "Sekhar Kammula",
+      "music": "Shakthikanth Karthick"
+    },
+    {
+      "id": "ftf-leader",
+      "title": "Leader",
+      "year": 2010,
+      "lead": "Rana Daggubati",
+      "director": "Sekhar Kammula",
+      "music": "Mickey J. Meyer"
+    },
+    {
+      "id": "ftf-legend",
+      "title": "Legend",
+      "year": 2014,
+      "lead": "Nandamuri Balakrishna",
+      "director": "Boyapati Srinu",
+      "music": "Devi Sri Prasad"
+    },
+    {
+      "id": "ftf-gabbar-singh",
+      "title": "Gabbar Singh",
+      "year": 2012,
+      "lead": "Pawan Kalyan",
+      "director": "Harish Shankar",
+      "music": "Devi Sri Prasad"
+    }
+  ],
   "emojiMovies": [
-    { "id": "em-chatrapathi", "title": "Chatrapathi", "year": 2005, "lead": "Prabhas", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "☂️ 👑", "aliases": ["Chatrapati", "Chhatrapathi"] },
-    { "id": "em-eega", "title": "Eega", "year": 2012, "lead": "Nani & Samantha", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🪰 💔 🔁 😤", "aliases": ["Eaga", "Makkhi"] },
-    { "id": "em-baahubali", "title": "Baahubali: The Beginning", "year": 2015, "lead": "Prabhas & Rana Daggubati", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🌊 👶 🙌 👑", "aliases": ["Bahubali", "Baahubali 1"] },
-    { "id": "em-magadheera", "title": "Magadheera", "year": 2009, "lead": "Ram Charan & Kajal Aggarwal", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🐎 ⚔️ 💯 🔁", "aliases": ["Magadhira"] },
-    { "id": "em-rrr", "title": "RRR", "year": 2022, "lead": "N. T. Rama Rao Jr. & Ram Charan", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🔥 🤝 💧 🏍️", "aliases": ["Rise Roar Revolt"] },
-    { "id": "em-pushpa", "title": "Pushpa: The Rise", "year": 2021, "lead": "Allu Arjun & Rashmika Mandanna", "director": "Sukumar", "music": "Devi Sri Prasad", "emoji": "🌲 🪓 🔥 🙅", "aliases": ["Pushpa", "Pushpa 1"] },
-    { "id": "em-pokiri", "title": "Pokiri", "year": 2006, "lead": "Mahesh Babu & Ileana D'Cruz", "director": "Puri Jagannadh", "music": "Mani Sharma", "emoji": "👮 🕶️ 🔫 🎭" },
-    { "id": "em-okkadu", "title": "Okkadu", "year": 2003, "lead": "Mahesh Babu & Bhumika Chawla", "director": "Gunasekhar", "music": "Mani Sharma", "emoji": "☝️ 🧍 🤼 🏛️", "aliases": ["Okkadoo"] },
-    { "id": "em-athadu", "title": "Athadu", "year": 2005, "lead": "Mahesh Babu & Trisha", "director": "Trivikram Srinivas", "music": "Mani Sharma", "emoji": "👉 🧍 🎯 🏡", "aliases": ["Atadu"] },
-    { "id": "em-jersey", "title": "Jersey", "year": 2019, "lead": "Nani & Shraddha Srinath", "director": "Gowtam Tinnanuri", "music": "Anirudh Ravichander", "emoji": "🏏 👕 👨‍👦 🎂" },
-    { "id": "em-mahanati", "title": "Mahanati", "year": 2018, "lead": "Keerthy Suresh", "director": "Nag Ashwin", "music": "Mickey J. Meyer", "emoji": "👸 🎬 ⭐ 📰", "aliases": ["Mahanatii"] },
-    { "id": "em-rangasthalam", "title": "Rangasthalam", "year": 2018, "lead": "Ram Charan & Samantha", "director": "Sukumar", "music": "Devi Sri Prasad", "emoji": "🎭 🦻 🏘️ 🗳️", "aliases": ["Rangastalam"] },
-    { "id": "em-arjunreddy", "title": "Arjun Reddy", "year": 2017, "lead": "Vijay Deverakonda & Shalini Pandey", "director": "Sandeep Reddy Vanga", "music": "Radhan", "emoji": "🩺 😡 💔 🧔" },
-    { "id": "em-geethagovindam", "title": "Geetha Govindam", "year": 2018, "lead": "Vijay Deverakonda & Rashmika Mandanna", "director": "Parasuram", "music": "Gopi Sundar", "emoji": "🚌 😘 🙏 💍", "aliases": ["Geeta Govindam"] },
-    { "id": "em-avpl", "title": "Ala Vaikunthapurramuloo", "year": 2020, "lead": "Allu Arjun & Pooja Hegde", "director": "Trivikram Srinivas", "music": "Thaman S", "emoji": "👶 🔄 🏰 💃", "aliases": ["Ala Vaikunthapuramulo", "AVPL"] },
-    { "id": "em-kalki", "title": "Kalki 2898 AD", "year": 2024, "lead": "Prabhas & Deepika Padukone", "director": "Nag Ashwin", "music": "Santhosh Narayanan", "emoji": "🚀 🤰 🏹 🔱", "aliases": ["Kalki"] }
+    {
+      "id": "eega",
+      "title": "Eega",
+      "year": 2012,
+      "lead": "Nani",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "💀 ➡️ 🪰 😡",
+      "aliases": [
+        "Eaga",
+        "Makkhi"
+      ]
+    },
+    {
+      "id": "magadheera",
+      "title": "Magadheera",
+      "year": 2009,
+      "lead": "Ram Charan",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "🐎 ⚔️ 🏰 🔁 💑",
+      "aliases": [
+        "Magadhira"
+      ]
+    },
+    {
+      "id": "baahubali-1",
+      "title": "Baahubali: The Beginning",
+      "year": 2015,
+      "lead": "Prabhas",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "👶 ✋ 🌊 🏔️",
+      "aliases": [
+        "Bahubali",
+        "Bahubali 1",
+        "Baahubali 1"
+      ]
+    },
+    {
+      "id": "baahubali-2",
+      "title": "Baahubali 2: The Conclusion",
+      "year": 2017,
+      "lead": "Prabhas",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "❓ 🗡️ 🔙 👑",
+      "aliases": [
+        "Bahubali 2"
+      ]
+    },
+    {
+      "id": "rrr",
+      "title": "RRR",
+      "year": 2022,
+      "lead": "N. T. Rama Rao Jr. · Ram Charan",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "🔥 🤝 💧 🐅 🇬🇧",
+      "aliases": [
+        "Rise Roar Revolt",
+        "Roudram Ranam Rudhiram"
+      ]
+    },
+    {
+      "id": "pushpa",
+      "title": "Pushpa: The Rise",
+      "year": 2021,
+      "lead": "Allu Arjun",
+      "director": "Sukumar",
+      "music": "Devi Sri Prasad",
+      "emoji": "🌸 🪵 🚛 🤚 🧔",
+      "aliases": [
+        "Pushpa",
+        "Pushpa 1"
+      ]
+    },
+    {
+      "id": "arjun-reddy",
+      "title": "Arjun Reddy",
+      "year": 2017,
+      "lead": "Vijay Deverakonda",
+      "director": "Sandeep Reddy Vanga",
+      "music": "Radhan",
+      "emoji": "🩺 🍺 💔 🧔 🏍️"
+    },
+    {
+      "id": "mahanati",
+      "title": "Mahanati",
+      "year": 2018,
+      "lead": "Keerthy Suresh",
+      "director": "Nag Ashwin",
+      "music": "Mickey J. Meyer",
+      "emoji": "👑 👩 🎭 🎞️",
+      "aliases": [
+        "Mahanadi"
+      ]
+    },
+    {
+      "id": "jersey",
+      "title": "Jersey",
+      "year": 2019,
+      "lead": "Nani",
+      "director": "Gowtam Tinnanuri",
+      "music": "Anirudh Ravichander",
+      "emoji": "🏏 👕 👨‍👦 3️⃣ 6️⃣"
+    },
+    {
+      "id": "ala-vaikunthapurramuloo",
+      "title": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "lead": "Allu Arjun",
+      "director": "Trivikram Srinivas",
+      "music": "S. Thaman",
+      "emoji": "👶 🔀 👶 🏰",
+      "aliases": [
+        "Ala Vaikuntapuramulo",
+        "Ala Vaikunthapuramlo"
+      ]
+    },
+    {
+      "id": "pokiri",
+      "title": "Pokiri",
+      "year": 2006,
+      "lead": "Mahesh Babu",
+      "director": "Puri Jagannadh",
+      "music": "Mani Sharma",
+      "emoji": "😈 🕶️ 🔫 👮"
+    },
+    {
+      "id": "okkadu",
+      "title": "Okkadu",
+      "year": 2003,
+      "lead": "Mahesh Babu",
+      "director": "Gunasekhar",
+      "music": "Mani Sharma",
+      "emoji": "☝️ 🧍 🤼 🕌"
+    },
+    {
+      "id": "athadu",
+      "title": "Athadu",
+      "year": 2005,
+      "lead": "Mahesh Babu",
+      "director": "Trivikram Srinivas",
+      "music": "Mani Sharma",
+      "emoji": "👉 🧔 🎯 🚂 🏡",
+      "aliases": [
+        "Atadu"
+      ]
+    },
+    {
+      "id": "simhadri",
+      "title": "Simhadri",
+      "year": 2003,
+      "lead": "N. T. Rama Rao Jr.",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "🦁 ⛰️"
+    },
+    {
+      "id": "rangasthalam",
+      "title": "Rangasthalam",
+      "year": 2018,
+      "lead": "Ram Charan",
+      "director": "Sukumar",
+      "music": "Devi Sri Prasad",
+      "emoji": "🎭 🏟️ 👂 🔇 🌾"
+    },
+    {
+      "id": "goodachari",
+      "title": "Goodachari",
+      "year": 2018,
+      "lead": "Adivi Sesh",
+      "director": "Sashi Kiran Tikka",
+      "music": "Sricharan Pakala",
+      "emoji": "🕵️ 🔫 🇮🇳",
+      "aliases": [
+        "Gudachari"
+      ]
+    },
+    {
+      "id": "major",
+      "title": "Major",
+      "year": 2022,
+      "lead": "Adivi Sesh",
+      "director": "Sashi Kiran Tikka",
+      "music": "Sricharan Pakala",
+      "emoji": "🎖️ 🪖 🏨 🔥"
+    },
+    {
+      "id": "sita-ramam",
+      "title": "Sita Ramam",
+      "year": 2022,
+      "lead": "Dulquer Salmaan",
+      "director": "Hanu Raghavapudi",
+      "music": "Vishal Chandrasekhar",
+      "emoji": "✉️ 👸 ❤️ 🪖 🏔️",
+      "aliases": [
+        "Seetha Ramam",
+        "Sitaramam"
+      ]
+    },
+    {
+      "id": "hi-nanna",
+      "title": "Hi Nanna",
+      "year": 2023,
+      "lead": "Nani",
+      "director": "Shouryuv",
+      "music": "Hesham Abdul Wahab",
+      "emoji": "👋 👨‍👧",
+      "aliases": [
+        "Hai Nanna"
+      ]
+    },
+    {
+      "id": "dasara",
+      "title": "Dasara",
+      "year": 2023,
+      "lead": "Nani",
+      "director": "Srikanth Odela",
+      "music": "Santhosh Narayanan",
+      "emoji": "🏹 👹 🔥 ⛏️ 🍺",
+      "aliases": [
+        "Dussehra",
+        "Dasarah"
+      ]
+    },
+    {
+      "id": "kalki",
+      "title": "Kalki 2898 AD",
+      "year": 2024,
+      "lead": "Prabhas",
+      "director": "Nag Ashwin",
+      "music": "Santhosh Narayanan",
+      "emoji": "🐴 🚀 2️⃣ 8️⃣ 9️⃣ 8️⃣",
+      "aliases": [
+        "Kalki",
+        "Kalki 2898"
+      ]
+    },
+    {
+      "id": "hanuman",
+      "title": "HanuMan",
+      "year": 2024,
+      "lead": "Teja Sajja",
+      "director": "Prasanth Varma",
+      "music": "Gowra Hari, Anudeep Dev & Krishna Saurabh",
+      "emoji": "🐒 💎 💪 🦸",
+      "aliases": [
+        "Hanuman",
+        "Hanu Man"
+      ]
+    },
+    {
+      "id": "karthikeya-2",
+      "title": "Karthikeya 2",
+      "year": 2022,
+      "lead": "Nikhil Siddhartha",
+      "director": "Chandoo Mondeti",
+      "music": "Kaala Bhairava",
+      "emoji": "🦚 🪈 🔍 2️⃣",
+      "aliases": [
+        "Kartikeya 2"
+      ]
+    },
+    {
+      "id": "bheeshma",
+      "title": "Bheeshma",
+      "year": 2020,
+      "lead": "Nithiin",
+      "director": "Venky Kudumula",
+      "music": "Mahati Swara Sagar",
+      "emoji": "💍 🚫 🌾 🧪",
+      "aliases": [
+        "Bhishma"
+      ]
+    },
+    {
+      "id": "geetha-govindam",
+      "title": "Geetha Govindam",
+      "year": 2018,
+      "lead": "Vijay Deverakonda",
+      "director": "Parasuram",
+      "music": "Gopi Sundar",
+      "emoji": "🚌 💋 😡 👩 🙏",
+      "aliases": [
+        "Geeta Govindam"
+      ]
+    },
+    {
+      "id": "ninne-pelladata",
+      "title": "Ninne Pelladata",
+      "year": 1996,
+      "lead": "Nagarjuna",
+      "director": "Krishna Vamsi",
+      "music": "Sandeep Chowta",
+      "emoji": "🫵 💍 👰",
+      "aliases": [
+        "Ninne Pelladatha"
+      ]
+    },
+    {
+      "id": "shiva",
+      "title": "Shiva",
+      "year": 1989,
+      "lead": "Nagarjuna",
+      "director": "Ram Gopal Varma",
+      "music": "Ilaiyaraaja",
+      "emoji": "🎓 🚲 ⛓️ 🔱",
+      "aliases": [
+        "Siva"
+      ]
+    },
+    {
+      "id": "manam",
+      "title": "Manam",
+      "year": 2014,
+      "lead": "Nagarjuna · Naga Chaitanya",
+      "director": "Vikram Kumar",
+      "music": "Anup Rubens",
+      "emoji": "👴 👨 👦 🔁 ❤️"
+    },
+    {
+      "id": "bommarillu",
+      "title": "Bommarillu",
+      "year": 2006,
+      "lead": "Siddharth",
+      "director": "Bhaskar",
+      "music": "Devi Sri Prasad",
+      "emoji": "🧸 🏠 👨‍👦 😤"
+    },
+    {
+      "id": "happy-days",
+      "title": "Happy Days",
+      "year": 2007,
+      "lead": "Varun Sandesh",
+      "director": "Sekhar Kammula",
+      "music": "Mickey J. Meyer",
+      "emoji": "😄 📅 🎓 💻"
+    },
+    {
+      "id": "kushi",
+      "title": "Kushi",
+      "year": 2001,
+      "lead": "Pawan Kalyan",
+      "director": "S. J. Suryah",
+      "music": "Mani Sharma",
+      "emoji": "😊 💕 🎓 😤",
+      "aliases": [
+        "Khushi"
+      ]
+    },
+    {
+      "id": "tholi-prema",
+      "title": "Tholi Prema",
+      "year": 1998,
+      "lead": "Pawan Kalyan",
+      "director": "A. Karunakaran",
+      "music": "Deva",
+      "emoji": "1️⃣ ❤️",
+      "aliases": [
+        "Toli Prema"
+      ]
+    },
+    {
+      "id": "drushyam",
+      "title": "Drushyam",
+      "year": 2014,
+      "lead": "Venkatesh",
+      "director": "Sripriya",
+      "music": "Sharreth",
+      "emoji": "📺 👨‍👩‍👧‍👧 🚔 🏗️",
+      "aliases": [
+        "Drishyam",
+        "Drusyam"
+      ]
+    },
+    {
+      "id": "f2",
+      "title": "F2: Fun and Frustration",
+      "year": 2019,
+      "lead": "Venkatesh · Varun Tej",
+      "director": "Anil Ravipudi",
+      "music": "Devi Sri Prasad",
+      "emoji": "😂 😤 🤵 🤵 👰 👰",
+      "aliases": [
+        "F2",
+        "Fun and Frustration"
+      ]
+    },
+    {
+      "id": "srimanthudu",
+      "title": "Srimanthudu",
+      "year": 2015,
+      "lead": "Mahesh Babu",
+      "director": "Koratala Siva",
+      "music": "Devi Sri Prasad",
+      "emoji": "🤑 🧔 🚲 🏘️",
+      "aliases": [
+        "Srimantudu",
+        "Sreemanthudu"
+      ]
+    },
+    {
+      "id": "bharat-ane-nenu",
+      "title": "Bharat Ane Nenu",
+      "year": 2018,
+      "lead": "Mahesh Babu",
+      "director": "Koratala Siva",
+      "music": "Devi Sri Prasad",
+      "emoji": "🧔 🤚 📜 🏛️",
+      "aliases": [
+        "Bharath Ane Nenu"
+      ]
+    },
+    {
+      "id": "maharshi",
+      "title": "Maharshi",
+      "year": 2019,
+      "lead": "Mahesh Babu",
+      "director": "Vamshi Paidipally",
+      "music": "Devi Sri Prasad",
+      "emoji": "🧘 💼 🌾 👬",
+      "aliases": [
+        "Maharishi"
+      ]
+    },
+    {
+      "id": "temper",
+      "title": "Temper",
+      "year": 2015,
+      "lead": "N. T. Rama Rao Jr.",
+      "director": "Puri Jagannadh",
+      "music": "Anup Rubens",
+      "emoji": "😡 👮 💰"
+    },
+    {
+      "id": "janatha-garage",
+      "title": "Janatha Garage",
+      "year": 2016,
+      "lead": "N. T. Rama Rao Jr. · Mohanlal",
+      "director": "Koratala Siva",
+      "music": "Devi Sri Prasad",
+      "emoji": "👥 🔧 🚗 🏚️",
+      "aliases": [
+        "Janata Garage"
+      ]
+    },
+    {
+      "id": "yamadonga",
+      "title": "Yamadonga",
+      "year": 2007,
+      "lead": "N. T. Rama Rao Jr.",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "🐃 👑 💀 🦹",
+      "aliases": [
+        "Yama Donga"
+      ]
+    },
+    {
+      "id": "chatrapathi",
+      "title": "Chatrapathi",
+      "year": 2005,
+      "lead": "Prabhas",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "☂️ 👑 🌊 ⛵",
+      "aliases": [
+        "Chatrapati",
+        "Chhatrapati"
+      ]
+    },
+    {
+      "id": "varsham",
+      "title": "Varsham",
+      "year": 2004,
+      "lead": "Prabhas",
+      "director": "Sobhan",
+      "music": "Devi Sri Prasad",
+      "emoji": "🌧️ 💑 ☔",
+      "aliases": [
+        "Varsam"
+      ]
+    },
+    {
+      "id": "mirchi",
+      "title": "Mirchi",
+      "year": 2013,
+      "lead": "Prabhas",
+      "director": "Koratala Siva",
+      "music": "Devi Sri Prasad",
+      "emoji": "🌶️ 🧔 🔥",
+      "aliases": [
+        "Mirchy"
+      ]
+    },
+    {
+      "id": "mr-perfect",
+      "title": "Mr. Perfect",
+      "year": 2011,
+      "lead": "Prabhas",
+      "director": "Dasaradh",
+      "music": "Devi Sri Prasad",
+      "emoji": "🧔 💯",
+      "aliases": [
+        "Mister Perfect",
+        "Mr Perfect"
+      ]
+    },
+    {
+      "id": "maryada-ramanna",
+      "title": "Maryada Ramanna",
+      "year": 2010,
+      "lead": "Sunil",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "🚲 🏡 🚪 🔪 🙏",
+      "aliases": [
+        "Maryadaramanna"
+      ]
+    },
+    {
+      "id": "sye",
+      "title": "Sye",
+      "year": 2004,
+      "lead": "Nithiin",
+      "director": "S. S. Rajamouli",
+      "music": "M. M. Keeravani",
+      "emoji": "🏉 🎓 🏟️",
+      "aliases": [
+        "Sai"
+      ]
+    },
+    {
+      "id": "kick",
+      "title": "Kick",
+      "year": 2009,
+      "lead": "Ravi Teja",
+      "director": "Surender Reddy",
+      "music": "S. Thaman",
+      "emoji": "🦵 💥 😎"
+    },
+    {
+      "id": "idiot",
+      "title": "Idiot",
+      "year": 2002,
+      "lead": "Ravi Teja",
+      "director": "Puri Jagannadh",
+      "music": "Chakri",
+      "emoji": "🤪 🙋‍♂️ 👮‍♀️"
+    },
+    {
+      "id": "jathi-ratnalu",
+      "title": "Jathi Ratnalu",
+      "year": 2021,
+      "lead": "Naveen Polishetty",
+      "director": "Anudeep K. V.",
+      "music": "Radhan",
+      "emoji": "💎 💎 💎 🤡 🚔",
+      "aliases": [
+        "Jati Ratnalu",
+        "Jathiratnalu"
+      ]
+    },
+    {
+      "id": "pelli-choopulu",
+      "title": "Pelli Choopulu",
+      "year": 2016,
+      "lead": "Vijay Deverakonda",
+      "director": "Tharun Bhascker",
+      "music": "Vivek Sagar",
+      "emoji": "💍 👀 👫 🚚 🍔",
+      "aliases": [
+        "Pellichoopulu",
+        "Pelli Chupulu"
+      ]
+    },
+    {
+      "id": "ee-nagaraniki-emaindi",
+      "title": "Ee Nagaraniki Emaindi",
+      "year": 2018,
+      "lead": "Vishwak Sen",
+      "director": "Tharun Bhascker",
+      "music": "Vivek Sagar",
+      "emoji": "🏙️ ❓ 👬 🎥",
+      "aliases": [
+        "E Nagaraniki Emaindi"
+      ]
+    },
+    {
+      "id": "nuvvu-naaku-nachav",
+      "title": "Nuvvu Naaku Nachav",
+      "year": 2001,
+      "lead": "Venkatesh",
+      "director": "K. Vijaya Bhaskar",
+      "music": "Koti",
+      "emoji": "🫵 😍 🙋‍♂️",
+      "aliases": [
+        "Nuvvu Naku Nachav",
+        "Nuvvu Naaku Nachchav"
+      ]
+    },
+    {
+      "id": "race-gurram",
+      "title": "Race Gurram",
+      "year": 2014,
+      "lead": "Allu Arjun",
+      "director": "Surender Reddy",
+      "music": "S. Thaman",
+      "emoji": "🏁 🐎",
+      "aliases": [
+        "Racegurram"
+      ]
+    },
+    {
+      "id": "swathi-muthyam",
+      "title": "Swathi Muthyam",
+      "year": 1986,
+      "lead": "Kamal Haasan",
+      "director": "K. Viswanath",
+      "music": "Ilaiyaraaja",
+      "emoji": "⭐ 🦪",
+      "aliases": [
+        "Swati Mutyam",
+        "Swathi Mutyam"
+      ]
+    },
+    {
+      "id": "sankarabharanam",
+      "title": "Sankarabharanam",
+      "year": 1980,
+      "lead": "J. V. Somayajulu",
+      "director": "K. Viswanath",
+      "music": "K. V. Mahadevan",
+      "emoji": "🔱 💍 🎶 🎤",
+      "aliases": [
+        "Shankarabharanam"
+      ]
+    },
+    {
+      "id": "mayabazar",
+      "title": "Mayabazar",
+      "year": 1957,
+      "lead": "N. T. Rama Rao · Savitri",
+      "director": "K. V. Reddy",
+      "music": "Ghantasala",
+      "emoji": "🪄 🛍️",
+      "aliases": [
+        "Maya Bazar",
+        "Mayabazaar"
+      ]
+    },
+    {
+      "id": "aditya-369",
+      "title": "Aditya 369",
+      "year": 1991,
+      "lead": "Nandamuri Balakrishna",
+      "director": "Singeetam Srinivasa Rao",
+      "music": "Ilaiyaraaja",
+      "emoji": "⏳ 🚀 3️⃣ 6️⃣ 9️⃣",
+      "aliases": [
+        "Adithya 369",
+        "Aditya",
+        "Adithya"
+      ]
+    },
+    {
+      "id": "uppena",
+      "title": "Uppena",
+      "year": 2021,
+      "lead": "Panja Vaisshnav Tej",
+      "director": "Buchi Babu Sana",
+      "music": "Devi Sri Prasad",
+      "emoji": "🌊 🌊 💑 ✂️"
+    },
+    {
+      "id": "arundhati",
+      "title": "Arundhati",
+      "year": 2009,
+      "lead": "Anushka Shetty",
+      "director": "Kodi Ramakrishna",
+      "music": "Koti",
+      "emoji": "👸 👻 🏰 🔱",
+      "aliases": [
+        "Arundhathi"
+      ]
+    },
+    {
+      "id": "bhale-bhale-magadivoy",
+      "title": "Bhale Bhale Magadivoy",
+      "year": 2015,
+      "lead": "Nani",
+      "director": "Maruthi",
+      "music": "Gopi Sundar",
+      "emoji": "🧠 ❌ 🤦 💑",
+      "aliases": [
+        "Bale Bale Magadivoy"
+      ]
+    },
+    {
+      "id": "sye-raa",
+      "title": "Sye Raa Narasimha Reddy",
+      "year": 2019,
+      "lead": "Chiranjeevi",
+      "director": "Surender Reddy",
+      "music": "Amit Trivedi",
+      "emoji": "🦁 🗡️ 🐎 🇮🇳",
+      "aliases": [
+        "Sye Raa",
+        "Syeraa"
+      ]
+    },
+    {
+      "id": "indra",
+      "title": "Indra",
+      "year": 2002,
+      "lead": "Chiranjeevi",
+      "director": "B. Gopal",
+      "music": "Mani Sharma",
+      "emoji": "⚡ 🐘 👑"
+    },
+    {
+      "id": "shankar-dada-mbbs",
+      "title": "Shankar Dada M.B.B.S.",
+      "year": 2004,
+      "lead": "Chiranjeevi",
+      "director": "Jayanth C. Paranjee",
+      "music": "Devi Sri Prasad",
+      "emoji": "😎 🩺 🎓 🤗",
+      "aliases": [
+        "Shankar Dada MBBS",
+        "Shankar Dada"
+      ]
+    },
+    {
+      "id": "jvas",
+      "title": "Jagadeka Veerudu Athiloka Sundari",
+      "year": 1990,
+      "lead": "Chiranjeevi · Sridevi",
+      "director": "K. Raghavendra Rao",
+      "music": "Ilaiyaraaja",
+      "emoji": "🦸‍♂️ 👸 💍 ✨",
+      "aliases": [
+        "Jagadeka Veerudu Atiloka Sundari",
+        "Jagadeka Veerudu"
+      ]
+    },
+    {
+      "id": "khaidi-no-150",
+      "title": "Khaidi No. 150",
+      "year": 2017,
+      "lead": "Chiranjeevi",
+      "director": "V. V. Vinayak",
+      "music": "Devi Sri Prasad",
+      "emoji": "⛓️ #️⃣ 1️⃣ 5️⃣ 0️⃣",
+      "aliases": [
+        "Khaidi No 150",
+        "Khaidi 150",
+        "Khaidi Number 150",
+        "Khaidi Number",
+        "Khaidi No"
+      ]
+    },
+    {
+      "id": "balagam",
+      "title": "Balagam",
+      "year": 2023,
+      "lead": "Priyadarshi",
+      "director": "Venu Yeldandi",
+      "music": "Bheems Ceciroleo",
+      "emoji": "🍚 🐦‍⬛ 👨‍👩‍👧‍👦"
+    },
+    {
+      "id": "lucky-baskhar",
+      "title": "Lucky Baskhar",
+      "year": 2024,
+      "lead": "Dulquer Salmaan",
+      "director": "Venky Atluri",
+      "music": "G. V. Prakash Kumar",
+      "emoji": "🍀 🏦 💰",
+      "aliases": [
+        "Lucky Bhaskar",
+        "Lucky Baskar"
+      ]
+    },
+    {
+      "id": "godavari",
+      "title": "Godavari",
+      "year": 2006,
+      "lead": "Sumanth",
+      "director": "Sekhar Kammula",
+      "music": "K. M. Radha Krishnan",
+      "emoji": "🛳️ 🏞️ 💑"
+    },
+    {
+      "id": "orange",
+      "title": "Orange",
+      "year": 2010,
+      "lead": "Ram Charan",
+      "director": "Bhaskar",
+      "music": "Harris Jayaraj",
+      "emoji": "🍊 💔 💔 💔"
+    },
+    {
+      "id": "businessman",
+      "title": "Businessman",
+      "year": 2012,
+      "lead": "Mahesh Babu",
+      "director": "Puri Jagannadh",
+      "music": "S. Thaman",
+      "emoji": "💼 👔 🕶️ 🔫",
+      "aliases": [
+        "Business Man"
+      ]
+    }
+  ],
+  "songs": [
+    {
+      "id": "anaganaga-aakasam-undi-nuvve-kavali",
+      "title": "Anaganaga Aakasam Undi",
+      "movie": "Nuvve Kavali",
+      "year": 2000,
+      "composer": "Koti",
+      "aliases": []
+    },
+    {
+      "id": "okkasari-cheppaleva-nuvvu-naaku-nachav",
+      "title": "Okkasari Cheppaleva",
+      "movie": "Nuvvu Naaku Nachav",
+      "year": 2001,
+      "composer": "Koti",
+      "aliases": []
+    },
+    {
+      "id": "gaajuvaka-pilla-nuvvu-nenu",
+      "title": "Gaajuvaka Pilla",
+      "movie": "Nuvvu Nenu",
+      "year": 2001,
+      "composer": "R. P. Patnaik",
+      "aliases": []
+    },
+    {
+      "id": "ye-mera-jaha-kushi",
+      "title": "Ye Mera Jaha",
+      "movie": "Kushi",
+      "year": 2001,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "aaduvari-matalaku-kushi",
+      "title": "Aaduvari Matalaku",
+      "movie": "Kushi",
+      "year": 2001,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "manohara-cheli",
+      "title": "Manohara",
+      "movie": "Cheli",
+      "year": 2001,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "nenu-nenuga-lene-manmadhudu",
+      "title": "Nenu Nenuga Lene",
+      "movie": "Manmadhudu",
+      "year": 2002,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "radhe-govinda-indra",
+      "title": "Radhe Govinda",
+      "movie": "Indra",
+      "year": 2002,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "nuvvu-nuvvu-khadgam",
+      "title": "Nuvvu Nuvvu",
+      "movie": "Khadgam",
+      "year": 2002,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "cheppave-chirugali-okkadu",
+      "title": "Cheppave Chirugali",
+      "movie": "Okkadu",
+      "year": 2003,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "ye-chota-nuvvunna-johnny",
+      "title": "Ye Chota Nuvvunna",
+      "movie": "Johnny",
+      "year": 2003,
+      "composer": "Ramana Gogula",
+      "aliases": []
+    },
+    {
+      "id": "aa-ante-amalapuram-arya",
+      "title": "Aa Ante Amalapuram",
+      "movie": "Arya",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "feel-my-love-arya",
+      "title": "Feel My Love",
+      "movie": "Arya",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "nuvvosthanante-nenoddantana-varsham",
+      "title": "Nuvvosthanante Nenoddantana",
+      "movie": "Varsham",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": [
+        "Nuvvosthanante"
+      ]
+    },
+    {
+      "id": "mellaga-karagani-varsham",
+      "title": "Mellaga Karagani",
+      "movie": "Varsham",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "kopama-napaina-varsham",
+      "title": "Kopama Napaina",
+      "movie": "Varsham",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "yedalo-ganam-anand",
+      "title": "Yedalo Ganam",
+      "movie": "Anand",
+      "year": 2004,
+      "composer": "K. M. Radha Krishnan",
+      "aliases": []
+    },
+    {
+      "id": "chandrullo-unde-kundelu-nuvvostanante-nenoddantana",
+      "title": "Chandrullo Unde Kundelu",
+      "movie": "Nuvvostanante Nenoddantana",
+      "year": 2005,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "something-something-nuvvostanante-nenoddantana",
+      "title": "Something Something",
+      "movie": "Nuvvostanante Nenoddantana",
+      "year": 2005,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "pilichina-raanantava-athadu",
+      "title": "Pilichina Raanantava",
+      "movie": "Athadu",
+      "year": 2005,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "bommani-geesthe-bommarillu",
+      "title": "Bommani Geesthe",
+      "movie": "Bommarillu",
+      "year": 2006,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "appudo-ippudo-bommarillu",
+      "title": "Appudo Ippudo",
+      "movie": "Bommarillu",
+      "year": 2006,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "dole-dole-pokiri",
+      "title": "Dole Dole",
+      "movie": "Pokiri",
+      "year": 2006,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "ippatikinka-naa-vayasu-pokiri",
+      "title": "Ippatikinka Naa Vayasu",
+      "movie": "Pokiri",
+      "year": 2006,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "jagadame-pokiri",
+      "title": "Jagadame",
+      "movie": "Pokiri",
+      "year": 2006,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "gala-gala-pokiri",
+      "title": "Gala Gala",
+      "movie": "Pokiri",
+      "year": 2006,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "manasa-vaacha-godavari",
+      "title": "Manasa Vaacha",
+      "movie": "Godavari",
+      "year": 2006,
+      "composer": "K. M. Radha Krishnan",
+      "aliases": []
+    },
+    {
+      "id": "uppongele-godavari-godavari",
+      "title": "Uppongele Godavari",
+      "movie": "Godavari",
+      "year": 2006,
+      "composer": "K. M. Radha Krishnan",
+      "aliases": []
+    },
+    {
+      "id": "oh-my-friend-happy-days",
+      "title": "Oh My Friend",
+      "movie": "Happy Days",
+      "year": 2007,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "arey-rey-happy-days",
+      "title": "Arey Rey",
+      "movie": "Happy Days",
+      "year": 2007,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "gallo-thelinattunde-jalsa",
+      "title": "Gallo Thelinattunde",
+      "movie": "Jalsa",
+      "year": 2008,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "my-heart-is-beating-jalsa",
+      "title": "My Heart Is Beating",
+      "movie": "Jalsa",
+      "year": 2008,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "chalore-chalore-jalsa",
+      "title": "Chalore Chalore",
+      "movie": "Jalsa",
+      "year": 2008,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "nijanga-nenena-kotha-bangaru-lokam",
+      "title": "Nijanga Nenena",
+      "movie": "Kotha Bangaru Lokam",
+      "year": 2008,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "nee-prashnalu-kotha-bangaru-lokam",
+      "title": "Nee Prashnalu",
+      "movie": "Kotha Bangaru Lokam",
+      "year": 2008,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "dheera-dheera-magadheera",
+      "title": "Dheera Dheera",
+      "movie": "Magadheera",
+      "year": 2009,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "panchadara-bomma-magadheera",
+      "title": "Panchadara Bomma",
+      "movie": "Magadheera",
+      "year": 2009,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "bangaru-kodipetta-magadheera",
+      "title": "Bangaru Kodipetta",
+      "movie": "Magadheera",
+      "year": 2009,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "uppenantha-arya-2",
+      "title": "Uppenantha",
+      "movie": "Arya 2",
+      "year": 2009,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "ringa-ringa-arya-2",
+      "title": "Ringa Ringa",
+      "movie": "Arya 2",
+      "year": 2009,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "my-love-is-gone-arya-2",
+      "title": "My Love Is Gone",
+      "movie": "Arya 2",
+      "year": 2009,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "ee-hridayam-ye-maaya-chesave",
+      "title": "Ee Hridayam",
+      "movie": "Ye Maaya Chesave",
+      "year": 2010,
+      "composer": "A. R. Rahman",
+      "aliases": []
+    },
+    {
+      "id": "hosanna-ye-maaya-chesave",
+      "title": "Hosanna",
+      "movie": "Ye Maaya Chesave",
+      "year": 2010,
+      "composer": "A. R. Rahman",
+      "aliases": []
+    },
+    {
+      "id": "kundanapu-bomma-ye-maaya-chesave",
+      "title": "Kundanapu Bomma",
+      "movie": "Ye Maaya Chesave",
+      "year": 2010,
+      "composer": "A. R. Rahman",
+      "aliases": []
+    },
+    {
+      "id": "vintunnavaa-ye-maaya-chesave",
+      "title": "Vintunnavaa",
+      "movie": "Ye Maaya Chesave",
+      "year": 2010,
+      "composer": "A. R. Rahman",
+      "aliases": []
+    },
+    {
+      "id": "chilipiga-orange",
+      "title": "Chilipiga",
+      "movie": "Orange",
+      "year": 2010,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "ola-olaala-ala-orange",
+      "title": "Ola Olaala Ala",
+      "movie": "Orange",
+      "year": 2010,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "rooba-rooba-orange",
+      "title": "Rooba Rooba",
+      "movie": "Orange",
+      "year": 2010,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "nenu-nuvvantu-orange",
+      "title": "Nenu Nuvvantu",
+      "movie": "Orange",
+      "year": 2010,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "inka-edho-darling",
+      "title": "Inka Edho",
+      "movie": "Darling",
+      "year": 2010,
+      "composer": "G. V. Prakash Kumar",
+      "aliases": []
+    },
+    {
+      "id": "ahaa-allari-100-love",
+      "title": "Ahaa Allari",
+      "movie": "100% Love",
+      "year": 2011,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "poovai-poovai-dookudu",
+      "title": "Poovai Poovai",
+      "movie": "Dookudu",
+      "year": 2011,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "nee-dookudu-dookudu",
+      "title": "Nee Dookudu",
+      "movie": "Dookudu",
+      "year": 2011,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "chali-chaliga-mr-perfect",
+      "title": "Chali Chaliga",
+      "movie": "Mr. Perfect",
+      "year": 2011,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "badhulu-thochani-mr-perfect",
+      "title": "Badhulu Thochani",
+      "movie": "Mr. Perfect",
+      "year": 2011,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "kevvu-keka-gabbar-singh",
+      "title": "Kevvu Keka",
+      "movie": "Gabbar Singh",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "dil-se-gabbar-singh",
+      "title": "Dil Se",
+      "movie": "Gabbar Singh",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "akasam-ammayaithe-gabbar-singh",
+      "title": "Akasam Ammayaithe",
+      "movie": "Gabbar Singh",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "o-madhu-julayi",
+      "title": "O Madhu",
+      "movie": "Julayi",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "pakado-pakado-julayi",
+      "title": "Pakado Pakado",
+      "movie": "Julayi",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "o-priya-priya-ishq",
+      "title": "O Priya Priya",
+      "movie": "Ishq",
+      "year": 2012,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "mari-anthaga-seethamma-vakitlo-sirimalle-chettu",
+      "title": "Mari Anthaga",
+      "movie": "Seethamma Vakitlo Sirimalle Chettu",
+      "year": 2013,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "aaradugula-bullet-attarintiki-daredi",
+      "title": "Aaradugula Bullet",
+      "movie": "Attarintiki Daredi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "ninnu-chudagane-attarintiki-daredi",
+      "title": "Ninnu Chudagane",
+      "movie": "Attarintiki Daredi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "bapu-gari-bomma-attarintiki-daredi",
+      "title": "Bapu Gari Bomma",
+      "movie": "Attarintiki Daredi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "pandagala-digivachavu-mirchi",
+      "title": "Pandagala Digivachavu",
+      "movie": "Mirchi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "darlingey-mirchi",
+      "title": "Darlingey",
+      "movie": "Mirchi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "idedo-bagundi-mirchi",
+      "title": "Idedo Bagundi",
+      "movie": "Mirchi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "kanulanu-thaake-manam",
+      "title": "Kanulanu Thaake",
+      "movie": "Manam",
+      "year": 2014,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "kani-penchina-maa-ammake-manam",
+      "title": "Kani Penchina Maa Ammake",
+      "movie": "Manam",
+      "year": 2014,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "cinema-chupistha-mava-race-gurram",
+      "title": "Cinema Chupistha Mava",
+      "movie": "Race Gurram",
+      "year": 2014,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "down-down-duppa-race-gurram",
+      "title": "Down Down Duppa",
+      "movie": "Race Gurram",
+      "year": 2014,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "charuseela-srimanthudu",
+      "title": "Charuseela",
+      "movie": "Srimanthudu",
+      "year": 2015,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jatha-kalise-srimanthudu",
+      "title": "Jatha Kalise",
+      "movie": "Srimanthudu",
+      "year": 2015,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "dheevara-baahubali-the-beginning",
+      "title": "Dheevara",
+      "movie": "Baahubali: The Beginning",
+      "year": 2015,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "pacha-bottasi-baahubali-the-beginning",
+      "title": "Pacha Bottasi",
+      "movie": "Baahubali: The Beginning",
+      "year": 2015,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "manohari-baahubali-the-beginning",
+      "title": "Manohari",
+      "movie": "Baahubali: The Beginning",
+      "year": 2015,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "motta-modatisari-bhale-bhale-magadivoy",
+      "title": "Motta Modatisari",
+      "movie": "Bhale Bhale Magadivoy",
+      "year": 2015,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "yellipoke-shyamala-a-aa",
+      "title": "Yellipoke Shyamala",
+      "movie": "A Aa",
+      "year": 2016,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "blockbuster-sarrainodu",
+      "title": "Blockbuster",
+      "movie": "Sarrainodu",
+      "year": 2016,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "pakka-local-janatha-garage",
+      "title": "Pakka Local",
+      "movie": "Janatha Garage",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "pranaamam-janatha-garage",
+      "title": "Pranaamam",
+      "movie": "Janatha Garage",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "apple-beauty-janatha-garage",
+      "title": "Apple Beauty",
+      "movie": "Janatha Garage",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "crazy-feeling-nenu-sailaja",
+      "title": "Crazy Feeling",
+      "movie": "Nenu Sailaja",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "em-cheppanu-nenu-sailaja",
+      "title": "Em Cheppanu",
+      "movie": "Nenu Sailaja",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "oosupodu-fidaa",
+      "title": "Oosupodu",
+      "movie": "Fidaa",
+      "year": 2017,
+      "composer": "Shakthikanth Karthick",
+      "aliases": []
+    },
+    {
+      "id": "vachinde-fidaa",
+      "title": "Vachinde",
+      "movie": "Fidaa",
+      "year": 2017,
+      "composer": "Shakthikanth Karthick",
+      "aliases": []
+    },
+    {
+      "id": "hey-pillagada-fidaa",
+      "title": "Hey Pillagada",
+      "movie": "Fidaa",
+      "year": 2017,
+      "composer": "Shakthikanth Karthick",
+      "aliases": []
+    },
+    {
+      "id": "madhurame-arjun-reddy",
+      "title": "Madhurame",
+      "movie": "Arjun Reddy",
+      "year": 2017,
+      "composer": "Radhan",
+      "aliases": []
+    },
+    {
+      "id": "emitemitemo-arjun-reddy",
+      "title": "Emitemitemo",
+      "movie": "Arjun Reddy",
+      "year": 2017,
+      "composer": "Radhan",
+      "aliases": []
+    },
+    {
+      "id": "saahore-baahubali-baahubali-2-the-conclusion",
+      "title": "Saahore Baahubali",
+      "movie": "Baahubali 2: The Conclusion",
+      "year": 2017,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "kanna-nidurinchara-baahubali-2-the-conclusion",
+      "title": "Kanna Nidurinchara",
+      "movie": "Baahubali 2: The Conclusion",
+      "year": 2017,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "hamsa-naava-baahubali-2-the-conclusion",
+      "title": "Hamsa Naava",
+      "movie": "Baahubali 2: The Conclusion",
+      "year": 2017,
+      "composer": "M. M. Keeravani",
+      "aliases": [
+        "Sundari"
+      ]
+    },
+    {
+      "id": "dandaalayyaa-baahubali-2-the-conclusion",
+      "title": "Dandaalayyaa",
+      "movie": "Baahubali 2: The Conclusion",
+      "year": 2017,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "adiga-adiga-ninnu-kori",
+      "title": "Adiga Adiga",
+      "movie": "Ninnu Kori",
+      "year": 2017,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "mellaga-tellarindoi-shatamanam-bhavati",
+      "title": "Mellaga Tellarindoi",
+      "movie": "Shatamanam Bhavati",
+      "year": 2017,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "ammadu-lets-do-kummudu-khaidi-no-150",
+      "title": "Ammadu Let's Do Kummudu",
+      "movie": "Khaidi No. 150",
+      "year": 2017,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "seeti-maar-duvvada-jagannadham",
+      "title": "Seeti Maar",
+      "movie": "Duvvada Jagannadham",
+      "year": 2017,
+      "composer": "Devi Sri Prasad",
+      "aliases": [
+        "DJ Seeti Maar"
+      ]
+    },
+    {
+      "id": "gudilo-badilo-madilo-duvvada-jagannadham",
+      "title": "Gudilo Badilo Madilo",
+      "movie": "Duvvada Jagannadham",
+      "year": 2017,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "rangamma-mangamma-rangasthalam",
+      "title": "Rangamma Mangamma",
+      "movie": "Rangasthalam",
+      "year": 2018,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "yentha-sakkagunnave-rangasthalam",
+      "title": "Yentha Sakkagunnave",
+      "movie": "Rangasthalam",
+      "year": 2018,
+      "composer": "Devi Sri Prasad",
+      "aliases": [
+        "Entha Sakkagunnave"
+      ]
+    },
+    {
+      "id": "jigelu-rani-rangasthalam",
+      "title": "Jigelu Rani",
+      "movie": "Rangasthalam",
+      "year": 2018,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "ranga-ranga-rangasthalaana-rangasthalam",
+      "title": "Ranga Ranga Rangasthalaana",
+      "movie": "Rangasthalam",
+      "year": 2018,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "inkem-inkem-inkem-kaavaale-geetha-govindam",
+      "title": "Inkem Inkem Inkem Kaavaale",
+      "movie": "Geetha Govindam",
+      "year": 2018,
+      "composer": "Gopi Sundar",
+      "aliases": [
+        "Inkem Inkem",
+        "Inkem Inkem Inkem Kavale"
+      ]
+    },
+    {
+      "id": "vachindamma-geetha-govindam",
+      "title": "Vachindamma",
+      "movie": "Geetha Govindam",
+      "year": 2018,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "yenti-yenti-geetha-govindam",
+      "title": "Yenti Yenti",
+      "movie": "Geetha Govindam",
+      "year": 2018,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "pilla-raa-rx-100",
+      "title": "Pilla Raa",
+      "movie": "RX 100",
+      "year": 2018,
+      "composer": "Chaitan Bharadwaj",
+      "aliases": []
+    },
+    {
+      "id": "ninnila-tholi-prema",
+      "title": "Ninnila",
+      "movie": "Tholi Prema",
+      "year": 2018,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "maate-vinadhuga-taxiwaala",
+      "title": "Maate Vinadhuga",
+      "movie": "Taxiwaala",
+      "year": 2018,
+      "composer": "Jakes Bejoy",
+      "aliases": []
+    },
+    {
+      "id": "mooga-manasulu-mahanati",
+      "title": "Mooga Manasulu",
+      "movie": "Mahanati",
+      "year": 2018,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "vachaadayyo-saami-bharat-ane-nenu",
+      "title": "Vachaadayyo Saami",
+      "movie": "Bharat Ane Nenu",
+      "year": 2018,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "peniviti-aravinda-sametha-veera-raghava",
+      "title": "Peniviti",
+      "movie": "Aravinda Sametha Veera Raghava",
+      "year": 2018,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "anaganaganaga-aravinda-sametha-veera-raghava",
+      "title": "Anaganaganaga",
+      "movie": "Aravinda Sametha Veera Raghava",
+      "year": 2018,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "priyathama-priyathama-majili",
+      "title": "Priyathama Priyathama",
+      "movie": "Majili",
+      "year": 2019,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "kadalalle-dear-comrade",
+      "title": "Kadalalle",
+      "movie": "Dear Comrade",
+      "year": 2019,
+      "composer": "Justin Prabhakaran",
+      "aliases": []
+    },
+    {
+      "id": "adhento-gaani-vunnapaatuga-jersey",
+      "title": "Adhento Gaani Vunnapaatuga",
+      "movie": "Jersey",
+      "year": 2019,
+      "composer": "Anirudh Ravichander",
+      "aliases": []
+    },
+    {
+      "id": "padara-padara-maharshi",
+      "title": "Padara Padara",
+      "movie": "Maharshi",
+      "year": 2019,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "everest-anchuna-maharshi",
+      "title": "Everest Anchuna",
+      "movie": "Maharshi",
+      "year": 2019,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "dimaak-kharaab-ismart-shankar",
+      "title": "Dimaak Kharaab",
+      "movie": "iSmart Shankar",
+      "year": 2019,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "psycho-saiyaan-saaho",
+      "title": "Psycho Saiyaan",
+      "movie": "Saaho",
+      "year": 2019,
+      "composer": "Tanishk Bagchi",
+      "aliases": []
+    },
+    {
+      "id": "butta-bomma-ala-vaikunthapurramuloo",
+      "title": "Butta Bomma",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "samajavaragamana-ala-vaikunthapurramuloo",
+      "title": "Samajavaragamana",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "composer": "S. Thaman",
+      "aliases": [
+        "Samajavaragamana Male"
+      ]
+    },
+    {
+      "id": "ramuloo-ramulaa-ala-vaikunthapurramuloo",
+      "title": "Ramuloo Ramulaa",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "omg-daddy-ala-vaikunthapurramuloo",
+      "title": "OMG Daddy",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "sittharala-sirapadu-ala-vaikunthapurramuloo",
+      "title": "Sittharala Sirapadu",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "mind-block-sarileru-neekevvaru",
+      "title": "Mind Block",
+      "movie": "Sarileru Neekevvaru",
+      "year": 2020,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "hes-so-cute-sarileru-neekevvaru",
+      "title": "He's So Cute",
+      "movie": "Sarileru Neekevvaru",
+      "year": 2020,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "whattey-beauty-bheeshma",
+      "title": "Whattey Beauty",
+      "movie": "Bheeshma",
+      "year": 2020,
+      "composer": "Mahati Swara Sagar",
+      "aliases": []
+    },
+    {
+      "id": "the-life-of-ram-jaanu",
+      "title": "The Life of Ram",
+      "movie": "Jaanu",
+      "year": 2020,
+      "composer": "Govind Vasantha",
+      "aliases": [
+        "Life of Ram"
+      ]
+    },
+    {
+      "id": "nee-kannu-neeli-samudram-uppena",
+      "title": "Nee Kannu Neeli Samudram",
+      "movie": "Uppena",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jala-jala-jalapaatham-uppena",
+      "title": "Jala Jala Jalapaatham",
+      "movie": "Uppena",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "saranga-dariya-love-story",
+      "title": "Saranga Dariya",
+      "movie": "Love Story",
+      "year": 2021,
+      "composer": "Pawan Ch",
+      "aliases": []
+    },
+    {
+      "id": "ay-pilla-love-story",
+      "title": "Ay Pilla",
+      "movie": "Love Story",
+      "year": 2021,
+      "composer": "Pawan Ch",
+      "aliases": []
+    },
+    {
+      "id": "neeli-neeli-aakasam-30-rojullo-preminchadam-ela",
+      "title": "Neeli Neeli Aakasam",
+      "movie": "30 Rojullo Preminchadam Ela",
+      "year": 2021,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "oo-antava-oo-oo-antava-pushpa-the-rise",
+      "title": "Oo Antava Oo Oo Antava",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": [
+        "Oo Antava",
+        "Oo Antava Mawa"
+      ]
+    },
+    {
+      "id": "srivalli-pushpa-the-rise",
+      "title": "Srivalli",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "saami-saami-pushpa-the-rise",
+      "title": "Saami Saami",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "eyy-bidda-idhi-naa-adda-pushpa-the-rise",
+      "title": "Eyy Bidda Idhi Naa Adda",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jai-balayya-akhanda",
+      "title": "Jai Balayya",
+      "movie": "Akhanda",
+      "year": 2021,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "bhoom-bhaddhal-krack",
+      "title": "Bhoom Bhaddhal",
+      "movie": "Krack",
+      "year": 2021,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "chitti-jathi-ratnalu",
+      "title": "Chitti",
+      "movie": "Jathi Ratnalu",
+      "year": 2021,
+      "composer": "Radhan",
+      "aliases": []
+    },
+    {
+      "id": "maguva-maguva-vakeel-saab",
+      "title": "Maguva Maguva",
+      "movie": "Vakeel Saab",
+      "year": 2021,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "naatu-naatu-rrr",
+      "title": "Naatu Naatu",
+      "movie": "RRR",
+      "year": 2022,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "dosti-rrr",
+      "title": "Dosti",
+      "movie": "RRR",
+      "year": 2022,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "komuram-bheemudo-rrr",
+      "title": "Komuram Bheemudo",
+      "movie": "RRR",
+      "year": 2022,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "lala-bheemla-bheemla-nayak",
+      "title": "Lala Bheemla",
+      "movie": "Bheemla Nayak",
+      "year": 2022,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "kalaavathi-sarkaru-vaari-paata",
+      "title": "Kalaavathi",
+      "movie": "Sarkaru Vaari Paata",
+      "year": 2022,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "penny-sarkaru-vaari-paata",
+      "title": "Penny",
+      "movie": "Sarkaru Vaari Paata",
+      "year": 2022,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "oh-sita-hey-rama-sita-ramam",
+      "title": "Oh Sita Hey Rama",
+      "movie": "Sita Ramam",
+      "year": 2022,
+      "composer": "Vishal Chandrashekhar",
+      "aliases": []
+    },
+    {
+      "id": "inthandham-sita-ramam",
+      "title": "Inthandham",
+      "movie": "Sita Ramam",
+      "year": 2022,
+      "composer": "Vishal Chandrashekhar",
+      "aliases": []
+    },
+    {
+      "id": "dj-tillu-dj-tillu",
+      "title": "DJ Tillu",
+      "movie": "DJ Tillu",
+      "year": 2022,
+      "composer": "Ram Miriyala",
+      "aliases": []
+    },
+    {
+      "id": "boss-party-waltair-veerayya",
+      "title": "Boss Party",
+      "movie": "Waltair Veerayya",
+      "year": 2023,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "poonakaalu-loading-waltair-veerayya",
+      "title": "Poonakaalu Loading",
+      "movie": "Waltair Veerayya",
+      "year": 2023,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "dhoom-dhaam-dhosthaan-dasara",
+      "title": "Dhoom Dhaam Dhosthaan",
+      "movie": "Dasara",
+      "year": 2023,
+      "composer": "Santhosh Narayanan",
+      "aliases": []
+    },
+    {
+      "id": "chamkeela-angeelesi-dasara",
+      "title": "Chamkeela Angeelesi",
+      "movie": "Dasara",
+      "year": 2023,
+      "composer": "Santhosh Narayanan",
+      "aliases": []
+    },
+    {
+      "id": "o-rendu-prema-meghaalila-baby",
+      "title": "O Rendu Prema Meghaalila",
+      "movie": "Baby",
+      "year": 2023,
+      "composer": "Vijai Bulganin",
+      "aliases": []
+    },
+    {
+      "id": "samayama-hi-nanna",
+      "title": "Samayama",
+      "movie": "Hi Nanna",
+      "year": 2023,
+      "composer": "Hesham Abdul Wahab",
+      "aliases": []
+    },
+    {
+      "id": "odiyamma-hi-nanna",
+      "title": "Odiyamma",
+      "movie": "Hi Nanna",
+      "year": 2023,
+      "composer": "Hesham Abdul Wahab",
+      "aliases": []
+    },
+    {
+      "id": "na-roja-nuvve-kushi",
+      "title": "Na Roja Nuvve",
+      "movie": "Kushi",
+      "year": 2023,
+      "composer": "Hesham Abdul Wahab",
+      "aliases": []
+    },
+    {
+      "id": "aradhya-kushi",
+      "title": "Aradhya",
+      "movie": "Kushi",
+      "year": 2023,
+      "composer": "Hesham Abdul Wahab",
+      "aliases": []
+    },
+    {
+      "id": "sooreede-salaar-part-1-ceasefire",
+      "title": "Sooreede",
+      "movie": "Salaar: Part 1 – Ceasefire",
+      "year": 2023,
+      "composer": "Ravi Basrur",
+      "aliases": []
+    },
+    {
+      "id": "kurchi-madathapetti-guntur-kaaram",
+      "title": "Kurchi Madathapetti",
+      "movie": "Guntur Kaaram",
+      "year": 2024,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "dum-masala-guntur-kaaram",
+      "title": "Dum Masala",
+      "movie": "Guntur Kaaram",
+      "year": 2024,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "ticket-eh-konakunda-tillu-square",
+      "title": "Ticket Eh Konakunda",
+      "movie": "Tillu Square",
+      "year": 2024,
+      "composer": "Ram Miriyala",
+      "aliases": []
+    },
+    {
+      "id": "bhairava-anthem-kalki-2898-ad",
+      "title": "Bhairava Anthem",
+      "movie": "Kalki 2898 AD",
+      "year": 2024,
+      "composer": "Santhosh Narayanan",
+      "aliases": []
+    },
+    {
+      "id": "chuttamalle-devara-part-1",
+      "title": "Chuttamalle",
+      "movie": "Devara: Part 1",
+      "year": 2024,
+      "composer": "Anirudh Ravichander",
+      "aliases": []
+    },
+    {
+      "id": "fear-song-devara-part-1",
+      "title": "Fear Song",
+      "movie": "Devara: Part 1",
+      "year": 2024,
+      "composer": "Anirudh Ravichander",
+      "aliases": []
+    },
+    {
+      "id": "srimathi-garu-lucky-baskhar",
+      "title": "Srimathi Garu",
+      "movie": "Lucky Baskhar",
+      "year": 2024,
+      "composer": "G. V. Prakash Kumar",
+      "aliases": []
+    },
+    {
+      "id": "pushpa-pushpa-pushpa-2-the-rule",
+      "title": "Pushpa Pushpa",
+      "movie": "Pushpa 2: The Rule",
+      "year": 2024,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "sooseki-pushpa-2-the-rule",
+      "title": "Sooseki",
+      "movie": "Pushpa 2: The Rule",
+      "year": 2024,
+      "composer": "Devi Sri Prasad",
+      "aliases": [
+        "The Couple Song"
+      ]
+    },
+    {
+      "id": "kissik-pushpa-2-the-rule",
+      "title": "Kissik",
+      "movie": "Pushpa 2: The Rule",
+      "year": 2024,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "peelings-pushpa-2-the-rule",
+      "title": "Peelings",
+      "movie": "Pushpa 2: The Rule",
+      "year": 2024,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jaragandi-game-changer",
+      "title": "Jaragandi",
+      "movie": "Game Changer",
+      "year": 2025,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "naanaa-hyraanaa-game-changer",
+      "title": "Naanaa Hyraanaa",
+      "movie": "Game Changer",
+      "year": 2025,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "dabidi-dibidi-daaku-maharaaj",
+      "title": "Dabidi Dibidi",
+      "movie": "Daaku Maharaaj",
+      "year": 2025,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "godari-gattu-sankranthiki-vasthunam",
+      "title": "Godari Gattu",
+      "movie": "Sankranthiki Vasthunam",
+      "year": 2025,
+      "composer": "Bheems Ceciroleo",
+      "aliases": []
+    },
+    {
+      "id": "bujji-thalli-thandel",
+      "title": "Bujji Thalli",
+      "movie": "Thandel",
+      "year": 2025,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "namo-namah-shivaya-thandel",
+      "title": "Namo Namah Shivaya",
+      "movie": "Thandel",
+      "year": 2025,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "swathi-reddy-mad-square",
+      "title": "Swathi Reddy",
+      "movie": "Mad Square",
+      "year": 2025,
+      "composer": "Bheems Ceciroleo",
+      "aliases": []
+    },
+    {
+      "id": "firestorm-they-call-him-og",
+      "title": "Firestorm",
+      "movie": "They Call Him OG",
+      "year": 2025,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "pachchadanamey-sakhi",
+      "title": "Pachchadanamey",
+      "movie": "Sakhi",
+      "year": 2000,
+      "composer": "A. R. Rahman",
+      "aliases": []
+    },
+    {
+      "id": "manasantha-nuvve-manasantha-nuvve",
+      "title": "Manasantha Nuvve",
+      "movie": "Manasantha Nuvve",
+      "year": 2001,
+      "composer": "R. P. Patnaik",
+      "aliases": []
+    },
+    {
+      "id": "thuneega-thuneega-manasantha-nuvve",
+      "title": "Thuneega Thuneega",
+      "movie": "Manasantha Nuvve",
+      "year": 2001,
+      "composer": "R. P. Patnaik",
+      "aliases": []
+    },
+    {
+      "id": "cheppave-prema-manasantha-nuvve",
+      "title": "Cheppave Prema",
+      "movie": "Manasantha Nuvve",
+      "year": 2001,
+      "composer": "R. P. Patnaik",
+      "aliases": []
+    },
+    {
+      "id": "dont-marry-be-happy-manmadhudu",
+      "title": "Don't Marry Be Happy",
+      "movie": "Manmadhudu",
+      "year": 2002,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "nee-navvula-thellaadhanaanni-aadi",
+      "title": "Nee Navvula Thellaadhanaanni",
+      "movie": "Aadi",
+      "year": 2002,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "nuvvante-pranamani-santosham",
+      "title": "Nuvvante Pranamani",
+      "movie": "Santosham",
+      "year": 2002,
+      "composer": "R. P. Patnaik",
+      "aliases": []
+    },
+    {
+      "id": "ranu-ranu-antune-jayam",
+      "title": "Ranu Ranu Antune",
+      "movie": "Jayam",
+      "year": 2002,
+      "composer": "R. P. Patnaik",
+      "aliases": []
+    },
+    {
+      "id": "priyatama-telusuna-jayam",
+      "title": "Priyatama Telusuna",
+      "movie": "Jayam",
+      "year": 2002,
+      "composer": "R. P. Patnaik",
+      "aliases": []
+    },
+    {
+      "id": "chupultho-guchi-guchi-idiot",
+      "title": "Chupultho Guchi Guchi",
+      "movie": "Idiot",
+      "year": 2002,
+      "composer": "Chakri",
+      "aliases": []
+    },
+    {
+      "id": "cheliya-cheliya-idiot",
+      "title": "Cheliya Cheliya",
+      "movie": "Idiot",
+      "year": 2002,
+      "composer": "Chakri",
+      "aliases": []
+    },
+    {
+      "id": "paadana-theeyaga-vasu",
+      "title": "Paadana Theeyaga",
+      "movie": "Vasu",
+      "year": 2002,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "ghallu-ghallu-indra",
+      "title": "Ghallu Ghallu",
+      "movie": "Indra",
+      "year": 2002,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "bham-bham-bhole-indra",
+      "title": "Bham Bham Bhole",
+      "movie": "Indra",
+      "year": 2002,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "nuvvem-maya-chesavo-okkadu",
+      "title": "Nuvvem Maya Chesavo",
+      "movie": "Okkadu",
+      "year": 2003,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "sahasam-swasaga-okkadu",
+      "title": "Sahasam Swasaga",
+      "movie": "Okkadu",
+      "year": 2003,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "neeve-neeve-amma-nanna-o-tamila-ammayi",
+      "title": "Neeve Neeve",
+      "movie": "Amma Nanna O Tamila Ammayi",
+      "year": 2003,
+      "composer": "Chakri",
+      "aliases": []
+    },
+    {
+      "id": "ammaina-nannaina-simhadri",
+      "title": "Ammaina Nannaina",
+      "movie": "Simhadri",
+      "year": 2003,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "cheema-cheema-simhadri",
+      "title": "Cheema Cheema",
+      "movie": "Simhadri",
+      "year": 2003,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "valliddari-madhya-gangotri",
+      "title": "Valliddari Madhya",
+      "movie": "Gangotri",
+      "year": 2003,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "nuvvunte-naa-jathagaa-arya",
+      "title": "Nuvvunte Naa Jathagaa",
+      "movie": "Arya",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "thakadimitaka-arya",
+      "title": "Thakadimitaka",
+      "movie": "Arya",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "gongura-thotakada-venky",
+      "title": "Gongura Thotakada",
+      "movie": "Venky",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "shankar-dada-mbbs-shankar-dada-m-b-b-s",
+      "title": "Shankar Dada MBBS",
+      "movie": "Shankar Dada M.B.B.S.",
+      "year": 2004,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "kalalu-kane-kalalu-7g-brindavan-colony",
+      "title": "Kalalu Kane Kalalu",
+      "movie": "7G Brindavan Colony",
+      "year": 2004,
+      "composer": "Yuvan Shankar Raja",
+      "aliases": []
+    },
+    {
+      "id": "thalachi-thalachi-7g-brindavan-colony",
+      "title": "Thalachi Thalachi",
+      "movie": "7G Brindavan Colony",
+      "year": 2004,
+      "composer": "Yuvan Shankar Raja",
+      "aliases": []
+    },
+    {
+      "id": "cheliya-cheliya-gharshana",
+      "title": "Cheliya Cheliya",
+      "movie": "Gharshana",
+      "year": 2004,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "neetho-cheppana-athadu",
+      "title": "Neetho Cheppana",
+      "movie": "Athadu",
+      "year": 2005,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "pilla-gaali-allari-athadu",
+      "title": "Pilla Gaali Allari",
+      "movie": "Athadu",
+      "year": 2005,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "niluvaddham-ninu-epudaina-nuvvostanante-nenoddantana",
+      "title": "Niluvaddham Ninu Epudaina",
+      "movie": "Nuvvostanante Nenoddantana",
+      "year": 2005,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jagamanta-kutumbam-naadi-chakram",
+      "title": "Jagamanta Kutumbam Naadi",
+      "movie": "Chakram",
+      "year": 2005,
+      "composer": "Chakri",
+      "aliases": []
+    },
+    {
+      "id": "muvvala-navvakalaa-pournami",
+      "title": "Muvvala Navvakalaa",
+      "movie": "Pournami",
+      "year": 2006,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "laloo-darwaja-bommarillu",
+      "title": "Laloo Darwaja",
+      "movie": "Bommarillu",
+      "year": 2006,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "we-have-a-romeo-bommarillu",
+      "title": "We Have a Romeo",
+      "movie": "Bommarillu",
+      "year": 2006,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "nammaka-thappani-bommarillu",
+      "title": "Nammaka Thappani",
+      "movie": "Bommarillu",
+      "year": 2006,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "orugalluke-pilla-sainikudu",
+      "title": "Orugalluke Pilla",
+      "movie": "Sainikudu",
+      "year": 2006,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "andamaina-manasulo-godavari",
+      "title": "Andamaina Manasulo",
+      "movie": "Godavari",
+      "year": 2006,
+      "composer": "K. M. Radha Krishnan",
+      "aliases": []
+    },
+    {
+      "id": "rama-chakkani-seethaki-godavari",
+      "title": "Rama Chakkani Seethaki",
+      "movie": "Godavari",
+      "year": 2006,
+      "composer": "K. M. Radha Krishnan",
+      "aliases": []
+    },
+    {
+      "id": "choododdhantunna-pokiri",
+      "title": "Choododdhantunna",
+      "movie": "Pokiri",
+      "year": 2006,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "devudaa-devudaa-pokiri",
+      "title": "Devudaa Devudaa",
+      "movie": "Pokiri",
+      "year": 2006,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "padhe-padhe-happy-days",
+      "title": "Padhe Padhe",
+      "movie": "Happy Days",
+      "year": 2007,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "ninne-ninne-desamuduru",
+      "title": "Ninne Ninne",
+      "movie": "Desamuduru",
+      "year": 2007,
+      "composer": "Chakri",
+      "aliases": []
+    },
+    {
+      "id": "nachore-nachore-yamadonga",
+      "title": "Nachore Nachore",
+      "movie": "Yamadonga",
+      "year": 2007,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "rubber-gajulu-yamadonga",
+      "title": "Rubber Gajulu",
+      "movie": "Yamadonga",
+      "year": 2007,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "olammi-tikkareginda-yamadonga",
+      "title": "Olammi Tikkareginda",
+      "movie": "Yamadonga",
+      "year": 2007,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "oka-chinni-navve-aadavari-matalaku-ardhalu-verule",
+      "title": "Oka Chinni Navve",
+      "movie": "Aadavari Matalaku Ardhalu Verule",
+      "year": 2007,
+      "composer": "Yuvan Shankar Raja",
+      "aliases": []
+    },
+    {
+      "id": "enthavaraku-gamyam",
+      "title": "Enthavaraku",
+      "movie": "Gamyam",
+      "year": 2008,
+      "composer": "E. S. Murthy",
+      "aliases": []
+    },
+    {
+      "id": "hrudayam-ekkadunnadi-parugu",
+      "title": "Hrudayam Ekkadunnadi",
+      "movie": "Parugu",
+      "year": 2008,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "nammavemo-parugu",
+      "title": "Nammavemo",
+      "movie": "Parugu",
+      "year": 2008,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "dil-kalaase-kick",
+      "title": "Dil Kalaase",
+      "movie": "Kick",
+      "year": 2009,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "gore-gore-kick",
+      "title": "Gore Gore",
+      "movie": "Kick",
+      "year": 2009,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "jorsey-magadheera",
+      "title": "Jorsey",
+      "movie": "Magadheera",
+      "year": 2009,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "anaganaga-magadheera",
+      "title": "Anaganaga",
+      "movie": "Magadheera",
+      "year": 2009,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "baby-he-loves-you-arya-2",
+      "title": "Baby He Loves You",
+      "movie": "Arya 2",
+      "year": 2009,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "karige-loga-arya-2",
+      "title": "Karige Loga",
+      "movie": "Arya 2",
+      "year": 2009,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "egiripothe-entha-baguntundi-vedam",
+      "title": "Egiripothe Entha Baguntundi",
+      "movie": "Vedam",
+      "year": 2010,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "sada-siva-sanyasi-khaleja",
+      "title": "Sada Siva Sanyasi",
+      "movie": "Khaleja",
+      "year": 2010,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "aaromale-ye-maaya-chesave",
+      "title": "Aaromale",
+      "movie": "Ye Maaya Chesave",
+      "year": 2010,
+      "composer": "A. R. Rahman",
+      "aliases": []
+    },
+    {
+      "id": "manasaa-ye-maaya-chesave",
+      "title": "Manasaa",
+      "movie": "Ye Maaya Chesave",
+      "year": 2010,
+      "composer": "A. R. Rahman",
+      "aliases": []
+    },
+    {
+      "id": "hello-rammante-orange",
+      "title": "Hello Rammante",
+      "movie": "Orange",
+      "year": 2010,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "guruvaram-march-okati-dookudu",
+      "title": "Guruvaram March Okati",
+      "movie": "Dookudu",
+      "year": 2011,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "chulbuli-dookudu",
+      "title": "Chulbuli",
+      "movie": "Dookudu",
+      "year": 2011,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "niharika-oosaravelli",
+      "title": "Niharika",
+      "movie": "Oosaravelli",
+      "year": 2011,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jagadananda-karaka-sri-rama-rajyam",
+      "title": "Jagadananda Karaka",
+      "movie": "Sri Rama Rajyam",
+      "year": 2011,
+      "composer": "Ilaiyaraaja",
+      "aliases": []
+    },
+    {
+      "id": "sir-osthara-businessman",
+      "title": "Sir Osthara",
+      "movie": "Businessman",
+      "year": 2012,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "pilla-chao-businessman",
+      "title": "Pilla Chao",
+      "movie": "Businessman",
+      "year": 2012,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "pilla-gabbar-singh",
+      "title": "Pilla",
+      "movie": "Gabbar Singh",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "mandu-babulam-gabbar-singh",
+      "title": "Mandu Babulam",
+      "movie": "Gabbar Singh",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "vaana-vaana-velluvaye-racha",
+      "title": "Vaana Vaana Velluvaye",
+      "movie": "Racha",
+      "year": 2012,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "chakkani-bike-undi-julayi",
+      "title": "Chakkani Bike Undi",
+      "movie": "Julayi",
+      "year": 2012,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "sutiga-choodaku-ishq",
+      "title": "Sutiga Choodaku",
+      "movie": "Ishq",
+      "year": 2012,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "melikalu-thirige-cameraman-gangatho-rambabu",
+      "title": "Melikalu Thirige",
+      "movie": "Cameraman Gangatho Rambabu",
+      "year": 2012,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "laila-o-laila-naayak",
+      "title": "Laila O Laila",
+      "movie": "Naayak",
+      "year": 2013,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "inka-cheppale-seethamma-vakitlo-sirimalle-chettu",
+      "title": "Inka Cheppale",
+      "movie": "Seethamma Vakitlo Sirimalle Chettu",
+      "year": 2013,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "its-time-to-party-attarintiki-daredi",
+      "title": "It's Time to Party",
+      "movie": "Attarintiki Daredi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "kirraaku-attarintiki-daredi",
+      "title": "Kirraaku",
+      "movie": "Attarintiki Daredi",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jabilli-nuvve-cheppamma-ramayya-vasthavayya",
+      "title": "Jabilli Nuvve Cheppamma",
+      "movie": "Ramayya Vasthavayya",
+      "year": 2013,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "banthi-poola-janaki-baadshah",
+      "title": "Banthi Poola Janaki",
+      "movie": "Baadshah",
+      "year": 2013,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "diamond-girl-baadshah",
+      "title": "Diamond Girl",
+      "movie": "Baadshah",
+      "year": 2013,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "top-lesi-poddi-iddarammayilatho",
+      "title": "Top Lesi Poddi",
+      "movie": "Iddarammayilatho",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "violin-song-iddarammayilatho",
+      "title": "Violin Song",
+      "movie": "Iddarammayilatho",
+      "year": 2013,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "boochade-boochade-race-gurram",
+      "title": "Boochade Boochade",
+      "movie": "Race Gurram",
+      "year": 2014,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "piyo-piyo-re-manam",
+      "title": "Piyo Piyo Re",
+      "movie": "Manam",
+      "year": 2014,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "chinni-chinni-aasalu-manam",
+      "title": "Chinni Chinni Aasalu",
+      "movie": "Manam",
+      "year": 2014,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "super-machi-s-o-satyamurthy",
+      "title": "Super Machi",
+      "movie": "S/O Satyamurthy",
+      "year": 2015,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "seethakalam-s-o-satyamurthy",
+      "title": "Seethakalam",
+      "movie": "S/O Satyamurthy",
+      "year": 2015,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "jaago-srimanthudu",
+      "title": "Jaago",
+      "movie": "Srimanthudu",
+      "year": 2015,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "ramma-ramma-srimanthudu",
+      "title": "Ramma Ramma",
+      "movie": "Srimanthudu",
+      "year": 2015,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "mamatala-talli-baahubali-the-beginning",
+      "title": "Mamatala Talli",
+      "movie": "Baahubali: The Beginning",
+      "year": 2015,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "bhale-bhale-magadivoy-bhale-bhale-magadivoy",
+      "title": "Bhale Bhale Magadivoy",
+      "movie": "Bhale Bhale Magadivoy",
+      "year": 2015,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "ra-mundadugeddam-kanche",
+      "title": "Ra Mundadugeddam",
+      "movie": "Kanche",
+      "year": 2015,
+      "composer": "Chirrantan Bhatt",
+      "aliases": []
+    },
+    {
+      "id": "dikka-dikka-dum-dum-soggade-chinni-nayana",
+      "title": "Dikka Dikka Dum Dum",
+      "movie": "Soggade Chinni Nayana",
+      "year": 2016,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "follow-follow-nannaku-prematho",
+      "title": "Follow Follow",
+      "movie": "Nannaku Prematho",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "love-me-again-nannaku-prematho",
+      "title": "Love Me Again",
+      "movie": "Nannaku Prematho",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "athiloka-sundari-sarrainodu",
+      "title": "Athiloka Sundari",
+      "movie": "Sarrainodu",
+      "year": 2016,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "telusa-telusa-sarrainodu",
+      "title": "Telusa Telusa",
+      "movie": "Sarrainodu",
+      "year": 2016,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "rang-de-a-aa",
+      "title": "Rang De",
+      "movie": "A Aa",
+      "year": 2016,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "anasuya-kosam-a-aa",
+      "title": "Anasuya Kosam",
+      "movie": "A Aa",
+      "year": 2016,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "rock-on-bro-janatha-garage",
+      "title": "Rock On Bro",
+      "movie": "Janatha Garage",
+      "year": 2016,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "evare-premam",
+      "title": "Evare",
+      "movie": "Premam",
+      "year": 2016,
+      "composer": "Rajesh Murugesan",
+      "aliases": []
+    },
+    {
+      "id": "pareshanura-dhruva",
+      "title": "Pareshanura",
+      "movie": "Dhruva",
+      "year": 2016,
+      "composer": "Hiphop Tamizha",
+      "aliases": []
+    },
+    {
+      "id": "ratthaalu-khaidi-no-150",
+      "title": "Ratthaalu",
+      "movie": "Khaidi No. 150",
+      "year": 2017,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "unnattundi-gundey-ninnu-kori",
+      "title": "Unnattundi Gundey",
+      "movie": "Ninnu Kori",
+      "year": 2017,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "telisiney-na-nuvvey-arjun-reddy",
+      "title": "Telisiney Na Nuvvey",
+      "movie": "Arjun Reddy",
+      "year": 2017,
+      "composer": "Radhan",
+      "aliases": []
+    },
+    {
+      "id": "swing-zara-jai-lava-kusa",
+      "title": "Swing Zara",
+      "movie": "Jai Lava Kusa",
+      "year": 2017,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "raavana-jai-lava-kusa",
+      "title": "Raavana",
+      "movie": "Jai Lava Kusa",
+      "year": 2017,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "boom-boom-spyder",
+      "title": "Boom Boom",
+      "movie": "Spyder",
+      "year": 2017,
+      "composer": "Harris Jayaraj",
+      "aliases": []
+    },
+    {
+      "id": "merise-merise-hello",
+      "title": "Merise Merise",
+      "movie": "Hello",
+      "year": 2017,
+      "composer": "Anup Rubens",
+      "aliases": []
+    },
+    {
+      "id": "gaali-vaaluga-agnyaathavaasi",
+      "title": "Gaali Vaaluga",
+      "movie": "Agnyaathavaasi",
+      "year": 2018,
+      "composer": "Anirudh Ravichander",
+      "aliases": []
+    },
+    {
+      "id": "baitikochi-chooste-agnyaathavaasi",
+      "title": "Baitikochi Chooste",
+      "movie": "Agnyaathavaasi",
+      "year": 2018,
+      "composer": "Anirudh Ravichander",
+      "aliases": []
+    },
+    {
+      "id": "allasani-vaari-tholi-prema",
+      "title": "Allasani Vaari",
+      "movie": "Tholi Prema",
+      "year": 2018,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "choosi-choodangaane-chalo",
+      "title": "Choosi Choodangaane",
+      "movie": "Chalo",
+      "year": 2018,
+      "composer": "Mahati Swara Sagar",
+      "aliases": []
+    },
+    {
+      "id": "aa-gattununtaava-rangasthalam",
+      "title": "Aa Gattununtaava",
+      "movie": "Rangasthalam",
+      "year": 2018,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "vasumathi-bharat-ane-nenu",
+      "title": "Vasumathi",
+      "movie": "Bharat Ane Nenu",
+      "year": 2018,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "sada-nannu-mahanati",
+      "title": "Sada Nannu",
+      "movie": "Mahanati",
+      "year": 2018,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "what-the-life-geetha-govindam",
+      "title": "What the Life",
+      "movie": "Geetha Govindam",
+      "year": 2018,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "reddy-ikkada-soodu-aravinda-sametha-veera-raghava",
+      "title": "Reddy Ikkada Soodu",
+      "movie": "Aravinda Sametha Veera Raghava",
+      "year": 2018,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "padi-padi-leche-manasu-padi-padi-leche-manasu",
+      "title": "Padi Padi Leche Manasu",
+      "movie": "Padi Padi Leche Manasu",
+      "year": 2018,
+      "composer": "Vishal Chandrashekhar",
+      "aliases": []
+    },
+    {
+      "id": "yedetthu-mallele-majili",
+      "title": "Yedetthu Mallele",
+      "movie": "Majili",
+      "year": 2019,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "choti-choti-baatein-maharshi",
+      "title": "Choti Choti Baatein",
+      "movie": "Maharshi",
+      "year": 2019,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "nuvve-samastham-maharshi",
+      "title": "Nuvve Samastham",
+      "movie": "Maharshi",
+      "year": 2019,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "giraa-giraa-dear-comrade",
+      "title": "Giraa Giraa",
+      "movie": "Dear Comrade",
+      "year": 2019,
+      "composer": "Justin Prabhakaran",
+      "aliases": []
+    },
+    {
+      "id": "elluvochi-godaramma-gaddalakonda-ganesh",
+      "title": "Elluvochi Godaramma",
+      "movie": "Gaddalakonda Ganesh",
+      "year": 2019,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "sye-raa-title-song-sye-raa-narasimha-reddy",
+      "title": "Sye Raa Title Song",
+      "movie": "Sye Raa Narasimha Reddy",
+      "year": 2019,
+      "composer": "Amit Trivedi",
+      "aliases": [
+        "Sye Raa"
+      ]
+    },
+    {
+      "id": "o-bava-prati-roju-pandage",
+      "title": "O Bava",
+      "movie": "Prati Roju Pandage",
+      "year": 2019,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "ala-vaikunthapurramuloo-ala-vaikunthapurramuloo",
+      "title": "Ala Vaikunthapurramuloo",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "suryudivo-chandrudivo-sarileru-neekevvaru",
+      "title": "Suryudivo Chandrudivo",
+      "movie": "Sarileru Neekevvaru",
+      "year": 2020,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "daang-daang-sarileru-neekevvaru",
+      "title": "Daang Daang",
+      "movie": "Sarileru Neekevvaru",
+      "year": 2020,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "singles-anthem-bheeshma",
+      "title": "Singles Anthem",
+      "movie": "Bheeshma",
+      "year": 2020,
+      "composer": "Mahati Swara Sagar",
+      "aliases": []
+    },
+    {
+      "id": "ranguladdhukunna-uppena",
+      "title": "Ranguladdhukunna",
+      "movie": "Uppena",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "nee-chitram-choosi-love-story",
+      "title": "Nee Chitram Choosi",
+      "movie": "Love Story",
+      "year": 2021,
+      "composer": "Pawan Ch",
+      "aliases": []
+    },
+    {
+      "id": "daakko-daakko-meka-pushpa-the-rise",
+      "title": "Daakko Daakko Meka",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "kanti-papa-vakeel-saab",
+      "title": "Kanti Papa",
+      "movie": "Vakeel Saab",
+      "year": 2021,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "satyameva-jayathe-vakeel-saab",
+      "title": "Satyameva Jayathe",
+      "movie": "Vakeel Saab",
+      "year": 2021,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "pranavalaya-shyam-singha-roy",
+      "title": "Pranavalaya",
+      "movie": "Shyam Singha Roy",
+      "year": 2021,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "sirivennela-shyam-singha-roy",
+      "title": "Sirivennela",
+      "movie": "Shyam Singha Roy",
+      "year": 2021,
+      "composer": "Mickey J. Meyer",
+      "aliases": []
+    },
+    {
+      "id": "leharaayi-most-eligible-bachelor",
+      "title": "Leharaayi",
+      "movie": "Most Eligible Bachelor",
+      "year": 2021,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "etthara-jenda-rrr",
+      "title": "Etthara Jenda",
+      "movie": "RRR",
+      "year": 2022,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "janani-rrr",
+      "title": "Janani",
+      "movie": "RRR",
+      "year": 2022,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "adavi-thalli-maata-bheemla-nayak",
+      "title": "Adavi Thalli Maata",
+      "movie": "Bheemla Nayak",
+      "year": 2022,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "antha-ishtam-bheemla-nayak",
+      "title": "Antha Ishtam",
+      "movie": "Bheemla Nayak",
+      "year": 2022,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "ee-raathale-radhe-shyam",
+      "title": "Ee Raathale",
+      "movie": "Radhe Shyam",
+      "year": 2022,
+      "composer": "Justin Prabhakaran",
+      "aliases": []
+    },
+    {
+      "id": "ma-ma-mahesha-sarkaru-vaari-paata",
+      "title": "Ma Ma Mahesha",
+      "movie": "Sarkaru Vaari Paata",
+      "year": 2022,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "kaanunna-kalyanam-sita-ramam",
+      "title": "Kaanunna Kalyanam",
+      "movie": "Sita Ramam",
+      "year": 2022,
+      "composer": "Vishal Chandrashekhar",
+      "aliases": []
+    },
+    {
+      "id": "hrudayama-major",
+      "title": "Hrudayama",
+      "movie": "Major",
+      "year": 2022,
+      "composer": "Sricharan Pakala",
+      "aliases": []
+    },
+    {
+      "id": "thaar-maar-thakkar-maar-godfather",
+      "title": "Thaar Maar Thakkar Maar",
+      "movie": "Godfather",
+      "year": 2022,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "laahe-laahe-acharya",
+      "title": "Laahe Laahe",
+      "movie": "Acharya",
+      "year": 2022,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "neelambari-acharya",
+      "title": "Neelambari",
+      "movie": "Acharya",
+      "year": 2022,
+      "composer": "Mani Sharma",
+      "aliases": []
+    },
+    {
+      "id": "time-ivvu-pilla-18-pages",
+      "title": "Time Ivvu Pilla",
+      "movie": "18 Pages",
+      "year": 2022,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "suguna-sundari-veera-simha-reddy",
+      "title": "Suguna Sundari",
+      "movie": "Veera Simha Reddy",
+      "year": 2023,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "maa-bava-manobhavalu-veera-simha-reddy",
+      "title": "Maa Bava Manobhavalu",
+      "movie": "Veera Simha Reddy",
+      "year": 2023,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "ori-vaari-dasara",
+      "title": "Ori Vaari",
+      "movie": "Dasara",
+      "year": 2023,
+      "composer": "Santhosh Narayanan",
+      "aliases": []
+    },
+    {
+      "id": "kushi-title-song-kushi",
+      "title": "Kushi Title Song",
+      "movie": "Kushi",
+      "year": 2023,
+      "composer": "Hesham Abdul Wahab",
+      "aliases": []
+    },
+    {
+      "id": "premisthunna-baby",
+      "title": "Premisthunna",
+      "movie": "Baby",
+      "year": 2023,
+      "composer": "Vijai Bulganin",
+      "aliases": []
+    },
+    {
+      "id": "jai-shri-ram-adipurush",
+      "title": "Jai Shri Ram",
+      "movie": "Adipurush",
+      "year": 2023,
+      "composer": "Ajay–Atul",
+      "aliases": []
+    },
+    {
+      "id": "ram-sita-ram-adipurush",
+      "title": "Ram Sita Ram",
+      "movie": "Adipurush",
+      "year": 2023,
+      "composer": "Sachet–Parampara",
+      "aliases": []
+    },
+    {
+      "id": "gaaju-bomma-hi-nanna",
+      "title": "Gaaju Bomma",
+      "movie": "Hi Nanna",
+      "year": 2023,
+      "composer": "Hesham Abdul Wahab",
+      "aliases": []
+    },
+    {
+      "id": "oh-my-baby-guntur-kaaram",
+      "title": "Oh My Baby",
+      "movie": "Guntur Kaaram",
+      "year": 2024,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "radhika-tillu-square",
+      "title": "Radhika",
+      "movie": "Tillu Square",
+      "year": 2024,
+      "composer": "Ram Miriyala",
+      "aliases": []
+    },
+    {
+      "id": "nandanandanaa-family-star",
+      "title": "Nandanandanaa",
+      "movie": "Family Star",
+      "year": 2024,
+      "composer": "Gopi Sundar",
+      "aliases": []
+    },
+    {
+      "id": "daavudi-devara-part-1",
+      "title": "Daavudi",
+      "movie": "Devara: Part 1",
+      "year": 2024,
+      "composer": "Anirudh Ravichander",
+      "aliases": []
+    },
+    {
+      "id": "ayudha-pooja-devara-part-1",
+      "title": "Ayudha Pooja",
+      "movie": "Devara: Part 1",
+      "year": 2024,
+      "composer": "Anirudh Ravichander",
+      "aliases": []
+    },
+    {
+      "id": "dhop-game-changer",
+      "title": "Dhop",
+      "movie": "Game Changer",
+      "year": 2025,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "raa-macha-macha-game-changer",
+      "title": "Raa Macha Macha",
+      "movie": "Game Changer",
+      "year": 2025,
+      "composer": "S. Thaman",
+      "aliases": []
+    },
+    {
+      "id": "meenu-sankranthiki-vasthunam",
+      "title": "Meenu",
+      "movie": "Sankranthiki Vasthunam",
+      "year": 2025,
+      "composer": "Bheems Ceciroleo",
+      "aliases": []
+    },
+    {
+      "id": "blockbuster-pongal-sankranthiki-vasthunam",
+      "title": "Blockbuster Pongal",
+      "movie": "Sankranthiki Vasthunam",
+      "year": 2025,
+      "composer": "Bheems Ceciroleo",
+      "aliases": []
+    },
+    {
+      "id": "hilesso-hilessa-thandel",
+      "title": "Hilesso Hilessa",
+      "movie": "Thandel",
+      "year": 2025,
+      "composer": "Devi Sri Prasad",
+      "aliases": []
+    },
+    {
+      "id": "maata-vinaali-hari-hara-veera-mallu",
+      "title": "Maata Vinaali",
+      "movie": "Hari Hara Veera Mallu",
+      "year": 2025,
+      "composer": "M. M. Keeravani",
+      "aliases": []
+    },
+    {
+      "id": "suvvi-suvvi-they-call-him-og",
+      "title": "Suvvi Suvvi",
+      "movie": "They Call Him OG",
+      "year": 2025,
+      "composer": "S. Thaman",
+      "aliases": []
+    }
+  ],
+  "singers": [
+    "Sid Sriram",
+    "S. P. Balasubrahmanyam",
+    "K. S. Chithra",
+    "Shreya Ghoshal",
+    "Karthik",
+    "Anurag Kulkarni",
+    "Mangli",
+    "Armaan Malik",
+    "Rahul Sipligunj",
+    "Kaala Bhairava",
+    "Sunitha",
+    "Geetha Madhuri",
+    "Haricharan",
+    "Shankar Mahadevan",
+    "Javed Ali",
+    "Chinmayi Sripaada",
+    "Shweta Mohan",
+    "Hemachandra",
+    "Revanth",
+    "Ramya Behara",
+    "Mohana Bhogaraju",
+    "Dhanunjay",
+    "Ram Miriyala",
+    "Sonu Nigam",
+    "Udit Narayan",
+    "Tippu",
+    "Mano",
+    "Mallikarjun",
+    "Ranjith",
+    "Benny Dayal",
+    "Vijay Prakash",
+    "Indravathi Chauhan",
+    "Madhu Priya",
+    "Yazin Nizar",
+    "Nakash Aziz",
+    "Kailash Kher",
+    "Vijay Yesudas",
+    "Sreerama Chandra",
+    "Adnan Sami",
+    "Shaan",
+    "Hariharan",
+    "Kousalya",
+    "Usha",
+    "Prudhvi Chandra"
+  ],
+  "songStoryCards": [
+    {
+      "id": "naatu-naatu",
+      "answer": "Naatu Naatu",
+      "movie": "RRR",
+      "year": 2022,
+      "clues": [
+        "Two friends gatecrash a posh colonial-era party and out-dance the snobs in a test of stamina.",
+        "The title is one word said twice. It means ‘rustic’, or ‘local’.",
+        "RRR (2022) · music by M. M. Keeravani · won the Oscar for Best Original Song."
+      ]
+    },
+    {
+      "id": "dosti",
+      "answer": "Dosti",
+      "movie": "RRR",
+      "year": 2022,
+      "clues": [
+        "A montage of a revolutionary and an undercover cop becoming the best of friends.",
+        "The title is a single word for friendship.",
+        "RRR (2022) · music by M. M. Keeravani."
+      ]
+    },
+    {
+      "id": "komuram-bheemudo",
+      "answer": "Komuram Bheemudo",
+      "movie": "RRR",
+      "year": 2022,
+      "clues": [
+        "Whipped and ordered to kneel, a tribal hero answers with a defiant, haunting song.",
+        "The title is the hero’s own name, sung out as a call.",
+        "RRR (2022) · music by M. M. Keeravani."
+      ]
+    },
+    {
+      "id": "samajavaragamana",
+      "answer": "Samajavaragamana",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "clues": [
+        "A gentle plea: the hero follows the heroine around, begging for one look while she pretends not to care.",
+        "The title is a classical word, also the name of a famous Thyagaraja composition.",
+        "Ala Vaikunthapurramuloo (2020) · sung by Sid Sriram · music by Thaman S."
+      ]
+    },
+    {
+      "id": "butta-bomma",
+      "answer": "Butta Bomma",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "clues": [
+        "A breezy song where the hero admits a girl has completely taken over his heart.",
+        "The title means ‘little doll’.",
+        "Ala Vaikunthapurramuloo (2020) · sung by Armaan Malik · music by Thaman S."
+      ]
+    },
+    {
+      "id": "ramuloo-ramulaa",
+      "answer": "Ramuloo Ramulaa",
+      "movie": "Ala Vaikunthapurramuloo",
+      "year": 2020,
+      "clues": [
+        "A folk-flavoured number at a family function that gets everyone, young and old, on the dance floor.",
+        "The title is a girl’s name, called out twice.",
+        "Ala Vaikunthapurramuloo (2020) · music by Thaman S."
+      ]
+    },
+    {
+      "id": "inkem-inkem",
+      "answer": "Inkem Inkem Inkem Kaavaale",
+      "movie": "Geetha Govindam",
+      "year": 2018,
+      "clues": [
+        "A man can’t believe his luck: the woman he loves is finally beside him.",
+        "The title asks ‘what more, what more, what more could I want?’",
+        "Geetha Govindam (2018) · sung by Sid Sriram · music by Gopi Sundar."
+      ]
+    },
+    {
+      "id": "srivalli",
+      "answer": "Srivalli",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "clues": [
+        "A rough-edged smuggler is floored by a village girl and can’t stop staring at her.",
+        "The title is the heroine’s name.",
+        "Pushpa: The Rise (2021) · sung by Sid Sriram · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "oo-antava",
+      "answer": "Oo Antava",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "clues": [
+        "A sharp, teasing item song that calls out how men really look at women.",
+        "The title asks ‘will you say “oh”?’",
+        "Pushpa: The Rise (2021) · sung by Indravathi Chauhan · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "saami-saami",
+      "answer": "Saami Saami",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "clues": [
+        "The heroine dances at a village fair, singing about the man she’s fallen for.",
+        "The title is an affectionate word for ‘my lord’, said twice.",
+        "Pushpa: The Rise (2021) · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "seeti-maar",
+      "answer": "Seeti Maar",
+      "movie": "Duvvada Jagannadham",
+      "year": 2017,
+      "clues": [
+        "A flashy dance number where the hero shows off moves worth whistling at.",
+        "The title means ‘blow a whistle’.",
+        "Duvvada Jagannadham (2017) · Allu Arjun · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "neeli-neeli-aakasam",
+      "answer": "Neeli Neeli Aakasam",
+      "movie": "30 Rojullo Preminchadam Ela",
+      "year": 2020,
+      "clues": [
+        "A lover lists all the grand things he wishes he could give the girl he loves.",
+        "The title means ‘blue, blue sky’.",
+        "30 Rojullo Preminchadam Ela (2020) · sung by Sid Sriram and Sunitha · music by Anup Rubens."
+      ]
+    },
+    {
+      "id": "kurchi-madathapetti",
+      "answer": "Kurchi Madathapetti",
+      "movie": "Guntur Kaaram",
+      "year": 2024,
+      "clues": [
+        "A loud mass dance number whose title started life as a viral internet catchphrase.",
+        "The title is about folding up a chair.",
+        "Guntur Kaaram (2024) · Mahesh Babu · music by Thaman S."
+      ]
+    },
+    {
+      "id": "kalaavathi",
+      "answer": "Kalaavathi",
+      "movie": "Sarkaru Vaari Paata",
+      "year": 2022,
+      "clues": [
+        "The hero sings that he’s been completely hooked by a girl’s charm.",
+        "The title is the girl’s name.",
+        "Sarkaru Vaari Paata (2022) · sung by Sid Sriram · music by Thaman S."
+      ]
+    },
+    {
+      "id": "vachinde",
+      "answer": "Vachinde",
+      "movie": "Fidaa",
+      "year": 2017,
+      "clues": [
+        "A spirited village girl dances in the rain, teasing that her man has finally turned up.",
+        "The title means ‘he has come’, in Telangana dialect.",
+        "Fidaa (2017) · sung by Madhu Priya · music by Shakthikanth Karthick."
+      ]
+    },
+    {
+      "id": "jigelu-rani",
+      "answer": "Jigelu Rani",
+      "movie": "Rangasthalam",
+      "year": 2018,
+      "clues": [
+        "A dancer performs at a village fair while the men compete for her attention.",
+        "The title is a ‘sparkly queen’ nickname.",
+        "Rangasthalam (2018) · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "rangamma-mangamma",
+      "answer": "Rangamma Mangamma",
+      "movie": "Rangasthalam",
+      "year": 2018,
+      "clues": [
+        "A village girl teases the hard-of-hearing hero, who doesn’t catch a word of it.",
+        "The title is two rhyming women’s names.",
+        "Rangasthalam (2018) · sung by M. M. Manasi · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "dheevara",
+      "answer": "Dheevara",
+      "movie": "Baahubali: The Beginning",
+      "year": 2015,
+      "clues": [
+        "The hero scales a giant waterfall, chasing a vision of a mysterious woman.",
+        "The title calls out to a brave hero.",
+        "Baahubali: The Beginning (2015) · music by M. M. Keeravani."
+      ]
+    },
+    {
+      "id": "saahore-baahubali",
+      "answer": "Saahore Baahubali",
+      "movie": "Baahubali 2: The Conclusion",
+      "year": 2017,
+      "clues": [
+        "A whole kingdom hails its hero in a triumphant anthem.",
+        "The title says ‘hail’ to the hero, by name.",
+        "Baahubali 2: The Conclusion (2017) · music by M. M. Keeravani."
+      ]
+    },
+    {
+      "id": "manohari",
+      "answer": "Manohari",
+      "movie": "Baahubali: The Beginning",
+      "year": 2015,
+      "clues": [
+        "A seductive dance number in the middle of a war epic.",
+        "The title means ‘enchanting woman’.",
+        "Baahubali: The Beginning (2015) · music by M. M. Keeravani."
+      ]
+    },
+    {
+      "id": "pakka-local",
+      "answer": "Pakka Local",
+      "movie": "Janatha Garage",
+      "year": 2016,
+      "clues": [
+        "A loud item song celebrating being proudly, completely local.",
+        "The title means ‘totally local’.",
+        "Janatha Garage (2016) · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "mind-block",
+      "answer": "Mind Block",
+      "movie": "Sarileru Neekevvaru",
+      "year": 2020,
+      "clues": [
+        "A high-energy mass dance number for the hero, an army major.",
+        "The title is an English phrase for being stunned speechless.",
+        "Sarileru Neekevvaru (2020) · Mahesh Babu · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "nee-kannu-neeli-samudram",
+      "answer": "Nee Kannu Neeli Samudram",
+      "movie": "Uppena",
+      "year": 2021,
+      "clues": [
+        "A fisherman’s son falls for a rich girl and compares her eyes to the ocean.",
+        "The title says ‘your eyes are a blue sea’.",
+        "Uppena (2021) · music by Devi Sri Prasad."
+      ]
+    },
+    {
+      "id": "undiporaadhey",
+      "answer": "Undiporaadhey",
+      "movie": "Hushaaru",
+      "year": 2018,
+      "clues": [
+        "A heartbroken man begs the woman leaving him to stay.",
+        "The title is a plea: ‘won’t you stay?’",
+        "Hushaaru (2018) · sung by Sid Sriram."
+      ]
+    }
+  ],
+  "memeDialogueCards": [
+    {
+      "id": "commit-ayithe",
+      "answer": "Okkasaari commit ayithe, naa maata nene vinanu",
+      "movie": "Pokiri",
+      "year": 2006,
+      "clues": [
+        "Used when someone has made up their mind and nothing will change it.",
+        "A cool, unshakeable hero explains that once he gives his word, even he can’t talk himself out of it.",
+        "Mahesh Babu · Pokiri (2006)."
+      ]
+    },
+    {
+      "id": "pandugadu",
+      "answer": "Evadu kodithe dimma tirigi mind block avvuddo, aade Pandugadu",
+      "movie": "Pokiri",
+      "year": 2006,
+      "clues": [
+        "Used to introduce whoever is the absolute best at something.",
+        "The hero describes the one man whose punch leaves you dizzy, and reveals that man is him.",
+        "Mahesh Babu · Pokiri (2006)."
+      ]
+    },
+    {
+      "id": "tikkundi-lekkundi",
+      "answer": "Naaku konchem tikkundi, kaani daaniki oka lekkundi",
+      "movie": "Gabbar Singh",
+      "year": 2012,
+      "clues": [
+        "Used when you do something strange but insist you know exactly what you’re doing.",
+        "A swaggering cop admits he’s a little crazy, but says there’s a method to it.",
+        "Pawan Kalyan · Gabbar Singh (2012)."
+      ]
+    },
+    {
+      "id": "trend-set",
+      "answer": "Nenu trend follow avvanu, trend set chestha",
+      "movie": "Gabbar Singh",
+      "year": 2012,
+      "clues": [
+        "Used by anyone doing their own thing instead of copying everyone else.",
+        "The cop hero brushes off the latest fashion: he doesn’t follow it, he starts it.",
+        "Pawan Kalyan · Gabbar Singh (2012)."
+      ]
+    },
+    {
+      "id": "vanda-mandi",
+      "answer": "Okkokkadini kaadu Sher Khan, vanda mandini okesaari rammanu",
+      "movie": "Magadheera",
+      "year": 2009,
+      "clues": [
+        "Used when you’re ready to take on everything at once, not one by one.",
+        "A warrior tells the enemy commander to stop sending soldiers one at a time and send a hundred together.",
+        "Ram Charan · Magadheera (2009)."
+      ]
+    },
+    {
+      "id": "pushpa-fire",
+      "answer": "Pushpa ante flower anukuntiva? Fire!",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "clues": [
+        "Used when someone underestimates you because of how you look or sound.",
+        "A smuggler warns that his name may sound like a flower, but he’s anything but soft.",
+        "Allu Arjun · Pushpa: The Rise (2021)."
+      ]
+    },
+    {
+      "id": "thaggede-le",
+      "answer": "Thaggedhe le",
+      "movie": "Pushpa: The Rise",
+      "year": 2021,
+      "clues": [
+        "Used when you refuse to back down, no matter what. Usually with a chin swipe.",
+        "The hero sweeps his hand under his chin and says two words: he will never bow.",
+        "Allu Arjun · Pushpa: The Rise (2021)."
+      ]
+    },
+    {
+      "id": "flute-jinka",
+      "answer": "Flute jinka mundu oodu, simham mundu kaadu",
+      "movie": "Legend",
+      "year": 2014,
+      "clues": [
+        "Used to warn someone that their tricks won’t work on you.",
+        "The hero tells a villain: play your flute for a deer, not in front of a lion.",
+        "Nandamuri Balakrishna · Legend (2014)."
+      ]
+    },
+    {
+      "id": "naa-chavu",
+      "answer": "Naa chavu nenu chastha, neekenduku?",
+      "movie": "Pelli Choopulu",
+      "year": 2016,
+      "clues": [
+        "Used to tell someone to stop worrying about choices that are yours to make.",
+        "A friend snaps back, deadpan: if I’m going to ruin my life, that’s my business.",
+        "Priyadarshi · Pelli Choopulu (2016)."
+      ]
+    },
+    {
+      "id": "antha-meere",
+      "answer": "Anthaa meere chesaaru",
+      "movie": "Bommarillu",
+      "year": 2006,
+      "clues": [
+        "Used when someone controls every decision and leaves you none.",
+        "A son finally tells his loving but overbearing father that he has decided everything in his life.",
+        "Siddharth · Bommarillu (2006)."
+      ]
+    },
+    {
+      "id": "feel-my-love",
+      "answer": "Feel my love",
+      "movie": "Arya",
+      "year": 2004,
+      "clues": [
+        "Used for a one-sided crush who just won’t give up.",
+        "A cheerful hero asks the girl to simply feel his love, whether or not she loves him back.",
+        "Allu Arjun · Arya (2004)."
+      ]
+    },
+    {
+      "id": "siddharth-roy",
+      "answer": "Siddhu… Siddharth Roy",
+      "movie": "Kushi",
+      "year": 2001,
+      "clues": [
+        "Used when you introduce yourself with way too much style.",
+        "A college hero gives his name the slow, cool, James Bond way.",
+        "Pawan Kalyan · Kushi (2001)."
+      ]
+    }
+  ],
+  "soundAlikeMoviePuzzles": [
+    {
+      "id": "movies:baahubali",
+      "clue": "BAR WHO BALLY",
+      "answer": "Baahubali",
+      "aliases": [
+        "Bahubali"
+      ],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:prabhas",
+      "clue": "PRAWN BUS",
+      "answer": "Prabhas",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:eega",
+      "clue": "EAGER",
+      "answer": "Eega",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:khushi",
+      "clue": "COO SHE",
+      "answer": "Khushi",
+      "aliases": [
+        "Kushi"
+      ],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:okkadu",
+      "clue": "OAK CUD DO",
+      "answer": "Okkadu",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:allu-arjun",
+      "clue": "AL LOO ARE GUN",
+      "answer": "Allu Arjun",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:tollywood",
+      "clue": "TALL EVE WOULD",
+      "answer": "Tollywood",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:nani",
+      "clue": "NAH KNEE",
+      "answer": "Nani",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:rrr",
+      "clue": "EAR ARE ARE",
+      "answer": "RRR",
+      "aliases": [
+        "Triple R"
+      ],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:arya",
+      "clue": "ARE YUH",
+      "answer": "Arya",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "movies:magadheera",
+      "clue": "MUG A DEAR A",
+      "answer": "Magadheera",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:pokiri",
+      "clue": "POKE EERIE",
+      "answer": "Pokiri",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:bommarillu",
+      "clue": "BOMB ARE ILL LOO",
+      "answer": "Bommarillu",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:mahanati",
+      "clue": "MA HUN NOT TEA",
+      "answer": "Mahanati",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:sita-ramam",
+      "clue": "SEA TAR RUM UM",
+      "answer": "Sita Ramam",
+      "aliases": [
+        "Seetha Ramam"
+      ],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:dookudu",
+      "clue": "DUE CUE DO",
+      "answer": "Dookudu",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:athadu",
+      "clue": "AT THAT DO",
+      "answer": "Athadu",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:jalsa",
+      "clue": "GEL SAW",
+      "answer": "Jalsa",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:chiranjeevi",
+      "clue": "CHEER RUN GEE WE",
+      "answer": "Chiranjeevi",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:mahesh-babu",
+      "clue": "MY HASH BUB OO",
+      "answer": "Mahesh Babu",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:pawan-kalyan",
+      "clue": "POW ONE CALL YARN",
+      "answer": "Pawan Kalyan",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:nagarjuna",
+      "clue": "NUG ARE JOON A",
+      "answer": "Nagarjuna",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:venkatesh",
+      "clue": "VAN COT ASH",
+      "answer": "Venkatesh",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:samantha",
+      "clue": "SUMMON TAR",
+      "answer": "Samantha",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:ram-charan",
+      "clue": "RUN MAR CHAIR RUN",
+      "answer": "Ram Charan",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:simhadri",
+      "clue": "SEEM HOD REE",
+      "answer": "Simhadri",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:naatu-naatu",
+      "clue": "NOTE TOO NAH TOO",
+      "answer": "Naatu Naatu",
+      "aliases": [
+        "Natu Natu"
+      ],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:arjun-reddy",
+      "clue": "ARE JUNE RAID HE",
+      "answer": "Arjun Reddy",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:savitri",
+      "clue": "SAW IT REE",
+      "answer": "Savitri",
+      "aliases": [
+        "Savithri"
+      ],
+      "category": "movies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "movies:rajamouli",
+      "clue": "RIDGE A MOLE EE",
+      "answer": "Rajamouli",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "movies:rangasthalam",
+      "clue": "RUNG GUS TALL UM",
+      "answer": "Rangasthalam",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "movies:geetha-govindam",
+      "clue": "GATE TOGO WIN DUMB",
+      "answer": "Geetha Govindam",
+      "aliases": [
+        "Geeta Govindam"
+      ],
+      "category": "movies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "movies:attarintiki-daredi",
+      "clue": "OTTER RAN TEA KEY THERE EDDY",
+      "answer": "Attarintiki Daredi",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "movies:junior-ntr",
+      "clue": "JEW NEAR EN TEA ARE",
+      "answer": "Junior NTR",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "movies:brahmanandam",
+      "clue": "BRUM MAN UN DUMB",
+      "answer": "Brahmanandam",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "movies:trivikram",
+      "clue": "TREE VICAR AM",
+      "answer": "Trivikram",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "hard"
+    },
+    {
+      "id": "movies:vijay-deverakonda",
+      "clue": "VEE JAYS DEVOUR A CON DUH",
+      "answer": "Vijay Deverakonda",
+      "aliases": [],
+      "category": "movies",
+      "difficulty": "hard"
+    }
+  ],
+  "worldMovieWords": [
+    {
+      "id": "movies:titanic",
+      "text": "Titanic",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:jaws",
+      "text": "Jaws",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:frozen",
+      "text": "Frozen",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:the-lion-king",
+      "text": "The Lion King",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:spider-man",
+      "text": "Spider-Man",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:finding-nemo",
+      "text": "Finding Nemo",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:toy-story",
+      "text": "Toy Story",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:batman",
+      "text": "Batman",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:jurassic-park",
+      "text": "Jurassic Park",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:sholay",
+      "text": "Sholay",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:harry-potter",
+      "text": "Harry Potter",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:king-kong",
+      "text": "King Kong",
+      "category": "movies",
+      "difficulty": "easy",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:avatar",
+      "text": "Avatar",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:baahubali",
+      "text": "Baahubali",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "tollywood",
+        "india"
+      ]
+    },
+    {
+      "id": "movies:3-idiots",
+      "text": "3 Idiots",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:lagaan",
+      "text": "Lagaan",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:star-wars",
+      "text": "Star Wars",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:the-jungle-book",
+      "text": "The Jungle Book",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:up",
+      "text": "Up",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:rrr",
+      "text": "RRR",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "tollywood",
+        "india"
+      ]
+    },
+    {
+      "id": "movies:cars",
+      "text": "Cars",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:krrish",
+      "text": "Krrish",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:ghostbusters",
+      "text": "Ghostbusters",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:shrek",
+      "text": "Shrek",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "animated"
+      ]
+    },
+    {
+      "id": "movies:dangal",
+      "text": "Dangal",
+      "category": "movies",
+      "difficulty": "medium",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:inception",
+      "text": "Inception",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:mr-india",
+      "text": "Mr. India",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:taare-zameen-par",
+      "text": "Taare Zameen Par",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:pk",
+      "text": "PK",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:gravity",
+      "text": "Gravity",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:the-matrix",
+      "text": "The Matrix",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:life-of-pi",
+      "text": "Life of Pi",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:jab-we-met",
+      "text": "Jab We Met",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:back-to-the-future",
+      "text": "Back to the Future",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:dilwale-dulhania-le-jayenge",
+      "text": "Dilwale Dulhania Le Jayenge",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "bollywood"
+      ]
+    },
+    {
+      "id": "movies:interstellar",
+      "text": "Interstellar",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "hollywood"
+      ]
+    },
+    {
+      "id": "movies:pushpa",
+      "text": "Pushpa",
+      "category": "movies",
+      "difficulty": "hard",
+      "tags": [
+        "tollywood",
+        "india"
+      ]
+    }
   ]
 }

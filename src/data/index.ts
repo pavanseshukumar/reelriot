@@ -1,4 +1,5 @@
 import raw from './movie-games-data.json';
+import songSnapshot from './songs.json';
 import wiki from './wikidata-movies.json';
 
 export type Movie = {
@@ -17,7 +18,26 @@ export type EmojiMovie = Movie & { emoji: string };
 
 export type Song = { id: string; title: string; movie: string; year: number; composer: string; aliases: string[] };
 
-export type ClueCard = { id: string; answer: string; movie: string; year: number; clues: [string, string, string] };
+/** A real soundtrack track: iTunes for the track and clip, Wikidata for the film and composer (scripts/snapshot-songs.mjs). */
+export type FilmSong = {
+  id: string;
+  title: string;
+  movie: string;
+  movieId: string;
+  movieAliases?: string[];
+  year: number;
+  links: number;
+  composer: string;
+  /** iTunes artistName, as credited. */
+  artist: string;
+  /** Singers from the credit, composer and placeholders dropped. */
+  singers: string[];
+  preview: string;
+  artwork?: string;
+  trackUrl?: string;
+};
+
+export const filmSongs: FilmSong[] = (songSnapshot as { songs: FilmSong[] }).songs;
 
 type Data = {
   movies: Movie[];
@@ -25,8 +45,6 @@ type Data = {
   emojiMovies: EmojiMovie[];
   songs: Song[];
   singers: string[];
-  songStoryCards: ClueCard[];
-  memeDialogueCards: ClueCard[];
 };
 
 const data = raw as unknown as Partial<Data>;
@@ -36,8 +54,6 @@ export const fillTheFilmExtraMovies: Movie[] = data.fillTheFilmExtraMovies ?? []
 export const emojiMovies: EmojiMovie[] = data.emojiMovies ?? [];
 export const songs: Song[] = data.songs ?? [];
 export const singers: string[] = data.singers ?? [];
-export const songStoryCards: ClueCard[] = data.songStoryCards ?? [];
-export const memeDialogueCards: ClueCard[] = data.memeDialogueCards ?? [];
 
 /** Emoji are space-separated, one tile each. */
 export function emojiTiles(movie: EmojiMovie) {

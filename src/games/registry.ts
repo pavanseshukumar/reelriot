@@ -22,22 +22,6 @@ export const GAMES: GameInfo[] = [
     href: '/games/emoji-talkies',
   },
   {
-    slug: 'song-story',
-    name: 'Song Story',
-    tagline: 'A Telugu film song described in English, one clue at a time. Name it on the first clue for 100.',
-    meta: 'Say it aloud',
-    offline: true,
-    href: null,
-  },
-  {
-    slug: 'meme-dialogue',
-    name: 'Meme Dialogue',
-    tagline: 'Read when the meme gets used, then say the famous Telugu movie dialogue out loud. Fewer clues, more points.',
-    meta: 'Say it aloud',
-    offline: true,
-    href: null,
-  },
-  {
     slug: 'jumble-rumble',
     name: 'Jumble Rumble',
     tagline: 'Unscramble a Telugu movie title against the clock. Miss it, and the next team gets a steal.',
@@ -68,7 +52,7 @@ export const GAMES: GameInfo[] = [
     tagline: 'Every team gets its own hidden song title. Call letters, guard your 3 lives, and name it early: every letter costs 10.',
     meta: '3 lives',
     offline: true,
-    href: null,
+    href: '/games/guess-the-song',
   },
   {
     slug: 'tune-in',
@@ -76,7 +60,7 @@ export const GAMES: GameInfo[] = [
     tagline: 'Play and pause a 30-second song clip, then name the Telugu movie. Guess within 5 seconds for 100.',
     meta: '30 s clips',
     offline: false,
-    href: null,
+    href: '/games/tune-in',
   },
   {
     slug: 'music-director',
@@ -84,7 +68,7 @@ export const GAMES: GameInfo[] = [
     tagline: 'Just listen: no song name, no movie. Pick the music director from four. Quick answers score more.',
     meta: 'Pick from 4',
     offline: false,
-    href: null,
+    href: '/games/music-director',
   },
   {
     slug: 'name-the-singer',
@@ -92,7 +76,7 @@ export const GAMES: GameInfo[] = [
     tagline: 'Hear the voice, pick the playback singer from four. Sid Sriram or Anurag Kulkarni?',
     meta: 'Pick from 4',
     offline: false,
-    href: null,
+    href: '/games/name-the-singer',
   },
   {
     slug: 'poster-puzzle',
