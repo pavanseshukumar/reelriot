@@ -54,7 +54,8 @@
     "snapshot:hotcold": "node scripts/snapshot-hotcold.mjs",
     "snapshot:posters": "node scripts/snapshot-posters.mjs",
     "snapshot:songs": "node scripts/snapshot-songs.mjs",
-    "snapshot:translations": "node scripts/snapshot-translations.mjs"
+    "snapshot:translations": "node scripts/snapshot-translations.mjs",
+    "icons": "node scripts/render-icon.mjs"
   },
   "private": true
 }
