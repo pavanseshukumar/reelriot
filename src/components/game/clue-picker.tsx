@@ -22,7 +22,7 @@ export function CluePicker({
   onBuy: (key: ClueKey) => void;
 }) {
   return (
-    <Sheet open={open} onClose={onClose} title={`Buy a clue · −${cost}`}>
+    <Sheet open={open} onClose={onClose} title={cost > 0 ? `Buy a clue · −${cost}` : "Pick a clue · your turn passes"}>
       <View style={styles.list}>
         {CLUE_ROWS.map((row) => {
           const enabled = canBuyClue(movie, shown, row.key);
@@ -44,7 +44,7 @@ export function CluePicker({
                   {already ? 'Already shown' : clueValue(movie, row.key) == null ? 'Not known for this one' : row.hint}
                 </T>
               </View>
-              {enabled && <T variant="number" tone="gold">−{cost}</T>}
+              {enabled && cost > 0 && <T variant="number" tone="gold">−{cost}</T>}
             </Pressable>
           );
         })}

@@ -60,7 +60,7 @@ export const GAMES: GameInfo[] = [
       'Every team works down its own list of Telugu movie blanks. Guess right to go again; ask for a letter or clue and the turn passes.',
     meta: 'Chained titles',
     offline: true,
-    href: null,
+    href: '/games/fill-the-film',
   },
   {
     slug: 'guess-the-song',
