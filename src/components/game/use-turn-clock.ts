@@ -34,7 +34,7 @@ export function useTurnClock(clock: Clock, handlers: Handlers) {
   }, [running]);
 
   useEffect(() => {
-    if (!running || clock.endsAt == null) return;
+    if (!running || clock.endsAt == null || clock.durationMs <= 0) return;
     const t = Date.now();
     if (remainingMs(clock, t) <= 0 && firedFor.current !== clock.endsAt) {
       firedFor.current = clock.endsAt;

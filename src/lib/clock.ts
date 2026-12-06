@@ -39,13 +39,18 @@ export function elapsedFraction(clock: Clock, now: number) {
   return Math.min(1, Math.max(0, 1 - remainingMs(clock, now) / clock.durationMs));
 }
 
+/** A durationMs of 0 means an untimed turn: it never runs out. */
+export const isUntimed = (clock: Clock) => clock.durationMs <= 0;
+
 /** Accepts actions up to GRACE_MS after the deadline. */
 export function isWithinTime(clock: Clock, now: number) {
+  if (clock.status === 'running' && isUntimed(clock)) return true;
   return clock.status === 'running' && clock.endsAt != null && now <= clock.endsAt + GRACE_MS;
 }
 
-/** A TIME_UP that fires more than GRACE_MS early is ignored. */
+/** A TIME_UP that fires more than GRACE_MS early is ignored. Untimed turns never time out. */
 export function isTimeUp(clock: Clock, now: number) {
+  if (isUntimed(clock)) return false;
   return clock.status === 'running' && clock.endsAt != null && now >= clock.endsAt - GRACE_MS;
 }
 

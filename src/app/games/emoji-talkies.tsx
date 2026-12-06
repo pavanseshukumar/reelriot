@@ -137,7 +137,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
 
   if (state.clock.status === 'ready') {
     return (
-      <Screen back kicker={roundLabel} title={NAME} right={<EndButton dispatch={dispatch} />}>
+      <Screen back kicker={solo ? "Get ready" : "Up next"} title={NAME} right={<EndButton dispatch={dispatch} />}>
         <Scoreboard teams={state.teams} activeId={solo ? null : team.id} />
         <ReadyCard
           heading={state.steal ? 'Steal chance: half time, half points' : roundLabel}

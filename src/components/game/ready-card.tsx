@@ -56,10 +56,18 @@ export function ReadyCard({
         {hint}
       </T>
       <View style={styles.meta}>
-        <T variant="number">{seconds}s</T>
-        <T variant="caption" tone="muted">
-          on the clock
-        </T>
+        {seconds > 0 ? (
+          <>
+            <T variant="number">{seconds}s</T>
+            <T variant="caption" tone="muted">
+              on the clock
+            </T>
+          </>
+        ) : (
+          <T variant="bodyStrong" tone="dim">
+            No clock: take your time
+          </T>
+        )}
       </View>
       <Button
         size="hero"
