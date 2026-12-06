@@ -25,6 +25,9 @@ npx expo lint
 | `src/lib/` | Turn clock, title matcher, draw-without-repeat and seeded shuffle, teams, clues, persistence |
 | `src/theme/tokens.ts` | The Night Show design tokens: colours, fonts, radii, spacing, touch sizes |
 | `src/data/movie-games-data.json` | Game content. **Currently a small sample**: replace it with the real file |
+| `src/data/*.json` snapshots | Wikidata snapshots, refreshed by `scripts/`: `wikidata-movies.json` (`npm run snapshot:movies`), `hotcold-pool.json` with cast, crew and genres (`npm run snapshot:hotcold`), `poster-pool.json` with Wikipedia poster URLs (`npm run snapshot:posters`, run after `snapshot:hotcold`) |
+
+Poster Puzzle is the only game that needs internet: the poster images load from Wikimedia at play time.
 
 ## Design: Night Show
 

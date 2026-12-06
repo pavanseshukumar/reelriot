@@ -100,14 +100,14 @@ export const GAMES: GameInfo[] = [
     tagline: 'Name the movie from a shuffled, blurred poster. Guess early for 100, or wait for it to clear for 50.',
     meta: 'Needs internet',
     offline: false,
-    href: null,
+    href: '/games/poster-puzzle',
   },
   {
     slug: 'hot-and-cold',
     name: 'Hot & Cold',
     tagline: 'Hunt down a secret Telugu movie. Every guess gets a temperature from shared cast, director and music.',
     meta: 'Shared board',
-    offline: false,
-    href: null,
+    offline: true,
+    href: '/games/hot-and-cold',
   },
 ];
