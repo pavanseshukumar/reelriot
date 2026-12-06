@@ -12,6 +12,7 @@ import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -55,6 +56,7 @@ export default function FillTheFilmScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     solved: (e) => [`Correct! +${String(e.points)}. Go again`, 'right'],
     'first-clear': (e) => [`${String(e.teamName)} cleared the list first! +${String(e.bonus)} bonus`, 'right'],
@@ -320,7 +322,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
 
         {state.shown ? (
           <Animated.View entering={FadeIn} style={styles.shownCard}>
-            <T variant="label" tone="gold">
+            <T variant="label" tone="accent">
               {state.shown.kind === 'letter' ? 'Letter revealed' : state.shown.kind === 'clue' ? 'Clue bought' : 'Gave up'}
             </T>
             <T variant="display" style={styles.center}>
@@ -359,7 +361,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
               <Button size="hero" fill label="Guess" disabled={typed.length !== hidden} onPress={submit} />
               {picking ? (
                 <View style={styles.pickHint}>
-                  <T variant="bodyStrong" tone="gold">
+                  <T variant="bodyStrong" tone="accent">
                     Tap a blank to reveal it
                   </T>
                   <Button variant="ghost" label="Cancel" onPress={() => setPicking(false)} />

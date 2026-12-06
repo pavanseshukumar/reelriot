@@ -17,7 +17,7 @@ export function Results({
   rows,
   onNewGame,
   onExit,
-  accent = color.gold,
+  accent = color.accent,
 }: {
   teams: Team[];
   rows: BreakdownRow[];

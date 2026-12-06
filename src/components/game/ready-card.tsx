@@ -20,7 +20,7 @@ export function ReadyCard({
   solo,
   hint,
   seconds,
-  accent = color.gold,
+  accent = color.accent,
   onStart,
   extra,
   disabled = false,
@@ -80,7 +80,7 @@ export function ReadyCard({
         disabled={disabled}
         fill
         onPress={onStart}
-        icon={<Play size={22} color={color.goldInk} fill={color.goldInk} />}
+        icon={<Play size={22} color={color.accentInk} fill={color.accentInk} />}
       />
       {extra}
     </Animated.View>

@@ -1,5 +1,6 @@
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { router } from 'expo-router';
-import { Flag, Lightbulb, Pause, Play, SkipForward } from 'lucide-react-native';
+import { Flag, Lightbulb, Pause, Play } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
@@ -43,6 +44,7 @@ export default function EmojiTalkiesScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state);
 
   if (!hydrated) return <Screen back title={NAME}>{null}</Screen>;
@@ -149,16 +151,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
             dispatch({ type: 'START_TURN', now: Date.now() });
             setTimeout(() => inputRef.current?.focus(), 250);
           }}
-          extra={
-            !state.steal && (
-              <Button
-                variant="ghost"
-                label="Skip to fresh emojis"
-                icon={<SkipForward size={18} color={color.textDim} />}
-                onPress={() => dispatch({ type: 'SKIP_PUZZLE', seed: Math.random() })}
-              />
-            )
-          }
         />
       </Screen>
     );
@@ -226,7 +218,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
               size="lg"
               label="Resume"
               onPress={() => dispatch({ type: 'RESUME', now: Date.now() })}
-              icon={<Play size={18} color={color.goldInk} />}
+              icon={<Play size={18} color={color.accentInk} />}
             />
           </Animated.View>
         ) : (
@@ -320,7 +312,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
             {winner && state.settings.mode === 'teams' && <TeamBadge team={winner} />}
             <T style={styles.worthNum}>+{r.points}</T>
             {r.steal && (
-              <T variant="label" tone="gold">
+              <T variant="label" tone="accent">
                 Steal
               </T>
             )}
@@ -381,7 +373,7 @@ const styles = StyleSheet.create({
   section: { gap: space.sm },
   statusRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   worth: { gap: 2 },
-  worthNum: { fontFamily: font.display, fontSize: 48, lineHeight: 54, color: color.gold, fontVariant: ['tabular-nums'] },
+  worthNum: { fontFamily: font.display, fontSize: 48, lineHeight: 54, color: color.accent, fontVariant: ['tabular-nums'] },
   /** Emoji Talkies' own look: paper stickers slapped on the dark screen. */
   stickers: {
     flexDirection: 'row',

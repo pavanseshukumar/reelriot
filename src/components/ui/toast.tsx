@@ -41,7 +41,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
 
   const Icon = item?.kind === 'right' ? Check : item?.kind === 'wrong' ? X : Info;
-  const tint = item?.kind === 'right' ? color.right : item?.kind === 'wrong' ? color.wrong : color.gold;
+  const tint = item?.kind === 'right' ? color.right : item?.kind === 'wrong' ? color.wrong : color.accent;
 
   return (
     <ToastContext.Provider value={show}>
@@ -55,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             accessibilityLiveRegion="polite"
             style={styles.toast}>
             <View style={[styles.badge, { backgroundColor: tint }]}>
-              <Icon size={16} color={item.kind === 'info' ? color.goldInk : '#fff'} strokeWidth={3} />
+              <Icon size={16} color={item.kind === 'info' ? color.accentInk : '#fff'} strokeWidth={3} />
             </View>
             <T variant="bodyStrong" style={styles.text}>
               {item.message}

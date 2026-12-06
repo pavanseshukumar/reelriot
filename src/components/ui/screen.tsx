@@ -22,7 +22,7 @@ type Props = {
   footer?: ReactNode;
 };
 
-export function Screen({ children, title, kicker, accent = color.gold, right, back, scroll = true, footer }: Props) {
+export function Screen({ children, title, kicker, accent = color.accent, right, back, scroll = true, footer }: Props) {
   const body = scroll ? (
     <ScrollView
       contentContainerStyle={styles.content}

@@ -47,9 +47,11 @@ export function RoundReveal({
         {headline}
       </T>
       {children}
-      <T variant="hero" style={styles.center}>
-        {answer}
-      </T>
+      {!!answer && (
+        <T variant="hero" style={styles.center}>
+          {answer}
+        </T>
+      )}
       {!!detail && (
         <T variant="body" tone="dim" style={styles.center}>
           {detail}
@@ -60,7 +62,7 @@ export function RoundReveal({
           {winner && !solo && <TeamBadge team={winner} />}
           <T style={styles.num}>+{result.points}</T>
           {result.steal && (
-            <T variant="label" tone="gold">
+            <T variant="label" tone="accent">
               Steal
             </T>
           )}
@@ -93,5 +95,5 @@ const styles = StyleSheet.create({
   },
   center: { textAlign: 'center' },
   points: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  num: { fontFamily: font.display, fontSize: 48, lineHeight: 54, color: color.gold, fontVariant: ['tabular-nums'] },
+  num: { fontFamily: font.display, fontSize: 48, lineHeight: 54, color: color.accent, fontVariant: ['tabular-nums'] },
 });

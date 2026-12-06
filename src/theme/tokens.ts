@@ -1,6 +1,6 @@
 /**
  * Night Show: the ReelRiot hub look.
- * A dark cinema hall lit by marquee gold. Team colours and feedback colours
+ * A dark cinema hall with a curtain-coral accent and pastel team colours. Team colours and feedback colours
  * (right / wrong / steal) are kept apart from the accent so they always read.
  */
 
@@ -16,8 +16,8 @@ export const color = {
   textDim: '#CFC7BB',
   textMuted: '#A79FB3',
 
-  gold: '#FFC23D',
-  goldInk: '#16120A',
+  accent: '#FF6F59',
+  accentInk: '#1F0A06',
 
   right: '#15803D',
   wrong: '#DC2626',

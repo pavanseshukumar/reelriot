@@ -13,6 +13,7 @@ import { TeamBadge } from '@/components/game/team-badge';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -59,6 +60,7 @@ export default function GuessTheSongScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     solved: (e) => [`Got it! +${String(e.points)}`, 'right'],
     miss: (e) => [`No ${String(e.letter)}. ${String(e.lives)} ${e.lives === 1 ? 'life' : 'lives'} left`, 'wrong'],
@@ -141,7 +143,7 @@ function Lives({ lives, lastChance }: { lives: number; lastChance: boolean }) {
   return (
     <View style={styles.lives} accessibilityLabel={lastChance ? 'Last chance' : `${lives} lives left`}>
       {Array.from({ length: LIVES }, (_, i) => (
-        <Music key={i} size={22} color={i < lives ? color.gold : color.line} strokeWidth={2.5} />
+        <Music key={i} size={22} color={i < lives ? color.accent : color.line} strokeWidth={2.5} />
       ))}
     </View>
   );
@@ -369,7 +371,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { textAlign: 'center' },
   statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
-  worthNum: { fontFamily: font.display, fontSize: 44, lineHeight: 50, color: color.gold },
+  worthNum: { fontFamily: font.display, fontSize: 44, lineHeight: 50, color: color.accent },
   lives: { flexDirection: 'row', gap: 6 },
   page: { flexDirection: 'row', borderRadius: radius.md, backgroundColor: book.paper, overflow: 'hidden' },
   pageSmall: { alignSelf: 'stretch' },

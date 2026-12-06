@@ -8,36 +8,85 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useSharedValue } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AnimatedSplash } from '@/components/brand/animated-splash';
+import { INTRO_KEY, IntroContext } from '@/components/brand/intro-state';
+import { SplashContext, type Measure } from '@/components/brand/splash-state';
+import { ConfirmProvider } from '@/components/ui/confirm';
 import { ToastProvider } from '@/components/ui/toast';
+import { loadValue, saveValue } from '@/lib/persist';
 import { color } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
 
 const navTheme = {
   ...DarkTheme,
-  colors: { ...DarkTheme.colors, background: color.bg, card: color.bg, primary: color.gold, text: color.text },
+  colors: { ...DarkTheme.colors, background: color.bg, card: color.bg, primary: color.accent, text: color.text },
 };
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Anton_400Regular, Manrope_400Regular, Manrope_600SemiBold, Manrope_800ExtraBold });
 
-  useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
+  const [introSeen, setIntroSeen] = useState<boolean | null>(null);
+  const [splashDone, setSplashDone] = useState(false);
+  const ready = (loaded || !!error) && introSeen !== null;
 
-  if (!loaded && !error) return null;
+  useEffect(() => {
+    loadValue(INTRO_KEY, false).then(setIntroSeen);
+  }, []);
+
+  // The animated splash is drawn on the same background, so hiding the native one is seamless.
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  const endSplash = useCallback(() => setSplashDone(true), []);
+
+  // The splash title flies to wherever the home screen's title is; home content rises with `reveal`.
+  const reveal = useSharedValue(0);
+  const measureTitle = useRef<Measure | null>(null);
+  const splash = useMemo(
+    () => ({ reveal, registerTitle: (m: Measure | null) => (measureTitle.current = m) }),
+    [reveal],
+  );
+  // First launch goes to the intro instead, so there is no home title to land on.
+  const findTarget = useCallback<Measure>(
+    (done) => (introSeen && measureTitle.current ? measureTitle.current(done) : done(null)),
+    [introSeen],
+  );
+  const intro = useMemo(
+    () => ({
+      seen: !!introSeen,
+      markSeen: () => {
+        setIntroSeen(true);
+        saveValue(INTRO_KEY, true);
+      },
+    }),
+    [introSeen],
+  );
+
+  if (!ready) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: color.bg }}>
       <SafeAreaProvider>
         <ThemeProvider value={navTheme}>
           <ToastProvider>
-            <StatusBar style="light" />
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }} />
+            <ConfirmProvider>
+              <StatusBar style="light" />
+              <IntroContext value={intro}>
+                <SplashContext value={splash}>
+                  <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }}>
+                    <Stack.Screen name="intro" options={{ animation: 'fade', gestureEnabled: false }} />
+                  </Stack>
+                </SplashContext>
+              </IntroContext>
+              {!splashDone && <AnimatedSplash reveal={reveal} findTarget={findTarget} onDone={endSplash} />}
+            </ConfirmProvider>
           </ToastProvider>
         </ThemeProvider>
       </SafeAreaProvider>

@@ -86,3 +86,12 @@ export async function loadValue<T>(name: string, fallback: T): Promise<T> {
     return fallback;
   }
 }
+
+/** Save a plain JSON value under the same prefix as loadValue. Failures are ignored. */
+export async function saveValue<T>(name: string, value: T): Promise<void> {
+  try {
+    await AsyncStorage.setItem(storageKey(name), JSON.stringify(value));
+  } catch {
+    // storage full or unavailable: the app still works, it just forgets
+  }
+}

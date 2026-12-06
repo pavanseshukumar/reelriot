@@ -92,8 +92,8 @@ export type Action =
   | { type: 'BUY_CLUE'; clue: ClueKey }
   | { type: 'TIME_UP'; now: number }
   | { type: 'GIVE_UP' }
-  /** Before the turn starts: a dud poster, or one that failed to load (`failed`). */
-  | { type: 'SWAP_POSTER'; seed: number; failed?: boolean }
+  /** Before the turn starts: the item failed to load, so deal another and skip it for the game. */
+  | { type: 'SWAP_POSTER'; seed: number; failed: true }
   | { type: 'NEXT_ROUND'; seed: number }
   | { type: 'END_GAME' }
   | { type: 'NEW_GAME' };
@@ -279,7 +279,7 @@ export function reducer(state: State, action: Action): State {
         action.failed && state.posterId ? [...state.failedIds.filter((id) => id !== state.posterId), state.posterId] : state.failedIds;
       // The swapped poster stays in usedIds, so it won't come straight back.
       const next = dealRound({ ...state, failedIds }, action.seed, state.round, state.startTeam);
-      return emit(next, action.failed ? 'poster-failed' : 'swapped');
+      return emit(next, 'poster-failed');
     }
 
     case 'NEXT_ROUND': {

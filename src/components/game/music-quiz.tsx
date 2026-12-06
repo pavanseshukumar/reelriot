@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Check, Flag, Mic, Pause, Play, RefreshCw, SlidersVertical, X } from 'lucide-react-native';
+import { Check, Flag, Mic, Pause, Play, SlidersVertical, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
@@ -14,6 +14,7 @@ import { TeamBadge } from '@/components/game/team-badge';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useClip } from '@/components/game/use-clip';
 import { useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -72,6 +73,7 @@ export function MusicQuizGame({ kind }: { kind: Kind }) {
     () => createInitialState(kind),
     { version: VERSION, validate, restore },
   );
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     right: (e) => [`Correct! +${String(e.points)}`, 'right'],
     'wrong-pick': (e) => [`No, it was ${String(e.answer)}`, 'wrong'],
@@ -190,14 +192,6 @@ function PlayView({ state, dispatch, kind }: { state: State; dispatch: (a: Actio
             dispatch({ type: 'START_TURN', now: Date.now() });
             clip.play();
           }}
-          extra={
-            <Button
-              variant="ghost"
-              label="Swap song"
-              icon={<RefreshCw size={18} color={color.textDim} />}
-              onPress={() => dispatch({ type: 'SWAP_SONG', seed: Math.random() })}
-            />
-          }
         />
       </Screen>
     );

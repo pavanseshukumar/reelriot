@@ -25,12 +25,12 @@ npx expo lint
 | `src/lib/` | Turn clock, title matcher, draw-without-repeat and seeded shuffle, teams, clues, persistence |
 | `src/theme/tokens.ts` | The Night Show design tokens: colours, fonts, radii, spacing, touch sizes |
 | `src/data/movie-games-data.json` | Hand-curated game content: songs (Guess the Song), singers, emoji movies, Fill the Film lists |
-| `src/data/*.json` snapshots | Wikidata snapshots, refreshed by `scripts/`: `wikidata-movies.json` (`npm run snapshot:movies`), `hotcold-pool.json` with cast, crew and genres (`npm run snapshot:hotcold`), `poster-pool.json` with Wikipedia poster URLs (`npm run snapshot:posters`, run after `snapshot:hotcold`), `songs.json` with real soundtrack tracks from iTunes plus each film's composer from Wikidata (`npm run snapshot:songs`, run after `snapshot:hotcold`; iTunes allows ~20 searches a minute, so a full run takes about 40 minutes, and responses are cached for reruns) |
+| `src/data/*.json` snapshots | Wikidata snapshots, refreshed by `scripts/`: `wikidata-movies.json` (`npm run snapshot:movies`), `hotcold-pool.json` with cast, crew and genres (`npm run snapshot:hotcold`), `poster-pool.json` with Wikipedia poster URLs (`npm run snapshot:posters`, run after `snapshot:hotcold`), `songs.json` with real soundtrack tracks from iTunes plus each film's composer from Wikidata (`npm run snapshot:songs`, run after `snapshot:hotcold`; iTunes allows ~20 searches a minute, so a full run takes about 40 minutes, and responses are cached for reruns), `translation-pool.json` with literal English translations of Telugu titles taken from each film's English Wikipedia article (`npm run snapshot:translations`, run after `snapshot:hotcold`) |
 
 Poster Puzzle, Tune In, Music Director and Name the Singer need internet: posters load from Wikimedia and 30-second clips stream from iTunes at play time.
 
 ## Design: Night Show
 
-A dark cinema hall lit by marquee gold. Anton (poster-style caps) for headings, Manrope for everything else.
+A dark cinema hall with a curtain-coral accent (#FF6F59) and pastel team colours. Anton (poster-style caps) for headings, Manrope for everything else.
 Team colours and feedback colours (right / wrong / steal) never share a hue with the accent.
 Every right/wrong cue also comes with an icon and a vibration.

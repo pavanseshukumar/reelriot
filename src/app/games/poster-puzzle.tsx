@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Flag, Lightbulb, Pause, Play, RefreshCw, WifiOff } from 'lucide-react-native';
+import { Flag, Lightbulb, Pause, Play } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
@@ -14,6 +14,7 @@ import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { COMMON_MESSAGES, useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -58,6 +59,7 @@ export default function PosterPuzzleScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     ...COMMON_MESSAGES,
     wrong: (e) => [`Not "${String(e.guess)}". Keep guessing!`, 'wrong'],
@@ -220,18 +222,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
             dispatch({ type: 'START_TURN', now: Date.now() });
             setTimeout(() => inputRef.current?.focus(), 250);
           }}
-          extra={
-            !state.steal && (
-              <Button
-                variant="ghost"
-                label={load === 'failed' ? 'Try another poster' : 'Swap poster'}
-                icon={
-                  load === 'failed' ? <WifiOff size={18} color={color.textDim} /> : <RefreshCw size={18} color={color.textDim} />
-                }
-                onPress={() => dispatch({ type: 'SWAP_POSTER', seed: Math.random() })}
-              />
-            )
-          }
         />
       </Screen>
     );
@@ -404,7 +394,7 @@ const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   worth: { gap: 2 },
-  worthNum: { fontFamily: font.display, fontSize: 44, lineHeight: 50, color: color.gold },
+  worthNum: { fontFamily: font.display, fontSize: 44, lineHeight: 50, color: color.accent },
   marquee: {
     alignSelf: 'center',
     alignItems: 'center',

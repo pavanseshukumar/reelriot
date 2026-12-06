@@ -75,7 +75,6 @@ export type Action =
   | { type: 'BUY_CLUE'; clue: ClueKey }
   | { type: 'TIME_UP'; now: number }
   | { type: 'GIVE_UP' }
-  | { type: 'SKIP_PUZZLE'; seed: number }
   | { type: 'NEXT_ROUND'; seed: number }
   | { type: 'END_GAME' }
   | { type: 'NEW_GAME' };
@@ -226,12 +225,6 @@ export function reducer(state: State, action: Action): State {
     case 'GIVE_UP':
       if (state.phase !== 'playing') return state;
       return emit(finishRound(state, 'revealed', 0), 'revealed');
-
-    case 'SKIP_PUZZLE': {
-      if (state.phase !== 'playing' || state.clock.status !== 'ready' || state.steal) return state;
-      // The skipped puzzle stays in usedIds, so it won't come straight back.
-      return emit(dealRound(state, action.seed, state.round, state.startTeam), 'skipped');
-    }
 
     case 'NEXT_ROUND': {
       if (state.phase !== 'roundOver') return state;

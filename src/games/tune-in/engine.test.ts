@@ -51,14 +51,14 @@ test('timeout: steal hears the clip from the top, clue cleared; then the round e
   assert.equal(s.history[0].outcome, 'unsolved');
 });
 
-test('swap only before the turn; failed clips are not dealt again this game', () => {
+test('a clip that fails to load is replaced before the turn; failed clips are not dealt again this game', () => {
   let s = reducer(createInitialState(), { type: 'START_GAME', mode: 'solo', names: [], turnSeconds: 30, seed: 0.5 });
   const first = s.songId!;
   s = reducer(s, { type: 'SWAP_SONG', seed: 0.1, failed: true });
   assert.notEqual(s.songId, first);
   assert.deepEqual(s.failedIds, [first]);
   const running = reducer(s, { type: 'START_TURN', now: T0 });
-  assert.equal(reducer(running, { type: 'SWAP_SONG', seed: 0.2 }), running);
+  assert.equal(reducer(running, { type: 'SWAP_SONG', seed: 0.2, failed: true }), running);
 });
 
 test('save round-trips and validates', () => {

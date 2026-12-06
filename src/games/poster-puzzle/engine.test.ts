@@ -83,14 +83,14 @@ test('solo timeout ends the round with no steal', () => {
   assert.equal(s.phase, 'roundOver');
 });
 
-test('swap only before the turn; a failed poster is skipped for the game', () => {
+test('a poster that fails to load is replaced before the turn, and is skipped for the game', () => {
   let s = reducer(createInitialState(), { type: 'START_GAME', mode: 'teams', names: ['A', 'B'], turnSeconds: 45, seed: 0.1 });
   const first = s.posterId!;
   s = reducer(s, { type: 'SWAP_POSTER', seed: 0.9, failed: true });
   assert.notEqual(s.posterId, first);
   assert.deepEqual(s.failedIds, [first]);
   const running = reducer(s, { type: 'START_TURN', now: T0 });
-  assert.equal(reducer(running, { type: 'SWAP_POSTER', seed: 0.3 }), running);
+  assert.equal(reducer(running, { type: 'SWAP_POSTER', seed: 0.3, failed: true }), running);
   // Next rounds rotate the starting team and never deal the failed poster.
   let r = running;
   for (let i = 0; i < 21; i++) r = run(r, { type: 'GIVE_UP' }, { type: 'NEXT_ROUND', seed: i / 21 }, { type: 'START_TURN', now: T0 });

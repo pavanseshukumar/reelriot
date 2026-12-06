@@ -12,6 +12,7 @@ import { TeamBadge } from '@/components/game/team-badge';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -51,6 +52,7 @@ export default function ReleaseLadderScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     perfect: (e) => [`Perfect ladder! +${String(e.points)}`, 'right'],
     locked: (e) => [`${String(e.hits)} in the right spot · +${String(e.points)}`, Number(e.hits) > 0 ? 'right' : 'wrong'],
@@ -239,7 +241,7 @@ function Turn({ state, dispatch }: { state: State; dispatch: (a: Action) => void
           size="hero"
           label="Lock it in"
           fill
-          icon={<Lock size={20} color={color.goldInk} />}
+          icon={<Lock size={20} color={color.accentInk} />}
           onPress={() => dispatch({ type: 'LOCK_IN' })}
         />
       )}

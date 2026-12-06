@@ -12,6 +12,7 @@ import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -78,6 +79,7 @@ export default function HotAndColdScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     found: (e) => [`Found it! +${String(e.points)}`, 'right'],
     guessed: (e) => [`${String(e.title)}: ${String(e.temp)}° ${String(e.band)}`],
@@ -480,7 +482,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: thermal.line,
   },
-  potNum: { fontFamily: font.display, fontSize: 40, lineHeight: 46, color: color.gold },
+  potNum: { fontFamily: font.display, fontSize: 40, lineHeight: 46, color: color.accent },
   hintStrip: { gap: space.xs },
   hintPill: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
   hintKey: { fontFamily: font.semibold, fontSize: 12, color: thermal.dim, textTransform: 'uppercase', letterSpacing: 0.6 },
@@ -522,7 +524,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: thermal.panel,
   },
-  rowLatest: { borderWidth: 1, borderColor: color.gold },
+  rowLatest: { borderWidth: 1, borderColor: color.accent },
   heat: { width: 56, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', minHeight: 56 },
   heatNum: { fontFamily: font.display, fontSize: 22, color: '#0B0B10' },
   rowHead: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },

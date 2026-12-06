@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Flag, Lightbulb, Pause, Play, RefreshCw } from 'lucide-react-native';
+import { Flag, Lightbulb, Pause, Play } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
@@ -13,6 +13,7 @@ import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { COMMON_MESSAGES, useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useClip } from '@/components/game/use-clip';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
@@ -52,6 +53,7 @@ export default function TuneInScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     ...COMMON_MESSAGES,
     wrong: (e) => [`Not "${String(e.guess)}". Keep guessing!`, 'wrong'],
@@ -180,16 +182,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           seconds={Math.round(state.clock.durationMs / 1000)}
           disabled={!clip.ready}
           onStart={() => dispatch({ type: 'START_TURN', now: Date.now() })}
-          extra={
-            !state.steal && (
-              <Button
-                variant="ghost"
-                label="Swap song"
-                icon={<RefreshCw size={18} color={color.textDim} />}
-                onPress={() => dispatch({ type: 'SWAP_SONG', seed: Math.random() })}
-              />
-            )
-          }
         />
       </Screen>
     );
@@ -360,7 +352,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { textAlign: 'center' },
   statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  worthNum: { fontFamily: font.display, fontSize: 44, lineHeight: 50, color: color.gold },
+  worthNum: { fontFamily: font.display, fontSize: 44, lineHeight: 50, color: color.accent },
   radio: {
     alignItems: 'center',
     gap: space.lg,

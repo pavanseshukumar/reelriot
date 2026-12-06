@@ -11,7 +11,7 @@ export function Segmented<V extends string | number>({
   options,
   value,
   onChange,
-  accent = color.gold,
+  accent = color.accent,
   label,
 }: {
   options: readonly Option<V>[];
@@ -31,7 +31,7 @@ export function Segmented<V extends string | number>({
             accessibilityState={{ selected }}
             onPress={() => onChange(o.value)}
             style={[styles.pill, selected ? { backgroundColor: accent, borderColor: accent } : null]}>
-            <T style={[styles.text, { color: selected ? color.goldInk : color.textDim }]}>{o.label}</T>
+            <T style={[styles.text, { color: selected ? color.accentInk : color.textDim }]}>{o.label}</T>
           </Pressable>
         );
       })}

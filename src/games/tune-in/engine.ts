@@ -72,8 +72,8 @@ export type Action =
   | { type: 'BUY_CLUE' }
   | { type: 'TIME_UP'; now: number }
   | { type: 'GIVE_UP' }
-  /** Before the turn starts: a dud song, or one whose clip won't load (`failed`). */
-  | { type: 'SWAP_SONG'; seed: number; failed?: boolean }
+  /** Before the turn starts: the item failed to load, so deal another and skip it for the game. */
+  | { type: 'SWAP_SONG'; seed: number; failed: true }
   | { type: 'NEXT_ROUND'; seed: number }
   | { type: 'END_GAME' }
   | { type: 'NEW_GAME' };
@@ -214,7 +214,7 @@ export function reducer(state: State, action: Action): State {
       const failedIds =
         action.failed && state.songId ? [...state.failedIds.filter((id) => id !== state.songId), state.songId] : state.failedIds;
       const next = dealRound({ ...state, failedIds }, action.seed, state.round, state.startTeam);
-      return emit(next, action.failed ? 'song-failed' : 'swapped');
+      return emit(next, 'song-failed');
     }
 
     case 'NEXT_ROUND':

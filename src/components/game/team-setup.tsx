@@ -20,7 +20,7 @@ export function draftFromTeams(mode: Mode, names: string[]): TeamDraft {
 export function TeamSetup({
   value,
   onChange,
-  accent = color.gold,
+  accent = color.accent,
 }: {
   value: TeamDraft;
   onChange: (v: TeamDraft) => void;

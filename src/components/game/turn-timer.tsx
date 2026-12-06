@@ -5,7 +5,7 @@ import { remainingMs, type Clock } from '@/lib/clock';
 import { color, font, radius } from '@/theme/tokens';
 
 /** Big seconds readout and a draining bar; goes red in the last 5 seconds. */
-export function TurnTimer({ clock, now, accent = color.gold }: { clock: Clock; now: number; accent?: string }) {
+export function TurnTimer({ clock, now, accent = color.accent }: { clock: Clock; now: number; accent?: string }) {
   const ms = remainingMs(clock, now);
   const secs = Math.ceil(ms / 1000);
   const frac = clock.durationMs ? ms / clock.durationMs : 0;

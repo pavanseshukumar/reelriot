@@ -13,6 +13,7 @@ export function CluePicker({
   shown,
   cost,
   onBuy,
+  keys,
 }: {
   open: boolean;
   onClose: () => void;
@@ -20,11 +21,13 @@ export function CluePicker({
   shown: ClueKey[];
   cost: number;
   onBuy: (key: ClueKey) => void;
+  /** Only these rows (default: all four). */
+  keys?: readonly ClueKey[];
 }) {
   return (
     <Sheet open={open} onClose={onClose} title={cost > 0 ? `Buy a clue · −${cost}` : "Pick a clue · your turn passes"}>
       <View style={styles.list}>
-        {CLUE_ROWS.map((row) => {
+        {CLUE_ROWS.filter((row) => !keys || keys.includes(row.key)).map((row) => {
           const enabled = canBuyClue(movie, shown, row.key);
           const already = shown.includes(row.key);
           return (
@@ -44,7 +47,7 @@ export function CluePicker({
                   {already ? 'Already shown' : clueValue(movie, row.key) == null ? 'Not known for this one' : row.hint}
                 </T>
               </View>
-              {enabled && cost > 0 && <T variant="number" tone="gold">−{cost}</T>}
+              {enabled && cost > 0 && <T variant="number" tone="accent">−{cost}</T>}
             </Pressable>
           );
         })}

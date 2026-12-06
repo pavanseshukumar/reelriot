@@ -12,7 +12,8 @@ export const DEFAULT_TEAM_NAMES = [
 ] as const;
 
 /** Green and red are kept for right / wrong feedback, so teams never use them. */
-export const TEAM_COLORS = ['#8b5cf6', '#ec4899', '#f59e0b', '#06b6d4', '#3b82f6', '#f97316'] as const;
+/** Pastels: dark avatar letters (see inkOn), and no hue shared with the coral accent. */
+export const TEAM_COLORS = ['#C9B8FF', '#FFB3D1', '#A8EBC9', '#A9D8FF', '#FFE79A', '#D9C7B0'] as const;
 
 export const MIN_TEAMS = 2;
 export const MAX_TEAMS = 6;

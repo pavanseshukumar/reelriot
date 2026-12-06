@@ -45,7 +45,7 @@ export function Button({ label, variant = 'primary', size = 'md', icon, style, f
 }
 
 const variants: Record<Variant, { bg: string; fg: string; border: string }> = {
-  primary: { bg: color.gold, fg: color.goldInk, border: color.gold },
+  primary: { bg: color.accent, fg: color.accentInk, border: color.accent },
   secondary: { bg: 'transparent', fg: color.text, border: color.lineStrong },
   ghost: { bg: 'transparent', fg: color.textDim, border: 'transparent' },
   danger: { bg: 'transparent', fg: '#FCA5A5', border: '#7F1D1D' },

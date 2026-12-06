@@ -1,95 +1,144 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { Wifi } from 'lucide-react-native';
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useRef, type ComponentRef, type ReactNode } from 'react';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ui/button';
+import { useIntro } from '@/components/brand/intro-state';
+import { useLandedStyle, useRevealStyle, useSplash } from '@/components/brand/splash-state';
+import { DiceButton } from '@/components/hub/dice-button';
 import { Screen } from '@/components/ui/screen';
-import { Segmented } from '@/components/ui/segmented';
 import { T } from '@/components/ui/text';
-import { GAMES, type GameInfo } from '@/games/registry';
+import { GAMES, GROUPS, type GameInfo } from '@/games/registry';
 import { color, radius, space } from '@/theme/tokens';
 
-type Filter = 'all' | 'offline' | 'ready';
+/** Soft pastel tints for the icon tiles, cycled so neighbours never match. */
+const TINTS = ['#C9B8FF', '#FFB3D1', '#A8EBC9', '#A9D8FF', '#FFE79A', '#FFC4A8'] as const;
+
+const playable = GAMES.filter((g) => g.href != null);
+
+/** Rises into view as the splash hands over to the home screen. Lower orders come first. */
+function Reveal({ order, style, children }: { order: number; style?: StyleProp<ViewStyle>; children: ReactNode }) {
+  const reveal = useRevealStyle(order);
+  return <Animated.View style={[style, reveal]}>{children}</Animated.View>;
+}
+
+function surprise() {
+  const game = playable[Math.floor(Math.random() * playable.length)];
+  if (game?.href) router.push(game.href);
+}
 
 export default function Hub() {
-  const [filter, setFilter] = useState<Filter>('all');
-  const featured = GAMES[0];
-  const list = GAMES.slice(1).filter((g) =>
-    filter === 'offline' ? g.offline : filter === 'ready' ? g.href != null : true,
-  );
+  const insets = useSafeAreaInsets();
+  const { seen } = useIntro();
+  const { registerTitle } = useSplash();
+  const title = useRef<ComponentRef<typeof View>>(null);
+  const landed = useLandedStyle();
+  let n = 0;
+
+  // Let the splash measure the title when it needs to, so its own title can glide exactly onto it.
+  useEffect(() => {
+    registerTitle((done) => {
+      if (!title.current) return done(null);
+      title.current.measureInWindow((x, y) => done({ x, y }));
+    });
+    return () => registerTitle(null);
+  }, [registerTitle]);
+
+  if (!seen) return <Redirect href="/intro" />;
 
   return (
-    <Screen>
-      <View style={styles.header}>
-        <T variant="label" tone="gold">
-          Tonight&apos;s show
-        </T>
-        <T variant="hero" accessibilityRole="header">
-          ReelRiot
-        </T>
-        <T variant="body" tone="dim">
-          Telugu movie party games. Pass the phone, start the riot.
-        </T>
-      </View>
-
-      <Segmented
-        label="Filter games"
-        value={filter}
-        onChange={setFilter}
-        options={[
-          { value: 'all', label: 'All games' },
-          { value: 'offline', label: 'Offline' },
-          { value: 'ready', label: 'Playable now' },
-        ]}
-      />
-
-      <View style={styles.featured}>
-        <View style={styles.bulbs} accessibilityElementsHidden importantForAccessibility="no">
-          {[1, 0.6, 0.3].map((o) => (
-            <View key={o} style={[styles.bulb, { opacity: o }]} />
-          ))}
+    <View style={styles.flex}>
+      <Screen>
+        <View style={styles.header}>
+          <Animated.View ref={title} collapsable={false} style={landed}>
+            <T variant="hero" accessibilityRole="header">
+              Reel
+              <T variant="hero" tone="accent">
+                Riot
+              </T>
+            </T>
+          </Animated.View>
+          <Reveal order={0}>
+            <T variant="body" tone="dim">
+              Telugu movie party games. Pick one, pass the phone.
+            </T>
+          </Reveal>
         </View>
-        <T variant="label" tone="muted">
-          Now showing
-        </T>
-        <T variant="display">{featured.name}</T>
-        <T variant="body" tone="dim">
-          {featured.tagline}
-        </T>
-        <Button
-          size="lg"
-          label="Play now"
-          style={styles.playBtn}
-          onPress={() => featured.href && router.push(featured.href)}
-        />
-      </View>
 
-      <View style={styles.grid}>
-        {list.map((g) => (
-          <GameCard key={g.slug} game={g} />
-        ))}
-      </View>
-    </Screen>
+        {GROUPS.map((group, gi) => {
+          const games = GAMES.filter((g) => g.group === group.id);
+          return (
+            <Reveal key={group.id} order={gi + 1} style={styles.section}>
+              <View style={styles.sectionHead}>
+                <T variant="label" tone="accent">
+                  {group.title}
+                </T>
+                <T variant="caption" tone="muted">
+                  {group.blurb}
+                </T>
+              </View>
+              <View style={styles.grid}>
+                {games.map((g, k) => {
+                  const i = n++;
+                  const wide = games.length % 2 === 1 && k === games.length - 1;
+                  return (
+                    <GameCard key={g.slug} game={g} wide={wide} tint={TINTS[i % TINTS.length]} tilt={i % 2 ? 6 : -6} />
+                  );
+                })}
+              </View>
+            </Reveal>
+          );
+        })}
+
+        <Reveal order={4} style={styles.legend}>
+          <Wifi size={12} color={color.textMuted} />
+          <T variant="caption" tone="muted">
+            needs internet. Everything else works offline.
+          </T>
+        </Reveal>
+        {/* Room so the floating button never covers the last card. */}
+        <View style={styles.fabSpace} />
+      </Screen>
+
+      <Reveal order={4} style={[styles.fabWrap, { bottom: insets.bottom + space.lg }]}>
+        <DiceButton onRolled={surprise} />
+      </Reveal>
+    </View>
   );
 }
 
-function GameCard({ game }: { game: GameInfo }) {
+/** A lone last card in a section spans both columns, so it lies flat: icon beside the text. */
+function GameCard({ game, tint, tilt, wide }: { game: GameInfo; tint: string; tilt: number; wide?: boolean }) {
   const ready = game.href != null;
+  const Icon = game.icon;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${game.name}. ${ready ? game.tagline : 'Coming soon'}`}
+      accessibilityLabel={`${game.name}. ${ready ? game.tagline : 'Coming soon'}${game.offline ? '' : ' Needs internet.'}`}
       accessibilityState={{ disabled: !ready }}
       disabled={!ready}
       onPress={() => game.href && router.push(game.href)}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
-      <T variant="title" numberOfLines={2} style={!ready && styles.soonTitle}>
-        {game.name}
-      </T>
-      <View style={styles.metaRow}>
-        {!game.offline && <Wifi size={12} color={color.textMuted} accessibilityElementsHidden />}
-        <T variant="caption" tone="muted" numberOfLines={1} style={styles.flex}>
+      style={({ pressed }) => [styles.card, wide && styles.wide, pressed && styles.pressed, !ready && styles.soon]}>
+      <View style={[styles.cardTop, wide && styles.wideTop]}>
+        <View
+          style={[
+            styles.tile,
+            {
+              backgroundColor: `${tint}1F`,
+              transform: [{ rotate: `${tilt}deg` }],
+            },
+          ]}>
+          <Icon size={20} color={tint} strokeWidth={2.2} />
+        </View>
+        {!game.offline && !wide && <Wifi size={12} color={color.textMuted} />}
+      </View>
+      <View style={[styles.cardText, wide && styles.flex]}>
+        <T variant="title" numberOfLines={2} style={styles.cardTitle}>
+          {game.name}
+        </T>
+        <T variant="caption" tone="muted" numberOfLines={1}>
           {ready ? game.meta : 'Coming soon'}
         </T>
       </View>
@@ -98,33 +147,53 @@ function GameCard({ game }: { game: GameInfo }) {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: space.xs, paddingTop: space.xl },
-  featured: {
-    gap: space.md,
-    padding: space.xl,
-    borderRadius: radius.lg,
-    backgroundColor: color.surfaceRaised,
-    borderWidth: 1,
-    borderColor: color.lineStrong,
-  },
-  bulbs: { flexDirection: 'row', gap: 6 },
-  bulb: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.gold },
-  playBtn: { alignSelf: 'flex-start', marginTop: space.xs },
+  header: { gap: space.xs, paddingTop: space.xxl },
+  fabSpace: { height: 80 },
+  fabWrap: { position: 'absolute', right: space.xl },
+  section: { gap: space.md, marginTop: space.sm },
+  sectionHead: { gap: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   card: {
     flexBasis: '47%',
     flexGrow: 1,
-    minHeight: 96,
+    minHeight: 124,
     justifyContent: 'space-between',
-    gap: space.sm,
+    gap: space.md,
     padding: space.lg,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     backgroundColor: color.surface,
     borderWidth: 1,
     borderColor: color.line,
   },
-  soonTitle: { color: color.textMuted },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  wide: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 0,
+    gap: space.lg,
+  },
+  wideTop: { alignItems: 'center' },
+  cardTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+  },
+  tile: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardText: { gap: 2 },
+  cardTitle: { fontSize: 18, lineHeight: 22 },
+  soon: { opacity: 0.5 },
+  legend: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    marginTop: space.sm,
+  },
   flex: { flex: 1 },
-  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.97 }] },
 });

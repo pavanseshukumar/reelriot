@@ -13,6 +13,7 @@ import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { COMMON_MESSAGES, useEventToasts } from '@/components/game/use-event-toasts';
+import { useExitGuard } from '@/components/game/use-exit-guard';
 import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -51,6 +52,7 @@ export default function JumbleRumbleScreen() {
     validate,
     restore,
   });
+  useExitGuard(state, dispatch);
   useEventToasts(state.lastEvent, {
     ...COMMON_MESSAGES,
     'wrong-steal': (e) => [`Not quite! ${String(e.teamName)} can steal`, 'wrong'],
@@ -301,7 +303,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
 
 const styles = StyleSheet.create({
   statusRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-  worth: { fontFamily: font.display, fontSize: 48, lineHeight: 54, color: color.gold, fontVariant: ['tabular-nums'] },
+  worth: { fontFamily: font.display, fontSize: 48, lineHeight: 54, color: color.accent, fontVariant: ['tabular-nums'] },
   table: {
     gap: space.xl,
     padding: space.lg,
@@ -328,7 +330,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tileLocked: { backgroundColor: color.gold, borderBottomColor: '#B7862A' },
+  tileLocked: { backgroundColor: color.accent, borderBottomColor: '#B7862A' },
   tileText: { fontFamily: font.display, color: wood.ink },
   pressed: { transform: [{ translateY: 2 }], borderBottomWidth: 2 },
   tools: { flexDirection: 'row', justifyContent: 'center', gap: space.lg },

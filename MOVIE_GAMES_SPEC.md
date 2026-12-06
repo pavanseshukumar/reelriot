@@ -248,7 +248,7 @@ Below, "steal" means the rule in §1.2A, and "clue picker" means §1.8.
 - **Reveal stages** (2): stage 0 is fully scrambled (0% of tiles in place) with heavy blur (radius about 1.4% of the poster width); stage 1 has 50% of tiles back in place with blur about 1% of the width. The stage changes at the halfway point of the first team's timer. Scramble the tiles with a seeded RNG keyed on the movie id, so the layout is the same on every render. Animate the change.
 - **Points:** `max(5, STAGE_POINTS[stage] − clues×15)` with `STAGE_POINTS = [100, 50]`.
   - Steal: always shown on the sharpest stage, with half the time. Points are scored on the steal's own clock (100, dropping to 50 halfway through the steal), minus the steal team's own clues, then halved (minimum 5). In effect that's 50, then 25.
-- **Extras:** keep the last 12 wrong guesses on screen so teams don't repeat them. The host can **swap the poster** before the turn starts (if it didn't load, or it's a dud).
+- **Extras:** keep the last 12 wrong guesses on screen so teams don't repeat them. No manual swapping; a poster that fails to load is replaced automatically.
 - **Needs network.** There's no offline mode: without Wikimedia there are no posters.
 
 ### 3.3 Hot & Cold: find the secret movie
@@ -275,7 +275,7 @@ Below, "steal" means the rule in §1.2A, and "clue picker" means §1.8.
 - **Setup:** turn length 30 / **45** / 60 s.
 - **Worth** slides from **100 to 40** across the turn, in steps of 5 so the number doesn't flicker. Points = `max(10, worth − clues×20)`.
   - Steal: half the time, 50 sliding to 20 on its own clock, rounded to steps of 5, minimum 10.
-- Clue picker, last 12 wrong guesses kept, and the host can skip to fresh emojis before the turn starts.
+- Clue picker, last 12 wrong guesses kept. No manual swapping: every puzzle dealt is played.
 - **Answer check:** an exact match (ignoring case and punctuation) first, then `isGuessCorrect`.
 - Every puzzle is bundled (`emojiMovies`), so this game works fully offline.
 
@@ -317,7 +317,7 @@ Below, "steal" means the rule in §1.2A, and "clue picker" means §1.8.
 - **Points by the furthest second heard:** ≤ 5 s → **100**, ≤ 10 s → **75**, ≤ 20 s → **50**, more → **25**. The one clue (the composer and year of the song) costs 15. Minimum 5.
   - Steal: the clip restarts from the top for the stealing team, and points are halved (50, 38, 25, 13).
 - Report the playback position to the engine (`HEARD` with whole seconds). It only ever moves forward, so replaying the start doesn't lower it.
-- Uses the movie-title matcher. The host can **swap the song** before the turn starts. Songs with no preview are skipped for the session (try up to 8).
+- Uses the movie-title matcher. No manual swapping. Songs whose clip fails to load are replaced automatically and skipped for the session (try up to 8).
 - **Expo:** `expo-audio` (`useAudioPlayer(url)` and `useAudioPlayerStatus(player).currentTime`). Preload the clip before showing the ready card.
 
 ### 3.9 Music Director, and 3.10 Name the Singer: four-option quizzes

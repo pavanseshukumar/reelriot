@@ -4,14 +4,14 @@ import { color, font } from '@/theme/tokens';
 
 export type TextVariant = 'hero' | 'display' | 'title' | 'body' | 'bodyStrong' | 'label' | 'caption' | 'number';
 
-export type TProps = TextProps & { variant?: TextVariant; tone?: 'default' | 'dim' | 'muted' | 'gold' | 'ink' };
+export type TProps = TextProps & { variant?: TextVariant; tone?: 'default' | 'dim' | 'muted' | 'accent' | 'ink' };
 
 const tones = {
   default: color.text,
   dim: color.textDim,
   muted: color.textMuted,
-  gold: color.gold,
-  ink: color.goldInk,
+  accent: color.accent,
+  ink: color.accentInk,
 } as const;
 
 export function T({ variant = 'body', tone = 'default', style, ...rest }: TProps) {
