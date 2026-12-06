@@ -1,0 +1,33 @@
+{
+  "_note": "SAMPLE ONLY. Replace this file with the real movie-games-data.json described in MOVIE_GAMES_SPEC.md. Only emojiMovies and teams are filled in here, so Emoji Talkies can be played before the real data arrives.",
+  "teams": {
+    "names": ["Biryani Bandits", "Mirchi Mavericks", "Climax Kings", "Tollywood Tigers", "Gongura Gang", "Interval Bangers"],
+    "colors": ["#8b5cf6", "#ec4899", "#f59e0b", "#06b6d4", "#3b82f6", "#f97316"]
+  },
+  "movies": [],
+  "fillTheFilmExtraMovies": [],
+  "songs": [],
+  "singers": [],
+  "songStoryCards": [],
+  "memeDialogueCards": [],
+  "soundAlikeMoviePuzzles": [],
+  "worldMovieWords": [],
+  "emojiMovies": [
+    { "id": "em-chatrapathi", "title": "Chatrapathi", "year": 2005, "lead": "Prabhas", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "☂️ 👑", "aliases": ["Chatrapati", "Chhatrapathi"] },
+    { "id": "em-eega", "title": "Eega", "year": 2012, "lead": "Nani & Samantha", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🪰 💔 🔁 😤", "aliases": ["Eaga", "Makkhi"] },
+    { "id": "em-baahubali", "title": "Baahubali: The Beginning", "year": 2015, "lead": "Prabhas & Rana Daggubati", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🌊 👶 🙌 👑", "aliases": ["Bahubali", "Baahubali 1"] },
+    { "id": "em-magadheera", "title": "Magadheera", "year": 2009, "lead": "Ram Charan & Kajal Aggarwal", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🐎 ⚔️ 💯 🔁", "aliases": ["Magadhira"] },
+    { "id": "em-rrr", "title": "RRR", "year": 2022, "lead": "N. T. Rama Rao Jr. & Ram Charan", "director": "S. S. Rajamouli", "music": "M. M. Keeravani", "emoji": "🔥 🤝 💧 🏍️", "aliases": ["Rise Roar Revolt"] },
+    { "id": "em-pushpa", "title": "Pushpa: The Rise", "year": 2021, "lead": "Allu Arjun & Rashmika Mandanna", "director": "Sukumar", "music": "Devi Sri Prasad", "emoji": "🌲 🪓 🔥 🙅", "aliases": ["Pushpa", "Pushpa 1"] },
+    { "id": "em-pokiri", "title": "Pokiri", "year": 2006, "lead": "Mahesh Babu & Ileana D'Cruz", "director": "Puri Jagannadh", "music": "Mani Sharma", "emoji": "👮 🕶️ 🔫 🎭" },
+    { "id": "em-okkadu", "title": "Okkadu", "year": 2003, "lead": "Mahesh Babu & Bhumika Chawla", "director": "Gunasekhar", "music": "Mani Sharma", "emoji": "☝️ 🧍 🤼 🏛️", "aliases": ["Okkadoo"] },
+    { "id": "em-athadu", "title": "Athadu", "year": 2005, "lead": "Mahesh Babu & Trisha", "director": "Trivikram Srinivas", "music": "Mani Sharma", "emoji": "👉 🧍 🎯 🏡", "aliases": ["Atadu"] },
+    { "id": "em-jersey", "title": "Jersey", "year": 2019, "lead": "Nani & Shraddha Srinath", "director": "Gowtam Tinnanuri", "music": "Anirudh Ravichander", "emoji": "🏏 👕 👨‍👦 🎂" },
+    { "id": "em-mahanati", "title": "Mahanati", "year": 2018, "lead": "Keerthy Suresh", "director": "Nag Ashwin", "music": "Mickey J. Meyer", "emoji": "👸 🎬 ⭐ 📰", "aliases": ["Mahanatii"] },
+    { "id": "em-rangasthalam", "title": "Rangasthalam", "year": 2018, "lead": "Ram Charan & Samantha", "director": "Sukumar", "music": "Devi Sri Prasad", "emoji": "🎭 🦻 🏘️ 🗳️", "aliases": ["Rangastalam"] },
+    { "id": "em-arjunreddy", "title": "Arjun Reddy", "year": 2017, "lead": "Vijay Deverakonda & Shalini Pandey", "director": "Sandeep Reddy Vanga", "music": "Radhan", "emoji": "🩺 😡 💔 🧔" },
+    { "id": "em-geethagovindam", "title": "Geetha Govindam", "year": 2018, "lead": "Vijay Deverakonda & Rashmika Mandanna", "director": "Parasuram", "music": "Gopi Sundar", "emoji": "🚌 😘 🙏 💍", "aliases": ["Geeta Govindam"] },
+    { "id": "em-avpl", "title": "Ala Vaikunthapurramuloo", "year": 2020, "lead": "Allu Arjun & Pooja Hegde", "director": "Trivikram Srinivas", "music": "Thaman S", "emoji": "👶 🔄 🏰 💃", "aliases": ["Ala Vaikunthapuramulo", "AVPL"] },
+    { "id": "em-kalki", "title": "Kalki 2898 AD", "year": 2024, "lead": "Prabhas & Deepika Padukone", "director": "Nag Ashwin", "music": "Santhosh Narayanan", "emoji": "🚀 🤰 🏹 🔱", "aliases": ["Kalki"] }
+  ]
+}
