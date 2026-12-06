@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Check, Eye, Flag, Lightbulb, Pause, Play, X } from 'lucide-react-native';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 
 import { ClueChips, CluePicker } from '@/components/game/clue-picker';
@@ -17,6 +17,7 @@ import { useTurnClock } from '@/components/game/use-turn-clock';
 import { Button, IconButton } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
 import { T } from '@/components/ui/text';
+import { useToast } from '@/components/ui/toast';
 import {
   activeTeamIndex,
   CLUE_COST,
@@ -36,8 +37,10 @@ import {
   type Translated,
   type TurnSeconds,
 } from '@/games/lost-in-translation/engine';
+import { usePartyPlay } from '@/lib/party-play';
 import { usePersistentReducer } from '@/lib/persist';
-import { color, font, radius, space } from '@/theme/tokens';
+import { isGuessCorrect } from '@/lib/title-match';
+import { color, font, radius, space, touch } from '@/theme/tokens';
 
 const NAME = 'Lost in Translation';
 /** A cinema screen with a yellow subtitle line. */
@@ -98,7 +101,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
 }
 
 /** The translation as a film subtitle; the Telugu title fades in above it on reveal. */
-function CinemaScreen({ item, revealed }: { item: Translated; revealed: boolean }) {
+function CinemaScreen({ item, revealed, typed }: { item: Translated; revealed: boolean; typed: boolean }) {
   return (
     <View style={styles.frame}>
       <View style={styles.screen}>
@@ -115,7 +118,7 @@ function CinemaScreen({ item, revealed }: { item: Translated; revealed: boolean 
             </Animated.View>
           ) : (
             <T variant="caption" tone="muted" style={styles.centerText}>
-              Say the Telugu title out loud
+              {typed ? 'Type the Telugu title' : 'Say the Telugu title out loud'}
             </T>
           )}
         </View>
@@ -133,6 +136,16 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   const solo = state.settings.mode === 'solo';
   const round = roundOf(state);
   const [cluesOpen, setCluesOpen] = useState(false);
+  // In a party nobody is there to judge, so each player types the title instead.
+  const typed = usePartyPlay() != null;
+  const [guess, setGuess] = useState('');
+  const [wrong, setWrong] = useState<string[]>([]);
+  const toast = useToast();
+
+  // Party: time ran out before a right guess.
+  useEffect(() => {
+    if (typed && state.revealed) dispatch({ type: 'JUDGE', correct: false, seed: 0 });
+  }, [typed, state.revealed, dispatch]);
 
   const now = useTurnClock(state.clock, {
     onTimeUp: (t) => dispatch({ type: 'TIME_UP', now: t }),
@@ -161,71 +174,114 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   const paused = state.clock.status === 'paused' && !state.revealed;
   const points = worth(state);
   const judge = (correct: boolean) => dispatch({ type: 'JUDGE', correct, seed: Math.random() });
+  const submit = () => {
+    const text = guess.trim();
+    if (!text) return;
+    setGuess('');
+    if (isGuessCorrect(item, text)) {
+      dispatch({ type: 'REVEAL' });
+      dispatch({ type: 'JUDGE', correct: true, seed: 0 });
+      return;
+    }
+    setWrong((w) => [text, ...w.filter((x) => x !== text)].slice(0, 8));
+    toast(`Not "${text}". Keep guessing!`, 'wrong');
+  };
 
   return (
-    <Screen
-      back
-      kicker={solo ? heading : `${heading} · ${team.name}`}
-      title={NAME}
-      right={
-        !state.revealed && (
-          <IconButton label={paused ? 'Resume' : 'Pause'} onPress={() => dispatch({ type: paused ? 'RESUME' : 'PAUSE', now: Date.now() })}>
-            {paused ? <Play size={20} color={color.text} /> : <Pause size={20} color={color.text} />}
-          </IconButton>
-        )
-      }>
-      <View style={styles.statusRow}>
-        <View style={styles.worth}>
-          <T variant="label" tone="muted">
-            Worth now
-          </T>
-          <T style={styles.worthNum}>{points}</T>
-        </View>
-        {!state.revealed && <TurnTimer clock={state.clock} now={now} />}
-      </View>
-
-      {paused ? (
-        <Animated.View entering={FadeIn} style={styles.paused}>
-          <T variant="display">Paused</T>
-          <Button size="lg" label="Resume" onPress={() => dispatch({ type: 'RESUME', now: Date.now() })} />
-        </Animated.View>
-      ) : (
-        <>
-          <CinemaScreen item={item} revealed={state.revealed} />
-          <ClueChips movie={item} shown={state.clues} />
-          {state.revealed ? (
-            <View style={styles.judge}>
-              <T variant="bodyStrong" style={styles.centerText}>
-                {solo ? 'Did you say it?' : `Did ${team.name} say it?`}
-              </T>
-              <View style={styles.judgeRow}>
-                <Button size="lg" variant="secondary" label="Missed" icon={<X size={20} color={color.text} />} onPress={() => judge(false)} style={styles.flex} />
-                <Button size="lg" label={`Got it · +${points}`} icon={<Check size={20} color={color.bg} />} onPress={() => judge(true)} style={styles.flex} />
-              </View>
-            </View>
-          ) : (
-            <>
-              <Button size="hero" fill label="Reveal" icon={<Eye size={22} color={color.bg} />} onPress={() => dispatch({ type: 'REVEAL' })} />
-              <Button
-                variant="secondary"
-                label={`Clue · −${CLUE_COST}`}
-                icon={<Lightbulb size={18} color={color.text} />}
-                onPress={() => setCluesOpen(true)}
-                disabled={state.clues.length >= 4}
+    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <Screen
+        back
+        kicker={solo ? heading : `${heading} · ${team.name}`}
+        title={NAME}
+        footer={
+          typed &&
+          !state.revealed && (
+            <View style={styles.guessBar}>
+              <TextInput
+                value={guess}
+                onChangeText={setGuess}
+                onSubmitEditing={submit}
+                placeholder="Type the Telugu title"
+                placeholderTextColor={color.textMuted}
+                autoCorrect={false}
+                autoCapitalize="words"
+                autoFocus
+                returnKeyType="send"
+                submitBehavior="submit"
+                accessibilityLabel="Your guess"
+                style={styles.input}
               />
-            </>
-          )}
-        </>
-      )}
-      <CluePicker
-        open={cluesOpen}
-        onClose={() => setCluesOpen(false)}
-        movie={item}
-        shown={state.clues}
-        cost={CLUE_COST}
-        onBuy={(clue) => dispatch({ type: 'BUY_CLUE', clue })}
-      />
-    </Screen>
+              <Button size="lg" label="Guess" onPress={submit} disabled={!guess.trim()} />
+            </View>
+          )
+        }
+        right={
+          !state.revealed && (
+            <IconButton label={paused ? 'Resume' : 'Pause'} onPress={() => dispatch({ type: paused ? 'RESUME' : 'PAUSE', now: Date.now() })}>
+              {paused ? <Play size={20} color={color.text} /> : <Pause size={20} color={color.text} />}
+            </IconButton>
+          )
+        }>
+        <View style={styles.statusRow}>
+          <View style={styles.worth}>
+            <T variant="label" tone="muted">
+              Worth now
+            </T>
+            <T style={styles.worthNum}>{points}</T>
+          </View>
+          {!state.revealed && <TurnTimer clock={state.clock} now={now} />}
+        </View>
+
+        {paused ? (
+          <Animated.View entering={FadeIn} style={styles.paused}>
+            <T variant="display">Paused</T>
+            <Button size="lg" label="Resume" onPress={() => dispatch({ type: 'RESUME', now: Date.now() })} />
+          </Animated.View>
+        ) : (
+          <>
+            <CinemaScreen item={item} revealed={state.revealed} typed={typed} />
+            <ClueChips movie={item} shown={state.clues} />
+            {state.revealed ? (
+              <View style={styles.judge}>
+                <T variant="bodyStrong" style={styles.centerText}>
+                  {solo ? 'Did you say it?' : `Did ${team.name} say it?`}
+                </T>
+                <View style={styles.judgeRow}>
+                  <Button size="lg" variant="secondary" label="Missed" icon={<X size={20} color={color.text} />} onPress={() => judge(false)} style={styles.flex} />
+                  <Button size="lg" label={`Got it · +${points}`} icon={<Check size={20} color={color.bg} />} onPress={() => judge(true)} style={styles.flex} />
+                </View>
+              </View>
+            ) : (
+              <>
+                {!typed && (
+                  <Button size="hero" fill label="Reveal" icon={<Eye size={22} color={color.bg} />} onPress={() => dispatch({ type: 'REVEAL' })} />
+                )}
+                <Button
+                  variant="secondary"
+                  label={`Clue · −${CLUE_COST}`}
+                  icon={<Lightbulb size={18} color={color.text} />}
+                  onPress={() => setCluesOpen(true)}
+                  disabled={state.clues.length >= 4}
+                />
+                {wrong.length > 0 && (
+                  <T variant="caption" tone="muted" style={styles.centerText}>
+                    Not {wrong.map((w) => `“${w}”`).join(', ')}
+                  </T>
+                )}
+              </>
+            )}
+          </>
+        )}
+        <CluePicker
+          open={cluesOpen}
+          onClose={() => setCluesOpen(false)}
+          movie={item}
+          shown={state.clues}
+          cost={CLUE_COST}
+          onBuy={(clue) => dispatch({ type: 'BUY_CLUE', clue })}
+        />
+      </Screen>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -238,6 +294,27 @@ function EndButton({ dispatch }: { dispatch: (a: Action) => void }) {
 }
 
 const styles = StyleSheet.create({
+  guessBar: {
+    flexDirection: 'row',
+    gap: space.sm,
+    paddingHorizontal: space.xl,
+    paddingVertical: space.md,
+    borderTopWidth: 1,
+    borderTopColor: color.line,
+    backgroundColor: color.bg,
+  },
+  input: {
+    flex: 1,
+    height: touch.game,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: color.lineStrong,
+    backgroundColor: color.surface,
+    paddingHorizontal: space.xl,
+    color: color.text,
+    fontFamily: font.semibold,
+    fontSize: 17,
+  },
   flex: { flex: 1 },
   center: { alignItems: 'center', gap: space.xs },
   centerText: { textAlign: 'center' },

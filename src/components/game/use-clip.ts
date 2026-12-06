@@ -11,8 +11,10 @@ const LOAD_TIMEOUT_MS = 15_000;
  * ready card preloads the clip. `onFail` fires once if it errors or never loads.
  * Audio pauses whenever the turn clock isn't running (pause button, app in background).
  * The player is released when the component unmounts.
+ * With `autoplay`, the clip starts by itself once it has loaded and the clock is running
+ * (a party round, where the clock starts for everyone at once).
  */
-export function useClip(url: string | null, clock: Clock, onFail: () => void) {
+export function useClip(url: string | null, clock: Clock, onFail: () => void, autoplay = false) {
   const player = useAudioPlayer(url, { updateInterval: 250 });
   const status = useAudioPlayerStatus(player);
   const failRef = useRef(onFail);
@@ -41,6 +43,14 @@ export function useClip(url: string | null, clock: Clock, onFail: () => void) {
     if (clock.status !== 'running') player.pause();
   }, [clock.status, player]);
 
+  const autoplayed = useRef(false);
+  const ready = status.isLoaded && !status.error;
+  useEffect(() => {
+    if (!autoplay || autoplayed.current || !ready || clock.status !== 'running') return;
+    autoplayed.current = true;
+    player.play();
+  }, [autoplay, ready, clock.status, player]);
+
   /** Play from where it stopped, or from the top once it has finished. */
   const play = () => {
     if (status.didJustFinish || (status.duration > 0 && status.currentTime >= status.duration - 0.25)) {
@@ -50,5 +60,5 @@ export function useClip(url: string | null, clock: Clock, onFail: () => void) {
   };
   const toggle = () => (status.playing ? player.pause() : play());
 
-  return { player, status, play, toggle, ready: status.isLoaded && !status.error };
+  return { player, status, play, toggle, ready };
 }

@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 
+import { usePartyPlay } from './party-play';
+
 /** Every game state carries a version and a lastEvent (which is never saved). */
 export type GameEvent = { seq: number; type: string; [key: string]: unknown };
 export type Persistable = { version: number; lastEvent: GameEvent | null };
@@ -24,6 +26,7 @@ export function storageKey(name: string) {
 /**
  * A pure reducer whose state is saved on every change and restored on launch.
  * Saves with the wrong version, or that fail validation, fall back to a fresh state.
+ * In a party round nothing is saved: the party hands over the round's state and takes the score.
  */
 export function usePersistentReducer<S extends Persistable, A extends { type: string }>(
   name: string,
@@ -33,17 +36,27 @@ export function usePersistentReducer<S extends Persistable, A extends { type: st
 ) {
   const key = storageKey(name);
   const opts = useRef(options);
-  const [hydrated, setHydrated] = useState(false);
+  const party = usePartyPlay();
+  const [hydrated, setHydrated] = useState(party != null);
 
   const wrapped = useCallback(
     (state: S, action: A | Hydrate<S>) =>
       action.type === HYDRATE ? (action as Hydrate<S>).state : reducer(state, action as A),
     [reducer],
   );
-  const [state, rawDispatch] = useReducer(wrapped, undefined, createInitialState);
-  const dispatch = rawDispatch as (action: A) => void;
+  const [state, rawDispatch] = useReducer(wrapped, undefined, () =>
+    party ? party.init(reducer, createInitialState) : createInitialState(),
+  );
+  const dispatch = useCallback(
+    (action: A) => {
+      if (party?.blocked(action)) return;
+      rawDispatch(action);
+    },
+    [party],
+  );
 
   useEffect(() => {
+    if (party) return;
     let cancelled = false;
     (async () => {
       try {
@@ -66,15 +79,21 @@ export function usePersistentReducer<S extends Persistable, A extends { type: st
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a screen is either in a party or not for its whole life
   }, [key]);
 
   useEffect(() => {
+    if (party) {
+      party.onState(state);
+      return;
+    }
     if (!hydrated) return;
     const { lastEvent: _omit, ...rest } = state;
     AsyncStorage.setItem(key, JSON.stringify(rest)).catch(() => {});
-  }, [key, state, hydrated]);
+  }, [key, state, hydrated, party]);
 
-  return [state, dispatch, hydrated] as const;
+  // A finished party round shows nothing while the room takes over.
+  return [state, dispatch, party ? !party.over(state) : hydrated] as const;
 }
 
 /** Plain JSON values shared across games, e.g. used item ids. */

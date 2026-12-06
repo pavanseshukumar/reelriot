@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { ChevronLeft } from 'lucide-react-native';
+import { ChevronLeft, LogOut } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { usePartyPlay } from '@/lib/party-play';
 import { color, space } from '@/theme/tokens';
 
 import { IconButton } from './button';
@@ -23,6 +24,17 @@ type Props = {
 };
 
 export function Screen({ children, title, kicker, accent = color.accent, right, back, scroll = true, footer }: Props) {
+  // In a party round the room owns the header: its round label, and leaving the room instead of back or pause.
+  const party = usePartyPlay();
+  if (party) {
+    back = false;
+    kicker = party.kicker;
+    right = (
+      <IconButton label="Leave the room" onPress={party.leave}>
+        <LogOut size={20} color={color.textDim} />
+      </IconButton>
+    );
+  }
   const body = scroll ? (
     <ScrollView
       contentContainerStyle={styles.content}

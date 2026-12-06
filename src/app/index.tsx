@@ -10,6 +10,7 @@ import { useProfile } from '@/components/auth/profile-provider';
 import { useIntro } from '@/components/brand/intro-state';
 import { useLandedStyle, useRevealStyle, useSplash } from '@/components/brand/splash-state';
 import { DiceButton } from '@/components/hub/dice-button';
+import { PartyBanner } from '@/components/hub/party-banner';
 import { Screen } from '@/components/ui/screen';
 import { T } from '@/components/ui/text';
 import { GAMES, GROUPS, type GameInfo } from '@/games/registry';
@@ -75,6 +76,10 @@ export default function Hub() {
             </T>
           </Reveal>
         </View>
+
+        <Reveal order={0.5}>
+          <PartyBanner />
+        </Reveal>
 
         {GROUPS.map((group, gi) => {
           const games = GAMES.filter((g) => g.group === group.id);

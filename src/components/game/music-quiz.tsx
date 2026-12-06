@@ -38,6 +38,7 @@ import {
   type State,
   type TurnSeconds,
 } from '@/games/music-quiz/engine';
+import { usePartyPlay } from '@/lib/party-play';
 import { usePersistentReducer } from '@/lib/persist';
 import { color, font, radius, space } from '@/theme/tokens';
 
@@ -156,11 +157,18 @@ function PlayView({ state, dispatch, kind }: { state: State; dispatch: (a: Actio
   const round = roundOf(state);
   const [loadFailed, setLoadFailed] = useState(false);
   const autoSwap = state.failedIds.length < MAX_FAILED;
+  // In a party the clock is already running when the round opens, so the clip plays itself.
+  const inParty = usePartyPlay() != null;
 
-  const clip = useClip(song?.preview ?? null, state.clock, () => {
-    if (state.clock.status === 'ready' && autoSwap) dispatch({ type: 'SWAP_SONG', seed: Math.random(), failed: true });
-    else setLoadFailed(true);
-  });
+  const clip = useClip(
+    song?.preview ?? null,
+    state.clock,
+    () => {
+      if (state.clock.status === 'ready' && autoSwap) dispatch({ type: 'SWAP_SONG', seed: Math.random(), failed: true });
+      else setLoadFailed(true);
+    },
+    inParty,
+  );
   const now = useTurnClock(state.clock, {
     onTimeUp: (t) => dispatch({ type: 'TIME_UP', now: t }),
     onPause: (t) => dispatch({ type: 'PAUSE', now: t }),

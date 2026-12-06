@@ -1,0 +1,333 @@
+/**
+ * A party room: the lobby, then rounds of one game played on everyone's own phone, then results.
+ * A pure reducer, so the same rules run in practice mode on one phone and, online, on the
+ * host's phone, which then shares the state with everyone.
+ *
+ * Each round, every phone plays the same puzzle (the host hands out the seeds) and reports
+ * what it scored. The round ends when everyone has reported or its time is up. In teams,
+ * a round gives each team the average of its players' points, so a bigger team has no edge.
+ */
+import { TEAM_COLORS, type Mode } from '../lib/teams';
+
+import { clampRounds, partyGame, PARTY_GAMES } from './games';
+
+export const TEAM_COUNT_OPTIONS = [2, 3, 4] as const;
+export const MAX_PLAYERS = 12;
+/** "Get ready" before each round, so every phone starts together. */
+export const COUNTDOWN_MS = 3000;
+/** Slack after a round's time, for a slow phone's last report to arrive. */
+export const GRACE_MS = 2500;
+/** How long the round's results stay up before the next round. */
+export const RESULTS_MS = 6000;
+
+/** Party team names: each starts with a different letter, like the game teams. */
+export const PARTY_TEAMS = ['Biryani Bandits', 'Mirchi Mavericks', 'Climax Kings', 'Tollywood Tigers'] as const;
+
+export type Settings = {
+  mode: Mode;
+  /** A game slug from PARTY_GAMES. */
+  game: string;
+  rounds: number;
+  /** The game's clock, when it has one. */
+  seconds: number;
+  teamCount: (typeof TEAM_COUNT_OPTIONS)[number];
+};
+
+/** Settings for a game, keeping the mode and team count. */
+export function settingsFor(slug: string, base: Pick<Settings, 'mode' | 'teamCount'>): Settings {
+  const g = partyGame(slug) ?? PARTY_GAMES[0];
+  return { ...base, game: g.slug, rounds: g.defaultRounds, seconds: g.defaultTime };
+}
+
+export const DEFAULT_SETTINGS: Settings = settingsFor('emoji-talkies', { mode: 'solo', teamCount: 2 });
+
+export type PartyTeam = { id: string; name: string; color: string };
+export type Player = { id: string; name: string; teamId: string | null; color: string; connected: boolean };
+export type Phase = 'lobby' | 'playing' | 'results' | 'final';
+
+export type Room = {
+  code: string;
+  hostId: string;
+  settings: Settings;
+  teams: PartyTeam[];
+  players: Player[];
+  phase: Phase;
+  /** One per round, handed out at the start. */
+  seeds: number[];
+  index: number;
+  /** When the current phase began (ms, host clock). A round's play starts COUNTDOWN_MS later. */
+  phaseAt: number;
+  /** scores[round][playerId]: what each phone reported for that round. */
+  scores: Record<number, Record<string, number>>;
+  /** The round's answer, as the first phone to finish saw it. */
+  answers: Record<number, string | null>;
+};
+
+export type Action =
+  | { type: 'join'; id: string; name: string }
+  | { type: 'leave'; id: string }
+  | { type: 'connection'; id: string; connected: boolean }
+  | { type: 'setTeam'; id: string; teamId: string }
+  | { type: 'settings'; settings: Partial<Settings> }
+  | { type: 'start'; seeds: number[]; now: number }
+  | { type: 'report'; id: string; round: number; points: number; answer: string | null }
+  | { type: 'results'; now: number }
+  | { type: 'next'; now: number }
+  | { type: 'again' };
+
+/* ---------- room codes ---------- */
+
+/** No I, O, 0 or 1: they're easy to misread when a code is read out. */
+export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const CODE_LENGTH = 4;
+
+export function makeCode(rand: () => number): string {
+  return Array.from({ length: CODE_LENGTH }, () => CODE_ALPHABET[Math.floor(rand() * CODE_ALPHABET.length)]).join('');
+}
+
+/** Upper-cases and drops anything that can't be in a code; O and I read as 0 and 1 aren't valid, so they go too. */
+export const cleanRoomCode = (raw: string) =>
+  raw
+    .toUpperCase()
+    .split('')
+    .filter((c) => CODE_ALPHABET.includes(c))
+    .join('')
+    .slice(0, CODE_LENGTH);
+
+export const isRoomCode = (code: string) => code.length === CODE_LENGTH && cleanRoomCode(code) === code;
+
+/** Seeds for a party's rounds. */
+export const makeSeeds = (rounds: number, rand: () => number) => Array.from({ length: rounds }, () => rand());
+
+/* ---------- setup ---------- */
+
+/** Player colours come from the team palette; in teams a player wears the team colour. */
+const playerColor = (index: number) => TEAM_COLORS[index % TEAM_COLORS.length];
+
+export function makeTeams(count: number): PartyTeam[] {
+  return PARTY_TEAMS.slice(0, count).map((name, i) => ({ id: `t${i + 1}`, name, color: TEAM_COLORS[i] }));
+}
+
+/** The team with the fewest players (first on ties). */
+function smallestTeam(teams: PartyTeam[], players: Player[]): string | null {
+  let best: string | null = null;
+  let size = Infinity;
+  for (const t of teams) {
+    const n = players.filter((p) => p.teamId === t.id).length;
+    if (n < size) {
+      best = t.id;
+      size = n;
+    }
+  }
+  return best;
+}
+
+/** Re-deals players to teams in join order, keeping teams level. */
+function dealTeams(players: Player[], teams: PartyTeam[]): Player[] {
+  const out: Player[] = [];
+  for (const p of players) {
+    const teamId = teams.length ? smallestTeam(teams, out) : null;
+    out.push({ ...p, teamId });
+  }
+  return out;
+}
+
+export function createRoom(
+  code: string,
+  host: { id: string; name: string },
+  settings: Settings = DEFAULT_SETTINGS,
+): Room {
+  const teams = settings.mode === 'teams' ? makeTeams(settings.teamCount) : [];
+  const players = dealTeams(
+    [{ id: host.id, name: host.name, teamId: null, color: playerColor(0), connected: true }],
+    teams,
+  );
+  return {
+    code,
+    hostId: host.id,
+    settings,
+    teams,
+    players,
+    phase: 'lobby',
+    seeds: [],
+    index: 0,
+    phaseAt: 0,
+    scores: {},
+    answers: {},
+  };
+}
+
+/* ---------- timing ---------- */
+
+/** When the current round's play starts on every phone. */
+export const roundStartsAt = (room: Room) => room.phaseAt + COUNTDOWN_MS;
+
+/** When the room stops waiting for the current round. */
+export function roundEndsAt(room: Room): number {
+  const g = partyGame(room.settings.game);
+  return roundStartsAt(room) + (g ? g.roundMs(room.settings.seconds) : 60_000) + GRACE_MS;
+}
+
+/* ---------- scoring ---------- */
+
+export const playerTotal = (room: Pick<Room, 'scores'>, id: string) =>
+  Object.values(room.scores).reduce((sum, r) => sum + (r[id] ?? 0), 0);
+
+/** A team's points for one round: the average of its players'. */
+function teamRound(room: Pick<Room, 'players'>, round: Record<string, number>, teamId: string) {
+  const members = room.players.filter((p) => p.teamId === teamId);
+  if (!members.length) return 0;
+  return Math.round(members.reduce((s, p) => s + (round[p.id] ?? 0), 0) / members.length);
+}
+
+/** A team's score: for each round, the average of its players' points. */
+export const teamTotal = (room: Pick<Room, 'scores' | 'players'>, teamId: string) =>
+  Object.values(room.scores).reduce((sum, r) => sum + teamRound(room, r, teamId), 0);
+
+export type Standing = { id: string; name: string; color: string; total: number; last: number; rank: number };
+
+/** Players (solo) or teams, best first, with the points from the current round. */
+export function standings(room: Room): Standing[] {
+  const last = room.scores[room.index] ?? {};
+  const rows =
+    room.settings.mode === 'teams'
+      ? room.teams.map((t) => ({
+          id: t.id,
+          name: t.name,
+          color: t.color,
+          total: teamTotal(room, t.id),
+          last: teamRound(room, last, t.id),
+        }))
+      : room.players.map((p) => ({
+          id: p.id,
+          name: p.name,
+          color: p.color,
+          total: playerTotal(room, p.id),
+          last: last[p.id] ?? 0,
+        }));
+  const sorted = rows.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  // Ties share a rank: 1, 2, 2, 4.
+  let rank = 0;
+  return sorted.map((r, i) => {
+    if (i === 0 || sorted[i - 1].total !== r.total) rank = i + 1;
+    return { ...r, rank };
+  });
+}
+
+/* ---------- lobby and round rules ---------- */
+
+/** Who's in: everyone connected, and in teams every team that has players. */
+export function canStart(room: Room): { ok: boolean; reason: string | null } {
+  const here = room.players.filter((p) => p.connected);
+  if (here.length < 2) return { ok: false, reason: 'Waiting for at least one more player' };
+  if (room.settings.mode === 'teams') {
+    const filled = room.teams.filter((t) => here.some((p) => p.teamId === t.id)).length;
+    if (filled < 2) return { ok: false, reason: 'Each side needs a player: at least two teams' };
+  }
+  if (!partyGame(room.settings.game)) return { ok: false, reason: 'Pick a game' };
+  return { ok: true, reason: null };
+}
+
+/** This player has sent in the current round's score. */
+export const hasReported = (room: Room, id: string) => room.scores[room.index]?.[id] != null;
+
+/** Everyone still connected has finished the current round. */
+export function allReported(room: Room): boolean {
+  const here = room.players.filter((p) => p.connected);
+  return here.length > 0 && here.every((p) => hasReported(room, p.id));
+}
+
+export const isLastRound = (room: Room) => room.index >= room.seeds.length - 1;
+
+/* ---------- reducer ---------- */
+
+export function reducer(room: Room, action: Action): Room {
+  switch (action.type) {
+    case 'join': {
+      const existing = room.players.find((p) => p.id === action.id);
+      if (existing) {
+        return {
+          ...room,
+          players: room.players.map((p) => (p.id === action.id ? { ...p, name: action.name, connected: true } : p)),
+        };
+      }
+      if (room.phase !== 'lobby' || room.players.length >= MAX_PLAYERS) return room;
+      const teamId = room.teams.length ? smallestTeam(room.teams, room.players) : null;
+      const used = new Set(room.players.map((p) => p.color));
+      const color = TEAM_COLORS.find((c) => !used.has(c)) ?? playerColor(room.players.length);
+      return {
+        ...room,
+        players: [...room.players, { id: action.id, name: action.name, teamId, color, connected: true }],
+      };
+    }
+    case 'leave':
+      if (action.id === room.hostId) return room;
+      // In the lobby a player who leaves is gone; mid-game they stay on the board, just disconnected.
+      return room.phase === 'lobby'
+        ? { ...room, players: room.players.filter((p) => p.id !== action.id) }
+        : { ...room, players: room.players.map((p) => (p.id === action.id ? { ...p, connected: false } : p)) };
+    case 'connection':
+      return {
+        ...room,
+        players: room.players.map((p) => (p.id === action.id ? { ...p, connected: action.connected } : p)),
+      };
+    case 'setTeam':
+      if (room.phase !== 'lobby' || !room.teams.some((t) => t.id === action.teamId)) return room;
+      return { ...room, players: room.players.map((p) => (p.id === action.id ? { ...p, teamId: action.teamId } : p)) };
+    case 'settings': {
+      if (room.phase !== 'lobby') return room;
+      let settings = { ...room.settings, ...action.settings };
+      settings.rounds = clampRounds(settings.rounds);
+      // A new game brings its own rounds and clock.
+      if (action.settings.game && action.settings.game !== room.settings.game)
+        settings = settingsFor(settings.game, settings);
+      const teamsChanged = settings.mode !== room.settings.mode || settings.teamCount !== room.settings.teamCount;
+      if (!teamsChanged) return { ...room, settings };
+      const teams = settings.mode === 'teams' ? makeTeams(settings.teamCount) : [];
+      return { ...room, settings, teams, players: dealTeams(room.players, teams) };
+    }
+    case 'start':
+      if (room.phase !== 'lobby' || !action.seeds.length || !canStart(room).ok) return room;
+      return {
+        ...room,
+        // Players who dropped out in the lobby don't take part.
+        players: room.players.filter((p) => p.connected),
+        seeds: action.seeds,
+        index: 0,
+        phase: 'playing',
+        phaseAt: action.now,
+        scores: {},
+        answers: {},
+      };
+    case 'report': {
+      // Late reports from an earlier round, or from someone not in the game, don't count.
+      if (room.phase !== 'playing' || action.round !== room.index) return room;
+      if (!room.players.some((p) => p.id === action.id) || hasReported(room, action.id)) return room;
+      const points = Math.max(0, Math.round(action.points)) || 0;
+      return {
+        ...room,
+        scores: { ...room.scores, [room.index]: { ...room.scores[room.index], [action.id]: points } },
+        answers: { ...room.answers, [room.index]: room.answers[room.index] ?? action.answer },
+      };
+    }
+    case 'results':
+      if (room.phase !== 'playing') return room;
+      // Anyone who didn't report scores 0 for the round.
+      return {
+        ...room,
+        phase: 'results',
+        phaseAt: action.now,
+        scores: {
+          ...room.scores,
+          [room.index]: Object.fromEntries(room.players.map((p) => [p.id, room.scores[room.index]?.[p.id] ?? 0])),
+        },
+      };
+    case 'next':
+      if (room.phase !== 'results') return room;
+      if (isLastRound(room)) return { ...room, phase: 'final', phaseAt: action.now };
+      return { ...room, phase: 'playing', index: room.index + 1, phaseAt: action.now };
+    case 'again':
+      if (room.phase !== 'final') return room;
+      return { ...room, phase: 'lobby', seeds: [], index: 0, phaseAt: 0, scores: {}, answers: {} };
+  }
+}

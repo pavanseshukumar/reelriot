@@ -19,6 +19,14 @@ type Props = {
   onFilled: (code: string) => void;
   error?: boolean;
   inputRef?: Ref<ComponentRef<typeof TextInput>>;
+  /** Defaults are for the emailed sign-in code; a party room code passes its own. */
+  length?: number;
+  maxLength?: number;
+  clean?: (raw: string) => string;
+  /** 'code' is letters and digits, upper-cased (room codes). */
+  kind?: 'digits' | 'code';
+  label?: string;
+  autoFocus?: boolean;
 };
 
 /** A blinking bar in the box the next digit goes into. */
@@ -36,9 +44,22 @@ function Caret() {
  * keyboard's one-time-code suggestion still fill every box at once. Longer codes (projects can use
  * up to 10 digits) add boxes as they're typed.
  */
-export function CodeInput({ value, onChange, onFilled, error, inputRef }: Props) {
+export function CodeInput({
+  value,
+  onChange,
+  onFilled,
+  error,
+  inputRef,
+  length = CODE_LENGTH,
+  maxLength = CODE_MAX,
+  clean = cleanCode,
+  kind = 'digits',
+  label = `One-time code, ${CODE_LENGTH} digits`,
+  autoFocus,
+}: Props) {
   const [focused, setFocused] = useState(false);
-  const shown = Math.min(CODE_MAX, Math.max(CODE_LENGTH, value.length));
+  const shown = Math.min(maxLength, Math.max(length, value.length));
+  const digits = kind === 'digits';
 
   return (
     <View style={styles.row}>
@@ -57,20 +78,23 @@ export function CodeInput({ value, onChange, onFilled, error, inputRef }: Props)
         ref={inputRef}
         value={value}
         onChangeText={(raw) => {
-          const next = cleanCode(raw);
+          const next = clean(raw);
           onChange(next);
-          if (next.length === CODE_LENGTH && value.length < CODE_LENGTH) onFilled(next);
+          if (next.length === length && value.length < length) onFilled(next);
         }}
         onSubmitEditing={() => onFilled(value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        keyboardType="number-pad"
-        autoComplete="one-time-code"
-        textContentType="oneTimeCode"
-        maxLength={CODE_MAX + 4}
+        keyboardType={digits ? 'number-pad' : 'default'}
+        autoComplete={digits ? 'one-time-code' : 'off'}
+        textContentType={digits ? 'oneTimeCode' : 'none'}
+        autoCapitalize={digits ? 'none' : 'characters'}
+        autoCorrect={false}
+        autoFocus={autoFocus}
+        maxLength={maxLength + 4}
         submitBehavior="submit"
         caretHidden
-        accessibilityLabel={`One-time code, ${CODE_LENGTH} digits`}
+        accessibilityLabel={label}
         style={styles.hidden}
       />
     </View>
