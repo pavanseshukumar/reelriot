@@ -57,7 +57,8 @@
     "snapshot:posters": "node scripts/snapshot-posters.mjs",
     "snapshot:songs": "node scripts/snapshot-songs.mjs",
     "snapshot:translations": "node scripts/snapshot-translations.mjs",
-    "icons": "node scripts/render-icon.mjs"
+    "icons": "node scripts/render-icon.mjs",
+    "build:android": "npx eas-cli@latest build --platform android --profile preview"
   },
   "private": true
 }
