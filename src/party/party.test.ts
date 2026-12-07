@@ -313,3 +313,36 @@ test('team scores average their players, so team size gives no edge', () => {
     ],
   );
 });
+
+test('only the host can kick, only in the lobby, and a kicked player cannot rejoin', () => {
+  let room = createRoom('KX7P', host, { ...DEFAULT_SETTINGS, mode: 'teams' });
+  room = reducer(room, { type: 'join', id: 'a', name: 'Anu' });
+  room = reducer(room, { type: 'join', id: 'b', name: 'Bala' });
+  // A guest can't kick, and nobody can kick the host.
+  assert.equal(reducer(room, { type: 'kick', by: 'a', id: 'b' }), room);
+  assert.equal(reducer(room, { type: 'kick', by: host.id, id: host.id }), room);
+  room = reducer(room, { type: 'kick', by: host.id, id: 'b' });
+  assert.deepEqual(room.players.map((p) => p.id), [host.id, 'a']);
+  assert.deepEqual(room.kicked, ['b']);
+  assert.equal(reducer(room, { type: 'join', id: 'b', name: 'Bala' }), room);
+  // Not mid-game.
+  const playing = { ...room, phase: 'playing' as const };
+  assert.equal(reducer(playing, { type: 'kick', by: host.id, id: 'a' }), playing);
+});
+
+test('shuffleTeams deals everyone into level teams, and only in teams mode', () => {
+  let room = createRoom('KX7P', host, { ...DEFAULT_SETTINGS, mode: 'teams', teamCount: 2 });
+  for (const [id, name] of [['a', 'Anu'], ['b', 'Bala'], ['c', 'Chitti'], ['d', 'Devi'], ['e', 'Esha']])
+    room = reducer(room, { type: 'join', id, name });
+  const seen = new Set<string>();
+  for (const seed of [0.01, 0.2, 0.4, 0.6, 0.8, 0.99]) {
+    const next = reducer(room, { type: 'shuffleTeams', seed });
+    const sizes = next.teams.map((t) => next.players.filter((p) => p.teamId === t.id).length).sort();
+    assert.deepEqual(sizes, [3, 3]);
+    assert.equal(next.players.length, room.players.length);
+    seen.add(next.teams.map((t) => next.players.filter((p) => p.teamId === t.id).map((p) => p.id).sort().join()).join('|'));
+  }
+  assert.ok(seen.size > 1, 'different seeds give different teams');
+  const solo = createRoom('KX7P', host);
+  assert.equal(reducer(solo, { type: 'shuffleTeams', seed: 0.5 }), solo);
+});

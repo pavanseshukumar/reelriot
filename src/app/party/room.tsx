@@ -135,7 +135,16 @@ export default function PartyRoom() {
         </View>
       }>
       {room.phase === 'lobby' && (
-        <Lobby room={room} me={me} isHost={isHost} practice={practice} onStart={party.start} onTeam={party.setTeam} />
+        <Lobby
+          room={room}
+          me={me}
+          isHost={isHost}
+          practice={practice}
+          onStart={party.start}
+          onTeam={party.setTeam}
+          onKick={party.kick}
+          onShuffle={party.shuffleTeams}
+        />
       )}
       {room.phase === 'results' && <StandingsView room={room} me={me} onResume={party.resume} />}
       {room.phase === 'final' && (

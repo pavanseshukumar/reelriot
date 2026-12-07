@@ -1,5 +1,5 @@
 import { router, type Href } from 'expo-router';
-import { FlaskConical, Settings2, Share2 } from 'lucide-react-native';
+import { FlaskConical, Settings2, Share2, Shuffle, UserX } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -15,7 +15,8 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { Ticket } from '@/components/profile/ticket';
-import { Button } from '@/components/ui/button';
+import { Button, IconButton } from '@/components/ui/button';
+import { useConfirm } from '@/components/ui/confirm';
 import { T } from '@/components/ui/text';
 import { inviteMessage } from '@/lib/invite';
 import { partyGame } from '@/party/games';
@@ -34,6 +35,8 @@ export function Lobby({
   practice,
   onStart,
   onTeam,
+  onKick,
+  onShuffle,
 }: {
   room: Room;
   me: string;
@@ -41,8 +44,21 @@ export function Lobby({
   practice: boolean;
   onStart: () => void;
   onTeam: (teamId: string) => void;
+  onKick: (playerId: string) => void;
+  onShuffle: () => void;
 }) {
   const { settings } = room;
+  const confirm = useConfirm();
+  /** The host can remove anyone but themselves, after a check. */
+  const kick = isHost
+    ? (p: Player) =>
+        confirm({
+          title: `Remove ${p.name}?`,
+          message: "They'll leave the lobby and can't rejoin this room.",
+          stayLabel: 'Keep them',
+          leaveLabel: 'Remove',
+        }).then((yes) => yes && onKick(p.id))
+    : undefined;
   const ready = canStart(room);
   const hostName = room.players.find((p) => p.id === room.hostId)?.name ?? 'the host';
   const game = partyGame(settings.game);
@@ -132,6 +148,15 @@ export function Lobby({
 
       {settings.mode === 'teams' ? (
         <View style={styles.teams}>
+          {isHost && (
+            <Button
+              variant="secondary"
+              icon={<Shuffle size={16} color={color.text} />}
+              label="Randomize teams"
+              disabled={room.players.length < 2}
+              onPress={onShuffle}
+            />
+          )}
           {room.teams.map((t) => {
             const members = room.players.filter((p) => p.teamId === t.id);
             const mine = members.some((p) => p.id === me);
@@ -152,7 +177,9 @@ export function Lobby({
                   )}
                 </View>
                 {members.length ? (
-                  members.map((p) => <PlayerRow key={p.id} player={p} tint={t.color} me={me} hostId={room.hostId} />)
+                  members.map((p) => (
+                    <PlayerRow key={p.id} player={p} tint={t.color} me={me} hostId={room.hostId} onKick={kick} />
+                  ))
                 ) : (
                   <T variant="caption" tone="muted">
                     No one yet
@@ -165,7 +192,7 @@ export function Lobby({
       ) : (
         <View style={styles.list}>
           {room.players.map((p) => (
-            <PlayerRow key={p.id} player={p} tint={p.color} me={me} hostId={room.hostId} />
+            <PlayerRow key={p.id} player={p} tint={p.color} me={me} hostId={room.hostId} onKick={kick} />
           ))}
           {room.players.length < 2 && <Waiting text="Waiting for friends to join" />}
         </View>
@@ -189,7 +216,20 @@ export function Lobby({
   );
 }
 
-function PlayerRow({ player, tint, me, hostId }: { player: Player; tint: string; me: string; hostId: string }) {
+function PlayerRow({
+  player,
+  tint,
+  me,
+  hostId,
+  onKick,
+}: {
+  player: Player;
+  tint: string;
+  me: string;
+  hostId: string;
+  onKick?: (p: Player) => void;
+}) {
+  const canKick = onKick && player.id !== hostId;
   return (
     <Animated.View entering={FadeIn.duration(300)} layout={LinearTransition.duration(220)} style={styles.player}>
       <PlayerDot name={player.name} tint={tint} away={!player.connected} />
@@ -198,6 +238,11 @@ function PlayerRow({ player, tint, me, hostId }: { player: Player; tint: string;
       </T>
       {player.id === hostId && <Tag label="Host" />}
       {player.id === me && <Tag label="You" tone="accent" />}
+      {canKick && (
+        <IconButton label={`Remove ${player.name}`} onPress={() => onKick(player)}>
+          <UserX size={18} color={color.textDim} />
+        </IconButton>
+      )}
     </Animated.View>
   );
 }

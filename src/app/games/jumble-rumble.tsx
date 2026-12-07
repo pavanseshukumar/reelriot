@@ -148,9 +148,11 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   }
 
   const paused = state.clock.status === 'paused';
-  // Size tiles so the longest word fits on one line.
+  // Size tiles so the longest word fits on one line inside the table (screen padding, table padding, border).
   const longest = Math.max(...words, 4);
-  const size = Math.max(26, Math.min(48, Math.floor((width - space.xl * 2 - (longest - 1) * 6) / longest)));
+  const inner = width - space.xl * 2 - space.lg * 2 - 2;
+  const gap = longest > 10 ? 4 : 6;
+  const size = Math.max(18, Math.min(48, Math.floor((inner - (longest - 1) * gap) / longest)));
   const unlockedLeft = state.locked.filter((l) => !l).length;
   const canHint = state.hints < MAX_HINTS;
 
@@ -196,7 +198,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
         <View style={styles.table}>
           <View style={styles.answer} accessibilityLabel="Answer slots">
             {rows.map((row, r) => (
-              <View key={r} style={styles.word}>
+              <View key={r} style={[styles.word, { gap }]}>
                 {row.map((i) => {
                   const tile = tileOf(state.slots[i]);
                   const locked = state.locked[i];
@@ -224,7 +226,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
             ))}
           </View>
 
-          <View style={[styles.tray, { minHeight: size + 6 }]} accessibilityLabel="Letter tiles">
+          <View style={[styles.tray, { minHeight: size + 6, gap }]} accessibilityLabel="Letter tiles">
             {/* Every tile keeps its place in the tray; a used one leaves its letter faded there, so nothing jumps. */}
             {state.tiles.map((t) => {
               const used = placed.has(t.id);
@@ -325,7 +327,7 @@ const styles = StyleSheet.create({
     borderColor: wood.feltLine,
   },
   answer: { gap: space.md, alignItems: 'center' },
-  word: { flexDirection: 'row', gap: 6 },
+  word: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%' },
   slot: {
     borderRadius: 8,
     borderWidth: 2,

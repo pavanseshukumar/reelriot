@@ -94,3 +94,11 @@ test('presence: list and taken codes', () => {
   assert.ok(!codeTaken(state, 'h'));
   assert.ok(!codeTaken({ g: state.g }, 'me'));
 });
+
+test('joinOutcome tells a kicked guest they were removed', () => {
+  let room = createRoom('ABCD', { id: 'h', name: 'H' });
+  room = reducer(room, { type: 'join', id: 'g', name: 'G' });
+  room = reducer(room, { type: 'kick', by: 'h', id: 'g' });
+  assert.equal(joinOutcome(room, 'g'), 'kicked');
+  assert.deepEqual(toLocalRoom({ ...room, kicked: undefined } as never, 0).kicked, []);
+});

@@ -92,6 +92,9 @@ type Party = {
   resume: () => void;
   setTeam: (teamId: string) => void;
   /** Host moves. */
+  kick: (playerId: string) => void;
+  /** Deals the players into random teams. */
+  shuffleTeams: () => void;
   updateSettings: (settings: Partial<Settings>) => void;
   start: () => void;
   playAgain: () => void;
@@ -371,6 +374,7 @@ export function PartyProvider({ children }: { children: ReactNode }) {
               lastHeard.current = now;
               const local = toLocalRoom(msg.room, clock.current.sample(msg.sentAt, now));
               const outcome = joinOutcome(local, id);
+              if (outcome === 'kicked') return fail('The host removed you from this party.');
               if (statusRef.current === 'connecting') {
                 if (outcome === 'started') return fail('That party has already started. Ask the host for the next one.');
                 if (outcome === 'full') return fail('That room is full.');
@@ -499,6 +503,12 @@ export function PartyProvider({ children }: { children: ReactNode }) {
       pause: () => mine({ type: 'pause', id: me, now: Date.now() }),
       resume: () => {
         if (!guest) act({ type: 'resume', id: me, now: Date.now() });
+      },
+      kick: (playerId) => {
+        if (!guest) act({ type: 'kick', by: me, id: playerId });
+      },
+      shuffleTeams: () => {
+        if (!guest) act({ type: 'shuffleTeams', seed: Math.random() });
       },
       updateSettings: (settings) => {
         if (!guest) act({ type: 'settings', settings });

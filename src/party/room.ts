@@ -8,6 +8,7 @@
  * a round gives each team the average of its players' points, so a bigger team has no edge.
  */
 import { NAME_MAX } from '../lib/profile';
+import { mulberry32, seedFrom, shuffle } from '../lib/random';
 import { TEAM_COLORS, type Mode } from '../lib/teams';
 
 import { clampRounds, gameOptions, partyGame, PARTY_GAMES, type Options } from './games';
@@ -76,6 +77,8 @@ export type Room = {
   pausedBy: string | null;
   /** Games played in this room so far. */
   played: number;
+  /** Players the host removed; they can't join this room again. */
+  kicked: string[];
 };
 
 export type Action =
@@ -83,6 +86,8 @@ export type Action =
   | { type: 'leave'; id: string }
   | { type: 'connection'; id: string; connected: boolean }
   | { type: 'setTeam'; id: string; teamId: string }
+  | { type: 'kick'; by: string; id: string }
+  | { type: 'shuffleTeams'; seed: number }
   | { type: 'settings'; settings: Partial<Settings> }
   | { type: 'start'; seeds: number[]; now: number }
   | { type: 'report'; id: string; round: number; points: number; answer: string | null; solved?: boolean; ms?: number }
@@ -176,6 +181,7 @@ export function createRoom(
     pausedAt: null,
     pausedBy: null,
     played: 0,
+    kicked: [],
   };
 }
 
@@ -301,6 +307,7 @@ export function reducer(room: Room, action: Action): Room {
         };
       }
       if (room.phase !== 'lobby' || room.players.length >= MAX_PLAYERS) return room;
+      if (room.kicked.includes(action.id)) return room;
       const teamId = room.teams.length ? smallestTeam(room.teams, room.players) : null;
       const used = new Set(room.players.map((p) => p.color));
       const color = TEAM_COLORS.find((c) => !used.has(c)) ?? playerColor(room.players.length);
@@ -323,6 +330,19 @@ export function reducer(room: Room, action: Action): Room {
     case 'setTeam':
       if (room.phase !== 'lobby' || !room.teams.some((t) => t.id === action.teamId)) return room;
       return { ...room, players: room.players.map((p) => (p.id === action.id ? { ...p, teamId: action.teamId } : p)) };
+    case 'kick':
+      // Only the host, only in the lobby, and never the host themselves.
+      if (room.phase !== 'lobby' || action.by !== room.hostId || action.id === room.hostId) return room;
+      if (!room.players.some((p) => p.id === action.id)) return room;
+      return {
+        ...room,
+        players: room.players.filter((p) => p.id !== action.id),
+        kicked: [...room.kicked, action.id],
+      };
+    case 'shuffleTeams':
+      // Deals everyone out again in a random order, which keeps the teams level.
+      if (room.phase !== 'lobby' || !room.teams.length) return room;
+      return { ...room, players: dealTeams(shuffle(room.players, mulberry32(seedFrom(action.seed))), room.teams) };
     case 'settings': {
       if (room.phase !== 'lobby') return room;
       let settings = { ...room.settings, ...action.settings };

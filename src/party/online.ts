@@ -82,15 +82,17 @@ export const toLocalRoom = (room: Room, offset: number): Room => ({
   bonuses: room.bonuses ?? {},
   pausedBy: room.pausedBy ?? null,
   played: room.played ?? 0,
+  kicked: room.kicked ?? [],
   phaseAt: room.phaseAt ? room.phaseAt - offset : room.phaseAt,
   pausedAt: room.pausedAt != null ? room.pausedAt - offset : null,
 });
 
 /** Where a guest stands, from the room the host sent. */
-export type JoinOutcome = 'in' | 'waiting' | 'started' | 'full';
+export type JoinOutcome = 'in' | 'waiting' | 'started' | 'full' | 'kicked';
 
 export function joinOutcome(room: Room, me: string): JoinOutcome {
   if (room.players.some((p) => p.id === me)) return 'in';
+  if (room.kicked.includes(me)) return 'kicked';
   if (room.phase !== 'lobby') return 'started';
   if (room.players.length >= MAX_PLAYERS) return 'full';
   return 'waiting';
