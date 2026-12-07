@@ -1,4 +1,4 @@
-import { Clapperboard, Film, Mic, type LucideIcon } from 'lucide-react-native';
+import { Clapperboard, Film, Music, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -22,7 +22,7 @@ import { color } from '@/theme/tokens';
 const ICONS: [LucideIcon, string][] = [
   [Clapperboard, '#C9B8FF'],
   [Film, '#FFB3D1'],
-  [Mic, '#A9D8FF'],
+  [Music, '#A9D8FF'],
 ];
 const TINTS = ICONS.map(([, t]) => t);
 
