@@ -77,7 +77,7 @@ export default function PosterPuzzleScreen() {
           teams={state.teams}
           rows={breakdownRows(state.history)}
           onNewGame={() => dispatch({ type: 'NEW_GAME' })}
-          onExit={() => router.replace('/')}
+          onExit={() => router.dismissTo('/')}
         />
       </Screen>
     );

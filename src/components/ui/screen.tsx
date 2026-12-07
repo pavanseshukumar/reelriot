@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ChevronLeft, LogOut } from 'lucide-react-native';
+import { ChevronLeft, LogOut, Pause } from 'lucide-react-native';
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import { StyleSheet, View, type ScrollView as RNScrollView } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -49,9 +49,14 @@ export function Screen({
     back = false;
     kicker = party.kicker;
     right = (
-      <IconButton label="Leave the room" onPress={party.leave}>
-        <LogOut size={20} color={color.textDim} />
-      </IconButton>
+      <View style={styles.actions}>
+        <IconButton label="Pause the game for everyone" onPress={party.pause} disabled={party.paused}>
+          <Pause size={20} color={color.text} />
+        </IconButton>
+        <IconButton label="Leave the room" onPress={party.leave}>
+          <LogOut size={20} color={color.textDim} />
+        </IconButton>
+      </View>
     );
   }
   const body = scroll ? (
@@ -111,4 +116,5 @@ const styles = StyleSheet.create({
   pinned: { paddingHorizontal: space.xl, paddingBottom: space.md },
   content: { paddingHorizontal: space.xl, paddingBottom: space.xxxl, gap: space.lg },
   flex: { flex: 1 },
+  actions: { flexDirection: 'row', gap: space.xs },
 });

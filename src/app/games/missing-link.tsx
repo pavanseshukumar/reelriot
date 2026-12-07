@@ -60,7 +60,7 @@ export default function MissingLinkScreen() {
   if (state.phase === 'finished') {
     return (
       <Screen back kicker="Final results" title={NAME}>
-        <Results teams={state.teams} rows={breakdownRows(state.history)} onNewGame={() => dispatch({ type: 'NEW_GAME' })} onExit={() => router.replace('/')} />
+        <Results teams={state.teams} rows={breakdownRows(state.history)} onNewGame={() => dispatch({ type: 'NEW_GAME' })} onExit={() => router.dismissTo('/')} />
       </Screen>
     );
   }

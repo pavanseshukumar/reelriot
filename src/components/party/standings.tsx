@@ -1,4 +1,4 @@
-import { Crown, Trophy } from 'lucide-react-native';
+import { Crown, Trophy, Zap } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, LinearTransition, ZoomIn } from 'react-native-reanimated';
 
@@ -8,13 +8,8 @@ import { inkOn } from '@/lib/teams';
 import { isLastRound, RESULTS_MS, standings, type Room, type Standing } from '@/party/room';
 import { color, font, radius, space } from '@/theme/tokens';
 
-import { PlayerDot, useNow } from './bits';
-
-const ordinal = (n: number) => {
-  const s = ['th', 'st', 'nd', 'rd'];
-  const v = n % 100;
-  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
-};
+import { ordinal, PlayerDot, useNow } from './bits';
+import { PausedCard } from './pause';
 
 /** Which row is "you": your own row in solo, your team's in teams. */
 function mineId(room: Room, me: string) {
@@ -22,13 +17,16 @@ function mineId(room: Room, me: string) {
 }
 
 /** Between rounds: the answer, then the table so far with what each row just scored. */
-export function StandingsView({ room, me }: { room: Room; me: string }) {
+export function StandingsView({ room, me, onResume }: { room: Room; me: string; onResume: () => void }) {
   const rows = standings(room);
   const best = Math.max(1, ...rows.map((r) => r.total));
   const mine = mineId(room, me);
-  const now = useNow(true, 500);
+  const paused = room.pausedAt != null;
+  const now = useNow(!paused, 500);
   const left = Math.max(0, Math.ceil((room.phaseAt + RESULTS_MS - now) / 1000));
   const answer = room.answers[room.index];
+  // Speed bonuses are per player, so they're shown in solo only.
+  const bonuses = room.settings.mode === 'solo' ? (room.bonuses[room.index] ?? {}) : {};
 
   return (
     <View style={styles.wrap}>
@@ -42,21 +40,24 @@ export function StandingsView({ room, me }: { room: Room; me: string }) {
           </T>
         </Animated.View>
       )}
+      {paused && <PausedCard room={room} me={me} onResume={onResume} />}
       <View style={styles.rows}>
         {rows.map((r, i) => (
           <Animated.View key={r.id} entering={FadeInDown.delay(i * 70).duration(300)} layout={LinearTransition}>
-            <Row row={r} best={best} mine={r.id === mine} />
+            <Row row={r} best={best} mine={r.id === mine} bonus={bonuses[r.id] ?? 0} />
           </Animated.View>
         ))}
       </View>
-      <T variant="caption" tone="muted" style={styles.center}>
-        {isLastRound(room) ? 'Final results' : 'Next round'} in {left}…
-      </T>
+      {!paused && (
+        <T variant="caption" tone="muted" style={styles.center}>
+          {isLastRound(room) ? 'Final results' : 'Next round'} in {left}…
+        </T>
+      )}
     </View>
   );
 }
 
-function Row({ row, best, mine }: { row: Standing; best: number; mine: boolean }) {
+function Row({ row, best, mine, bonus }: { row: Standing; best: number; mine: boolean; bonus: number }) {
   return (
     <View style={[styles.row, mine && styles.rowMine]}>
       <T variant="number" tone="muted" style={styles.rank}>
@@ -72,6 +73,14 @@ function Row({ row, best, mine }: { row: Standing; best: number; mine: boolean }
             <T variant="caption" style={styles.gain}>
               +{row.last}
             </T>
+          )}
+          {bonus > 0 && (
+            <View style={styles.speed} accessibilityLabel={`Including a ${bonus} point speed bonus`}>
+              <Zap size={12} color={color.accent} />
+              <T variant="caption" tone="accent">
+                {bonus}
+              </T>
+            </View>
           )}
         </View>
         <View style={styles.track}>
@@ -89,12 +98,14 @@ export function FinalView({
   me,
   isHost,
   onAgain,
+  onChangeGame,
   onLeave,
 }: {
   room: Room;
   me: string;
   isHost: boolean;
   onAgain: () => void;
+  onChangeGame: () => void;
   onLeave: () => void;
 }) {
   const rows = standings(room);
@@ -157,10 +168,13 @@ export function FinalView({
 
       <View style={styles.actions}>
         {isHost ? (
-          <Button size="hero" fill label="Play again" onPress={onAgain} />
+          <>
+            <Button size="hero" fill label="Play again" onPress={onAgain} />
+            <Button variant="secondary" size="lg" fill label="Change game" onPress={onChangeGame} />
+          </>
         ) : (
           <T variant="caption" tone="muted" style={styles.center}>
-            {hostName} can start another round from here.
+            {hostName} can start another game from here.
           </T>
         )}
         <Button variant="secondary" size="lg" fill label="Leave the room" onPress={onLeave} />
@@ -198,6 +212,7 @@ const styles = StyleSheet.create({
   rank: { width: 22, textAlign: 'center' },
   nameLine: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   gain: { fontFamily: font.bold, color: '#4ADE80' },
+  speed: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   track: { height: 6, borderRadius: 3, backgroundColor: color.line, marginTop: 6, overflow: 'hidden' },
   fill: { height: 6, borderRadius: 3 },
   hero: { alignItems: 'center', gap: space.lg, paddingTop: space.lg },

@@ -24,7 +24,24 @@
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
       ],
-      "package": "com.pavan31steam.reelriot"
+      "package": "com.pavan31steam.reelriot",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "reelriot.expo.app",
+              "pathPrefix": "/party"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
       "output": "static",
@@ -56,7 +73,8 @@
       },
       "eas": {
         "projectId": "a8980e3f-2c48-4c69-a9d5-eb7c35db7bf8"
-      }
+      },
+      "inviteOrigin": "https://reelriot.expo.app"
     }
   }
 }

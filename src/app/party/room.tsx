@@ -1,6 +1,6 @@
 import { Redirect, router, usePreventRemove, type Href } from 'expo-router';
-import { LogOut, WifiOff } from 'lucide-react-native';
-import { useState } from 'react';
+import { LogOut, Pause, WifiOff } from 'lucide-react-native';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Lobby } from '@/components/party/lobby';
@@ -54,8 +54,8 @@ export default function PartyRoom() {
     setLeaving(true);
     party.leave();
     allowLeaving();
-    if (router.canGoBack()) router.back();
-    else router.replace(PARTY_HUB);
+    // Straight back to the party hub, whatever is in between (or put it there after a deep link).
+    router.dismissTo(PARTY_HUB);
   };
 
   if (connecting) {
@@ -74,8 +74,10 @@ export default function PartyRoom() {
 
   if (party.status === 'error') {
     const back = () => {
+      setLeaving(true);
       party.leave();
-      router.replace(PARTY_HUB);
+      allowLeaving();
+      router.dismissTo(PARTY_HUB);
     };
     return (
       <Screen back={false} kicker="Party mode" title="No party">
@@ -90,11 +92,25 @@ export default function PartyRoom() {
     );
   }
 
-  if (!room) return leaving ? null : <Redirect href={PARTY_HUB} />;
+  if (!room) {
+    if (leaving) return null;
+    // No room (e.g. the app was reopened on this screen): back to the hub without stacking another one.
+    return router.canDismiss() ? <DismissToHub /> : <Redirect href={PARTY_HUB} />;
+  }
 
   // A round draws its own screens: the countdown, the game itself, then the wait for the others.
   if (room.phase === 'playing') {
-    return <PartyRound key={room.index} room={room} me={me} onReport={party.report} onLeave={leave} />;
+    return (
+      <PartyRound
+        key={room.index}
+        room={room}
+        me={me}
+        onReport={party.report}
+        onLeave={leave}
+        onPause={party.pause}
+        onResume={party.resume}
+      />
+    );
   }
 
   const round = `Round ${room.index + 1} of ${room.seeds.length}`;
@@ -107,22 +123,48 @@ export default function PartyRoom() {
       title={title}
       kicker={kicker}
       right={
-        <IconButton label="Leave the room" onPress={leave}>
-          <LogOut size={20} color={color.textDim} />
-        </IconButton>
+        <View style={styles.actions}>
+          {room.phase === 'results' && (
+            <IconButton label="Pause the game for everyone" onPress={party.pause} disabled={room.pausedAt != null}>
+              <Pause size={20} color={color.text} />
+            </IconButton>
+          )}
+          <IconButton label="Leave the room" onPress={leave}>
+            <LogOut size={20} color={color.textDim} />
+          </IconButton>
+        </View>
       }>
       {room.phase === 'lobby' && (
         <Lobby room={room} me={me} isHost={isHost} practice={practice} onStart={party.start} onTeam={party.setTeam} />
       )}
-      {room.phase === 'results' && <StandingsView room={room} me={me} />}
+      {room.phase === 'results' && <StandingsView room={room} me={me} onResume={party.resume} />}
       {room.phase === 'final' && (
-        <FinalView room={room} me={me} isHost={isHost} onAgain={party.playAgain} onLeave={leave} />
+        <FinalView
+          room={room}
+          me={me}
+          isHost={isHost}
+          onAgain={party.playAgain}
+          onChangeGame={() => {
+            party.playAgain();
+            router.push('/party/settings' as Href);
+          }}
+          onLeave={leave}
+        />
       )}
     </Screen>
   );
 }
 
+/** Pops back to the hub below this screen. */
+function DismissToHub() {
+  useEffect(() => {
+    router.dismissTo(PARTY_HUB);
+  }, []);
+  return null;
+}
+
 const styles = StyleSheet.create({
+  actions: { flexDirection: 'row', gap: space.xs },
   center: { alignItems: 'center', gap: space.lg, paddingVertical: space.xxxl },
   text: { textAlign: 'center' },
 });

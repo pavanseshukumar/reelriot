@@ -2,7 +2,7 @@
  * Online party rooms over Supabase Realtime. There are no accounts: players are just names. One public channel per room code.
  *
  * The host's phone runs the room (the reducer and the clock in room.ts) and broadcasts the whole
- * room on every change, plus a heartbeat. Guests send their own moves (join, team, report, leave)
+ * room on every change, plus a heartbeat. Guests send their own moves (join, team, report, pause, leave)
  * to the host, and resend them until the host's room shows them. These are the pure pieces of
  * that protocol, kept apart from React and the network so they can be tested.
  */
@@ -44,6 +44,7 @@ export function isGuestAction(action: Action, from: string): boolean {
     case 'leave':
     case 'setTeam':
     case 'report':
+    case 'pause':
       return action.id === from;
     default:
       return false;
@@ -72,9 +73,18 @@ export function createClockSync() {
   };
 }
 
-/** The host's room in this phone's time: phaseAt is the only clock reading in it. */
-export const toLocalRoom = (room: Room, offset: number): Room =>
-  room.phaseAt ? { ...room, phaseAt: room.phaseAt - offset } : room;
+/** The host's room in this phone's time: phaseAt and pausedAt are its only clock readings. */
+export const toLocalRoom = (room: Room, offset: number): Room => ({
+  ...room,
+  // A host on an older app version may not send the newer fields.
+  settings: { ...room.settings, options: room.settings.options ?? {} },
+  finishes: room.finishes ?? {},
+  bonuses: room.bonuses ?? {},
+  pausedBy: room.pausedBy ?? null,
+  played: room.played ?? 0,
+  phaseAt: room.phaseAt ? room.phaseAt - offset : room.phaseAt,
+  pausedAt: room.pausedAt != null ? room.pausedAt - offset : null,
+});
 
 /** Where a guest stands, from the room the host sent. */
 export type JoinOutcome = 'in' | 'waiting' | 'started' | 'full';

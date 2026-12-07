@@ -85,8 +85,11 @@ type Party = {
   code: string | null;
   host: (name: string, settings: Settings) => void;
   join: (code: string, name: string) => void;
-  /** This phone finished the round. */
-  report: (points: number, answer: string | null) => void;
+  /** This phone finished the round: its points, the answer, whether it cracked it, and how long it took. */
+  report: (points: number, answer: string | null, solved: boolean, ms: number) => void;
+  /** Anyone can pause; only the host can resume. */
+  pause: () => void;
+  resume: () => void;
   setTeam: (teamId: string) => void;
   /** Host moves. */
   updateSettings: (settings: Partial<Settings>) => void;
@@ -268,7 +271,8 @@ export function PartyProvider({ children }: { children: ReactNode }) {
               ch.on('broadcast', { event: 'act' }, ({ payload }) => {
                 const { action, from } = payload as ActMessage;
                 if (!isGuestAction(action, from)) return;
-                act(action);
+                // a pause is stamped with the host's clock, which runs the room
+                act(action.type === 'pause' ? { ...action, now: Date.now() } : action);
                 // answer a join even when the reducer turned it away, so the guest hears why
                 if (action.type === 'join') setPulse((p) => p + 1);
               });
@@ -427,10 +431,11 @@ export function PartyProvider({ children }: { children: ReactNode }) {
   const phase = room?.phase;
   const phaseAt = room?.phaseAt;
   const everyoneIn = room ? allReported(room) : false;
+  const paused = room?.pausedAt != null;
   const endsAt = room?.phase === 'playing' ? roundEndsAt(room) : 0;
 
   useEffect(() => {
-    if (!phase || !runsClock) return;
+    if (!phase || !runsClock || paused) return;
     // The phase change is stamped when it happens, not when the timer is set.
     const wait = (ms: number, type: 'results' | 'next') => {
       const t = setTimeout(() => act({ type, now: Date.now() }), Math.max(0, ms));
@@ -438,13 +443,13 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     };
     if (phase === 'playing') return wait(everyoneIn ? ALL_DONE_MS : endsAt - Date.now(), 'results');
     if (phase === 'results') return wait(RESULTS_MS, 'next');
-  }, [phase, phaseAt, everyoneIn, endsAt, act, runsClock]);
+  }, [phase, phaseAt, everyoneIn, endsAt, act, runsClock, paused]);
 
   /* ---------- demo players play (practice only) ---------- */
 
   const index = room?.index;
   useEffect(() => {
-    if (!room || phase !== 'playing' || mode !== 'practice') return;
+    if (!room || phase !== 'playing' || mode !== 'practice' || paused) return;
     const game = partyGame(room.settings.game);
     if (!game) return;
     const startAt = roundStartsAt(room);
@@ -455,14 +460,15 @@ export function PartyProvider({ children }: { children: ReactNode }) {
         const hit = Math.random() < DEMO_HIT_RATE;
         const points = hit ? 10 * (4 + Math.floor(Math.random() * 7)) : 0;
         const at = startAt + 3000 + Math.random() * Math.max(1000, longest - 3000);
+        const ms = Math.round(at - startAt);
         return setTimeout(
-          () => act({ type: 'report', id: p.id, round: room.index, points, answer: null }),
+          () => act({ type: 'report', id: p.id, round: room.index, points, answer: null, solved: hit, ms }),
           Math.max(0, at - Date.now()),
         );
       });
     return () => ts.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per round
-  }, [phase, index, act, mode]);
+  }, [phase, index, act, mode, paused]);
 
   /* ---------- moves ---------- */
 
@@ -483,13 +489,17 @@ export function PartyProvider({ children }: { children: ReactNode }) {
       code: room?.code ?? code,
       host,
       join,
-      report: (points, answer) => {
+      report: (points, answer, solved, ms) => {
         if (!room) return;
-        const action: Action = { type: 'report', id: me, round: room.index, points, answer };
+        const action: Action = { type: 'report', id: me, round: room.index, points, answer, solved, ms };
         if (guest) pending.current.report = action;
         mine(action);
       },
       setTeam: (teamId) => mine({ type: 'setTeam', id: me, teamId }),
+      pause: () => mine({ type: 'pause', id: me, now: Date.now() }),
+      resume: () => {
+        if (!guest) act({ type: 'resume', id: me, now: Date.now() });
+      },
       updateSettings: (settings) => {
         if (!guest) act({ type: 'settings', settings });
       },

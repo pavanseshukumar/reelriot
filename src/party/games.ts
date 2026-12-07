@@ -13,13 +13,29 @@ import { movieById as jumbleMovie, type State as JumbleState } from '../games/ju
 import { titleById, type State as LitState } from '../games/lost-in-translation/engine';
 import type { State as LinkState } from '../games/missing-link/engine';
 import type { State as QuizState } from '../games/music-quiz/engine';
+import { SIZE_OPTIONS as FILL_SIZES, type State as FillState } from '../games/fill-the-film/engine';
 import { posterById, type State as PosterState } from '../games/poster-puzzle/engine';
-import { movieById as ladderMovie, sortedByYear, type State as LadderState } from '../games/release-ladder/engine';
+import {
+  movieById as ladderMovie,
+  SIZE_OPTIONS as LADDER_SIZES,
+  sortedByYear,
+  SPREADS,
+  type State as LadderState,
+} from '../games/release-ladder/engine';
 import { songById as tuneSong, type State as TuneState } from '../games/tune-in/engine';
 
 type Act = { type: string; [key: string]: unknown };
 /** The bits of a game state the party needs: where the round is, and the solo score. */
 export type PlayState = { phase: string; teams: { score: number }[] };
+
+/** A choice the game offers in its own setup, which the host can make for the whole room too. */
+export type PartyOption = {
+  key: string;
+  label: string;
+  choices: readonly { value: string | number; label: string }[];
+  default: string | number;
+};
+export type Options = Record<string, string | number>;
 
 export type PartyGame = {
   /** The game's slug in the hub registry, which has its name and icon. */
@@ -31,10 +47,14 @@ export type PartyGame = {
   defaultRounds: number;
   /** The longest a round can run, so the room never waits on a slow phone. */
   roundMs: (seconds: number) => number;
+  /** The game's own setup choices beyond the clock, e.g. list size. */
+  options?: PartyOption[];
   /** START_GAME's game-specific settings. */
-  settings: (seconds: number) => Record<string, unknown>;
+  settings: (seconds: number, options: Options) => Record<string, unknown>;
   /** The answer to show between rounds, from a finished round's state. */
   answer: (state: unknown) => string | null;
+  /** The round was cracked, so it races for the speed bonus. Defaults to scoring any points. */
+  solved?: (state: unknown) => boolean;
   /** One line for the picker: how this game plays when everyone's on their own phone. */
   how: string;
 };
@@ -74,13 +94,26 @@ export const PARTY_GAMES: PartyGame[] = [
     defaultTime: 60,
     defaultRounds: 3,
     roundMs: clocked,
-    settings: (turnSeconds) => ({ turnSeconds, size: 5, spread: 'easy' }),
+    options: [
+      { key: 'size', label: 'Ladder size', choices: LADDER_SIZES.map((n) => ({ value: n, label: `${n} movies` })), default: 5 },
+      {
+        key: 'spread',
+        label: 'Difficulty',
+        choices: (Object.keys(SPREADS) as (keyof typeof SPREADS)[]).map((k) => ({
+          value: k,
+          label: `${k[0].toUpperCase()}${k.slice(1)} · ${SPREADS[k]}+ yr`,
+        })),
+        default: 'easy',
+      },
+    ],
+    settings: (turnSeconds, o) => ({ turnSeconds, size: o.size ?? 5, spread: o.spread ?? 'easy' }),
+    solved: (s) => !!(s as LadderState).result?.perfect,
     answer: (s) => {
       const first = sortedByYear((s as LadderState).ladder)[0];
       const m = first ? ladderMovie(first) : null;
       return m ? `Oldest: ${m.title} (${m.year})` : null;
     },
-    how: 'Same five movies for everyone. Sort them by release, then lock in.',
+    how: 'Same movies for everyone. Sort them by release, then lock in.',
   },
   {
     slug: 'fill-the-film',
@@ -88,9 +121,13 @@ export const PARTY_GAMES: PartyGame[] = [
     defaultTime: 30,
     defaultRounds: 1,
     roundMs: () => 150_000,
-    settings: (turnSeconds) => ({ turnSeconds, size: 6 }),
+    options: [
+      { key: 'size', label: 'List size', choices: FILL_SIZES.map((n) => ({ value: n, label: `${n} movies` })), default: 6 },
+    ],
+    settings: (turnSeconds, o) => ({ turnSeconds, size: o.size ?? 6 }),
     answer: () => null,
-    how: 'Same list of six blanked titles for everyone. Clear as many as you can in 2½ minutes.',
+    solved: (s) => !!(s as FillState).lists?.[0]?.done,
+    how: 'Same list of blanked titles for everyone. Clear as many as you can in 2½ minutes.',
   },
   {
     slug: 'guess-the-song',
@@ -199,14 +236,27 @@ export const PARTY_GAMES: PartyGame[] = [
 
 export const partyGame = (slug: string): PartyGame | null => PARTY_GAMES.find((g) => g.slug === slug) ?? null;
 
+/** The game's option defaults, overlaid with any valid picks. */
+export function gameOptions(game: PartyGame, picked: Options = {}): Options {
+  const out: Options = {};
+  for (const o of game.options ?? [])
+    out[o.key] = o.choices.some((c) => c.value === picked[o.key]) ? picked[o.key] : o.default;
+  return out;
+}
+
+/** Did this finished round crack the puzzle (and so race for the speed bonus)? */
+export const roundSolved = (game: PartyGame, state: unknown, points: number) =>
+  game.solved ? game.solved(state) : points > 0;
+
 /** The actions that set up one round on a phone: a fresh solo game on this round's seed, its clock started. */
 export function roundActions(
   game: PartyGame,
-  opts: { seed: number; name: string; seconds: number; startAt: number },
+  opts: { seed: number; name: string; seconds: number; options?: Options; startAt: number },
 ): Act[] {
+  const settings = game.settings(opts.seconds, gameOptions(game, opts.options));
   return [
     { type: 'NEW_GAME' },
-    { type: 'START_GAME', mode: 'solo', names: [opts.name], seed: opts.seed, ...game.settings(opts.seconds) },
+    { type: 'START_GAME', mode: 'solo', names: [opts.name], seed: opts.seed, ...settings },
     { type: 'START_TURN', now: opts.startAt },
   ];
 }

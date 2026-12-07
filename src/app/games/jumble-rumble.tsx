@@ -23,13 +23,13 @@ import {
   currentPoints,
   HINT_COST,
   isFull,
+  placedIds,
   letters,
   MAX_HINTS,
   MIN_LEFT,
   movieById,
   reducer,
   restore,
-  trayTiles,
   TURN_OPTIONS,
   validate,
   VERSION,
@@ -69,7 +69,7 @@ export default function JumbleRumbleScreen() {
           teams={state.teams}
           rows={breakdownRows(state.history)}
           onNewGame={() => dispatch({ type: 'NEW_GAME' })}
-          onExit={() => router.replace('/')}
+          onExit={() => router.dismissTo('/')}
         />
       </Screen>
     );
@@ -160,6 +160,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
     return Array.from({ length: len }, (_, k) => start + k);
   });
   const tileOf = (id: number | null) => state.tiles.find((t) => t.id === id);
+  const placed = placedIds(state);
 
   return (
     <Screen
@@ -224,16 +225,27 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
           </View>
 
           <View style={[styles.tray, { minHeight: size + 6 }]} accessibilityLabel="Letter tiles">
-            {trayTiles(state).map((t) => (
-              <Pressable
-                key={t.id}
-                accessibilityRole="button"
-                accessibilityLabel={`Letter ${t.ch}`}
-                onPress={() => dispatch({ type: 'PLACE', tileId: t.id })}
-                style={({ pressed }) => [styles.tile, { width: size, height: size + 6 }, pressed && styles.pressed]}>
-                <T style={[styles.tileText, { fontSize: size * 0.55 }]}>{t.ch}</T>
-              </Pressable>
-            ))}
+            {/* Every tile keeps its place in the tray; a used one leaves its letter faded there, so nothing jumps. */}
+            {state.tiles.map((t) => {
+              const used = placed.has(t.id);
+              return (
+                <Pressable
+                  key={t.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={used ? `Letter ${t.ch}, used` : `Letter ${t.ch}`}
+                  accessibilityState={{ disabled: used }}
+                  disabled={used}
+                  onPress={() => dispatch({ type: 'PLACE', tileId: t.id })}
+                  style={({ pressed }) => [
+                    styles.tile,
+                    { width: size, height: size + 6 },
+                    used && styles.tileUsed,
+                    pressed && !used && styles.pressed,
+                  ]}>
+                  <T style={[styles.tileText, { fontSize: size * 0.55 }, used && styles.tileTextUsed]}>{t.ch}</T>
+                </Pressable>
+              );
+            })}
           </View>
 
           <View style={styles.tools}>
@@ -330,6 +342,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  tileUsed: {
+    backgroundColor: 'transparent',
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: wood.feltLine,
+    borderBottomWidth: 2,
+    borderBottomColor: wood.feltLine,
+  },
+  tileTextUsed: { color: '#4C6B5B' },
   tileLocked: { backgroundColor: color.accent, borderBottomColor: '#B7862A' },
   tileText: { fontFamily: font.display, color: wood.ink },
   pressed: { transform: [{ translateY: 2 }], borderBottomWidth: 2 },

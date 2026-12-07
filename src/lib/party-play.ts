@@ -16,6 +16,10 @@ export type PartyPlay = {
   /** Header label, e.g. "Round 2 of 5". */
   kicker: string;
   leave: () => void;
+  /** The room is paused: the screen's clock is held and the room draws its pause card on top. */
+  paused: boolean;
+  /** Pauses the whole room. */
+  pause: () => void;
 };
 
 export const PartyPlayContext = createContext<PartyPlay | null>(null);

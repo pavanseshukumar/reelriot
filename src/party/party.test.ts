@@ -35,8 +35,13 @@ import {
   reducer,
   roundEndsAt,
   roundStartsAt,
+  settingsFor,
+  solvePlace,
+  SPEED_BONUS,
+  speedBonuses,
   standings,
   teamTotal,
+  uniqueName,
   type Room,
 } from './room';
 
@@ -193,8 +198,8 @@ test('a party: rounds, reports, results, next and final', () => {
   assert.equal(room.phase, 'playing');
   assert.equal(roundStartsAt(room), 4000, 'a short countdown first');
   assert.equal(roundEndsAt(room), 4000 + 45_000 + 2500, "the game's clock, plus slack");
-  room = reducer(room, { type: 'report', id: 'a', round: 0, points: 80, answer: null });
-  room = reducer(room, { type: 'report', id: 'h', round: 0, points: 95, answer: 'Okkadu' });
+  room = reducer(room, { type: 'report', id: 'a', round: 0, points: 80, answer: null, solved: true, ms: 9000 });
+  room = reducer(room, { type: 'report', id: 'h', round: 0, points: 95, answer: 'Okkadu', solved: true, ms: 5000 });
   room = reducer(room, { type: 'report', id: 'h', round: 0, points: 10, answer: 'x' });
   room = reducer(room, { type: 'report', id: 'b', round: 1, points: 50, answer: null });
   room = reducer(room, { type: 'report', id: 'z', round: 0, points: 50, answer: null });
@@ -202,12 +207,13 @@ test('a party: rounds, reports, results, next and final', () => {
   assert.equal(room.answers[0], 'Okkadu');
   assert.equal(allReported(room), false);
   room = reducer(room, { type: 'results', now: 50_000 });
-  assert.deepEqual(room.scores[0], { h: 95, a: 80, b: 0, c: 0 }, 'no report scores 0');
+  assert.deepEqual(room.scores[0], { h: 145, a: 115, b: 0, c: 0 }, 'no report scores 0; the quickest get a bonus');
+  assert.deepEqual(room.bonuses[0], { h: 50, a: 35 });
   assert.deepEqual(
     standings(room).map((s) => [s.name, s.total, s.rank]),
     [
-      ['Host', 95, 1],
-      ['Anu', 80, 2],
+      ['Host', 145, 1],
+      ['Anu', 115, 2],
       ['Bala', 0, 3],
       ['Chitti', 0, 3],
     ],
@@ -216,16 +222,79 @@ test('a party: rounds, reports, results, next and final', () => {
   room = reducer(room, { type: 'next', now: 56_000 });
   assert.equal(room.phase, 'playing');
   assert.equal(room.index, 1);
-  for (const id of ['h', 'a', 'b', 'c'])
-    room = reducer(room, { type: 'report', id, round: 1, points: 40, answer: null });
+  ['h', 'a', 'b', 'c'].forEach((id, i) => {
+    room = reducer(room, { type: 'report', id, round: 1, points: 40, answer: null, solved: true, ms: 1000 * (i + 1) });
+  });
   assert.ok(allReported(room));
   room = reducer(room, { type: 'results', now: 70_000 });
   room = reducer(room, { type: 'next', now: 76_000 });
   assert.equal(room.phase, 'final');
-  assert.equal(standings(room)[0].total, 135);
+  assert.equal(standings(room)[0].total, 145 + 40 + 50);
   room = reducer(room, { type: 'again' });
   assert.equal(room.phase, 'lobby');
   assert.deepEqual(room.scores, {});
+  assert.equal(room.played, 1);
+});
+
+test('speed bonus: solvers ranked by time; unsolved and hints-only scores get none', () => {
+  assert.deepEqual(speedBonuses({ x: 300, y: 100, z: 200 }), { y: 50, z: 35, x: 25 });
+  const many = speedBonuses(Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`p${i}`, i])));
+  assert.equal(many.p7, SPEED_BONUS[SPEED_BONUS.length - 1], 'everyone past the list gets the last bonus');
+
+  let room = reducer(lobby('solo'), { type: 'start', seeds: [0.1], now: 0 });
+  room = reducer(room, { type: 'report', id: 'a', round: 0, points: 30, answer: null, solved: false, ms: 100 });
+  room = reducer(room, { type: 'report', id: 'b', round: 0, points: 60, answer: null, solved: true, ms: 8000 });
+  room = reducer(room, { type: 'report', id: 'c', round: 0, points: 100, answer: null, solved: true, ms: 4000 });
+  assert.equal(solvePlace(room, 'c'), 1);
+  assert.equal(solvePlace(room, 'b'), 2);
+  assert.equal(solvePlace(room, 'a'), null);
+  room = reducer(room, { type: 'results', now: 60_000 });
+  assert.deepEqual(room.scores[0], { h: 0, a: 30, b: 95, c: 150 });
+});
+
+test('pause: anyone pauses, only the host resumes, and the clock picks up where it was', () => {
+  let room = reducer(lobby('solo'), { type: 'start', seeds: [0.1, 0.2], now: 1000 });
+  const ends = roundEndsAt(room);
+  assert.equal(reducer(room, { type: 'resume', id: 'h', now: 2000 }), room, 'nothing to resume');
+  room = reducer(room, { type: 'pause', id: 'a', now: 5000 });
+  assert.equal(room.pausedAt, 5000);
+  assert.equal(room.pausedBy, 'a');
+  assert.equal(reducer(room, { type: 'pause', id: 'b', now: 6000 }), room, 'already paused');
+  assert.equal(reducer(room, { type: 'results', now: 7000 }), room, 'the round waits while paused');
+  assert.equal(reducer(room, { type: 'resume', id: 'a', now: 9000 }), room, 'only the host resumes');
+  room = reducer(room, { type: 'resume', id: 'h', now: 15_000 });
+  assert.equal(room.pausedAt, null);
+  assert.equal(roundEndsAt(room), ends + 10_000, 'the round runs 10 s later');
+  assert.equal(reducer(room, { type: 'pause', id: 'zz', now: 16_000 }), room, 'only players pause');
+  const lobbyRoom = lobby('solo');
+  assert.equal(reducer(lobbyRoom, { type: 'pause', id: 'h', now: 1 }), lobbyRoom, 'no pausing the lobby');
+});
+
+test('join names: trimmed, capped, and never the same as someone else\'s', () => {
+  let room = createRoom('KX7P', host);
+  room = reducer(room, { type: 'join', id: 'a', name: '  host  ' });
+  room = reducer(room, { type: 'join', id: 'b', name: 'Host' });
+  room = reducer(room, { type: 'join', id: 'c', name: '   ' });
+  assert.deepEqual(
+    room.players.map((p) => p.name),
+    ['Host', 'host 2', 'Host 3', 'Player'],
+  );
+  room = reducer(room, { type: 'join', id: 'a', name: 'Ace' });
+  assert.equal(room.players.find((p) => p.id === 'a')?.name, 'Ace', 'rejoining can change the alias');
+  assert.equal(uniqueName(room.players, 'z', 'x'.repeat(40)).length, 20);
+});
+
+test('game options: defaults per game, picks kept, reset on a new game', () => {
+  let room = createRoom('KX7P', host, settingsFor('release-ladder', { mode: 'solo', teamCount: 2 }));
+  assert.deepEqual(room.settings.options, { size: 5, spread: 'easy' });
+  room = reducer(room, { type: 'settings', settings: { options: { size: 6, spread: 'hard' } } });
+  assert.deepEqual(room.settings.options, { size: 6, spread: 'hard' });
+  room = reducer(room, { type: 'settings', settings: { options: { size: 99, spread: 'hard' } } });
+  assert.deepEqual(room.settings.options, { size: 5, spread: 'hard' }, 'a bad pick falls back to the default');
+  room = reducer(room, { type: 'settings', settings: { game: 'fill-the-film' } });
+  assert.deepEqual(room.settings.options, { size: 6 });
+  room = reducer(room, { type: 'settings', settings: { game: 'emoji-talkies' } });
+  assert.deepEqual(room.settings.options, {});
 });
 
 test('team scores average their players, so team size gives no edge', () => {

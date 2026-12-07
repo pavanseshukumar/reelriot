@@ -1,4 +1,5 @@
-import { FlaskConical, Share2 } from 'lucide-react-native';
+import { router, type Href } from 'expo-router';
+import { FlaskConical, Settings2, Share2 } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -16,16 +17,14 @@ import Animated, {
 import { Ticket } from '@/components/profile/ticket';
 import { Button } from '@/components/ui/button';
 import { T } from '@/components/ui/text';
+import { inviteMessage } from '@/lib/invite';
 import { partyGame } from '@/party/games';
 import { canStart, MAX_PLAYERS, type Player, type Room } from '@/party/room';
 import { color, font, radius, space } from '@/theme/tokens';
 
 import { PlayerDot, Tag } from './bits';
 import { gameInfo } from './game-screens';
-
-export function inviteMessage(code: string) {
-  return `Join my ReelRiot party! Open ReelRiot → Party mode → Join, and type ${code}.\nreelriot://party/join?code=${code}`;
-}
+import { settingsSummary } from './settings-form';
 
 /** The waiting room: the code to share, who's in, teams, and the host's Start button. */
 export function Lobby({
@@ -49,13 +48,7 @@ export function Lobby({
   const game = partyGame(settings.game);
   const info = game ? gameInfo(game.slug) : null;
   const GameIcon = info?.icon;
-  const summary = [
-    settings.mode === 'teams' ? `${settings.teamCount} teams` : 'Solo',
-    `${settings.rounds} ${settings.rounds === 1 ? 'round' : 'rounds'}`,
-    game?.times.length ? `${settings.seconds} s clock` : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const summary = settingsSummary(settings);
 
   return (
     <View style={styles.wrap}>
@@ -85,7 +78,7 @@ export function Lobby({
               ))}
             </View>
             <T variant="caption" tone="muted" style={styles.center}>
-              Friends open Party mode, tap Join and type this code.
+              Share the invite link, or friends open Party mode, tap Join and type this code.
             </T>
           </View>
         }
@@ -106,13 +99,24 @@ export function Lobby({
                 </T>
               </View>
             </View>
-            <Button
-              fill
-              variant="secondary"
-              icon={<Share2 size={16} color={color.text} />}
-              label="Invite"
-              onPress={() => Share.share({ message: inviteMessage(room.code) }).catch(() => {})}
-            />
+            <View style={styles.stubActions}>
+              {isHost && (
+                <Button
+                  style={styles.flex}
+                  variant="secondary"
+                  icon={<Settings2 size={16} color={color.text} />}
+                  label="Change game"
+                  onPress={() => router.push('/party/settings' as Href)}
+                />
+              )}
+              <Button
+                style={styles.flex}
+                variant="secondary"
+                icon={<Share2 size={16} color={color.text} />}
+                label="Invite"
+                onPress={() => Share.share({ message: inviteMessage(room.code) }).catch(() => {})}
+              />
+            </View>
           </View>
         }
       />
@@ -259,6 +263,7 @@ const styles = StyleSheet.create({
   },
   codeChar: { fontFamily: font.display, fontSize: 44, lineHeight: 56, color: color.text },
   stub: { gap: space.md },
+  stubActions: { flexDirection: 'row', gap: space.sm },
   gameRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   gameIcon: {
     width: 40,

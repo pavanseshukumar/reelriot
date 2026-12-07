@@ -20,6 +20,9 @@ import { color } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
 
+/** Deep links (e.g. a party invite) open on top of home, so back never leaves the app by surprise. */
+export const unstable_settings = { anchor: 'index' };
+
 const navTheme = {
   ...DarkTheme,
   colors: { ...DarkTheme.colors, background: color.bg, card: color.bg, primary: color.accent, text: color.text },

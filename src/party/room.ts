@@ -7,9 +7,10 @@
  * what it scored. The round ends when everyone has reported or its time is up. In teams,
  * a round gives each team the average of its players' points, so a bigger team has no edge.
  */
+import { NAME_MAX } from '../lib/profile';
 import { TEAM_COLORS, type Mode } from '../lib/teams';
 
-import { clampRounds, partyGame, PARTY_GAMES } from './games';
+import { clampRounds, gameOptions, partyGame, PARTY_GAMES, type Options } from './games';
 
 export const TEAM_COUNT_OPTIONS = [2, 3, 4] as const;
 export const MAX_PLAYERS = 12;
@@ -19,6 +20,9 @@ export const COUNTDOWN_MS = 3000;
 export const GRACE_MS = 2500;
 /** How long the round's results stay up before the next round. */
 export const RESULTS_MS = 6000;
+/** Extra points for cracking a round first, second, third…; everyone after that gets the last. */
+export const SPEED_BONUS = [50, 35, 25, 15, 10] as const;
+export { NAME_MAX as MAX_NAME } from '../lib/profile';
 
 /** Party team names: each starts with a different letter, like the game teams. */
 export const PARTY_TEAMS = ['Biryani Bandits', 'Mirchi Mavericks', 'Climax Kings', 'Tollywood Tigers'] as const;
@@ -31,12 +35,14 @@ export type Settings = {
   /** The game's clock, when it has one. */
   seconds: number;
   teamCount: (typeof TEAM_COUNT_OPTIONS)[number];
+  /** The game's own setup choices (see PartyGame.options). */
+  options: Options;
 };
 
 /** Settings for a game, keeping the mode and team count. */
 export function settingsFor(slug: string, base: Pick<Settings, 'mode' | 'teamCount'>): Settings {
   const g = partyGame(slug) ?? PARTY_GAMES[0];
-  return { ...base, game: g.slug, rounds: g.defaultRounds, seconds: g.defaultTime };
+  return { ...base, game: g.slug, rounds: g.defaultRounds, seconds: g.defaultTime, options: gameOptions(g) };
 }
 
 export const DEFAULT_SETTINGS: Settings = settingsFor('emoji-talkies', { mode: 'solo', teamCount: 2 });
@@ -61,6 +67,15 @@ export type Room = {
   scores: Record<number, Record<string, number>>;
   /** The round's answer, as the first phone to finish saw it. */
   answers: Record<number, string | null>;
+  /** finishes[round][playerId]: how long that phone took (ms after the round started), for those who cracked it. */
+  finishes: Record<number, Record<string, number>>;
+  /** bonuses[round][playerId]: the speed bonus added to scores when the round closed. */
+  bonuses: Record<number, Record<string, number>>;
+  /** Set while someone has paused the game (host clock); the clock picks up from here on resume. */
+  pausedAt: number | null;
+  pausedBy: string | null;
+  /** Games played in this room so far. */
+  played: number;
 };
 
 export type Action =
@@ -70,7 +85,9 @@ export type Action =
   | { type: 'setTeam'; id: string; teamId: string }
   | { type: 'settings'; settings: Partial<Settings> }
   | { type: 'start'; seeds: number[]; now: number }
-  | { type: 'report'; id: string; round: number; points: number; answer: string | null }
+  | { type: 'report'; id: string; round: number; points: number; answer: string | null; solved?: boolean; ms?: number }
+  | { type: 'pause'; id: string; now: number }
+  | { type: 'resume'; id: string; now: number }
   | { type: 'results'; now: number }
   | { type: 'next'; now: number }
   | { type: 'again' };
@@ -154,7 +171,37 @@ export function createRoom(
     phaseAt: 0,
     scores: {},
     answers: {},
+    finishes: {},
+    bonuses: {},
+    pausedAt: null,
+    pausedBy: null,
+    played: 0,
   };
+}
+
+/** A name that isn't blank, isn't too long, and doesn't clash with anyone else's in the room. */
+export function uniqueName(players: Player[], id: string, raw: string): string {
+  const base = raw.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX) || 'Player';
+  const taken = new Set(players.filter((p) => p.id !== id).map((p) => p.name.toLowerCase()));
+  if (!taken.has(base.toLowerCase())) return base;
+  for (let n = 2; ; n++) {
+    const name = `${base} ${n}`;
+    if (!taken.has(name.toLowerCase())) return name;
+  }
+}
+
+/** Speed bonus per player for a round: solvers ranked by how fast they finished. */
+export function speedBonuses(finishes: Record<string, number> = {}): Record<string, number> {
+  const order = Object.entries(finishes).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
+  return Object.fromEntries(order.map(([id], i) => [id, SPEED_BONUS[Math.min(i, SPEED_BONUS.length - 1)]]));
+}
+
+/** This player's place among those who've cracked the current round so far (1-based), or null. */
+export function solvePlace(room: Room, id: string): number | null {
+  const round = room.finishes[room.index] ?? {};
+  const mine = round[id];
+  if (mine == null) return null;
+  return Object.entries(round).filter(([pid, ms]) => ms < mine || (ms === mine && pid.localeCompare(id) < 0)).length + 1;
 }
 
 /* ---------- timing ---------- */
@@ -245,10 +292,12 @@ export function reducer(room: Room, action: Action): Room {
   switch (action.type) {
     case 'join': {
       const existing = room.players.find((p) => p.id === action.id);
+      const name = uniqueName(room.players, action.id, action.name);
       if (existing) {
+        if (existing.connected && existing.name === name) return room;
         return {
           ...room,
-          players: room.players.map((p) => (p.id === action.id ? { ...p, name: action.name, connected: true } : p)),
+          players: room.players.map((p) => (p.id === action.id ? { ...p, name, connected: true } : p)),
         };
       }
       if (room.phase !== 'lobby' || room.players.length >= MAX_PLAYERS) return room;
@@ -257,7 +306,7 @@ export function reducer(room: Room, action: Action): Room {
       const color = TEAM_COLORS.find((c) => !used.has(c)) ?? playerColor(room.players.length);
       return {
         ...room,
-        players: [...room.players, { id: action.id, name: action.name, teamId, color, connected: true }],
+        players: [...room.players, { id: action.id, name, teamId, color, connected: true }],
       };
     }
     case 'leave':
@@ -278,9 +327,13 @@ export function reducer(room: Room, action: Action): Room {
       if (room.phase !== 'lobby') return room;
       let settings = { ...room.settings, ...action.settings };
       settings.rounds = clampRounds(settings.rounds);
-      // A new game brings its own rounds and clock.
+      // A new game brings its own rounds, clock and options.
       if (action.settings.game && action.settings.game !== room.settings.game)
         settings = settingsFor(settings.game, settings);
+      else {
+        const g = partyGame(settings.game);
+        if (g) settings.options = gameOptions(g, settings.options);
+      }
       const teamsChanged = settings.mode !== room.settings.mode || settings.teamCount !== room.settings.teamCount;
       if (!teamsChanged) return { ...room, settings };
       const teams = settings.mode === 'teams' ? makeTeams(settings.teamCount) : [];
@@ -298,36 +351,77 @@ export function reducer(room: Room, action: Action): Room {
         phaseAt: action.now,
         scores: {},
         answers: {},
+        finishes: {},
+        bonuses: {},
+        pausedAt: null,
+        pausedBy: null,
       };
     case 'report': {
       // Late reports from an earlier round, or from someone not in the game, don't count.
       if (room.phase !== 'playing' || action.round !== room.index) return room;
       if (!room.players.some((p) => p.id === action.id) || hasReported(room, action.id)) return room;
       const points = Math.max(0, Math.round(action.points)) || 0;
+      const solved = action.solved ?? points > 0;
+      const ms = Math.max(0, Math.round(action.ms ?? 0)) || 0;
       return {
         ...room,
         scores: { ...room.scores, [room.index]: { ...room.scores[room.index], [action.id]: points } },
+        finishes: solved
+          ? { ...room.finishes, [room.index]: { ...room.finishes[room.index], [action.id]: ms } }
+          : room.finishes,
         answers: { ...room.answers, [room.index]: room.answers[room.index] ?? action.answer },
       };
     }
-    case 'results':
-      if (room.phase !== 'playing') return room;
-      // Anyone who didn't report scores 0 for the round.
+    case 'results': {
+      if (room.phase !== 'playing' || room.pausedAt != null) return room;
+      // Anyone who didn't report scores 0 for the round; the quickest solvers get a bonus on top.
+      const bonus = speedBonuses(room.finishes[room.index]);
       return {
         ...room,
         phase: 'results',
         phaseAt: action.now,
         scores: {
           ...room.scores,
-          [room.index]: Object.fromEntries(room.players.map((p) => [p.id, room.scores[room.index]?.[p.id] ?? 0])),
+          [room.index]: Object.fromEntries(
+            room.players.map((p) => [p.id, (room.scores[room.index]?.[p.id] ?? 0) + (bonus[p.id] ?? 0)]),
+          ),
         },
+        bonuses: { ...room.bonuses, [room.index]: bonus },
+      };
+    }
+    case 'pause':
+      // Anyone in the game can pause a round or the standings.
+      if ((room.phase !== 'playing' && room.phase !== 'results') || room.pausedAt != null) return room;
+      if (!room.players.some((p) => p.id === action.id)) return room;
+      return { ...room, pausedAt: action.now, pausedBy: action.id };
+    case 'resume':
+      // Only the host restarts the clock; everything timed shifts by the pause.
+      if (room.pausedAt == null || action.id !== room.hostId) return room;
+      return {
+        ...room,
+        phaseAt: room.phaseAt + Math.max(0, action.now - room.pausedAt),
+        pausedAt: null,
+        pausedBy: null,
       };
     case 'next':
-      if (room.phase !== 'results') return room;
+      if (room.phase !== 'results' || room.pausedAt != null) return room;
       if (isLastRound(room)) return { ...room, phase: 'final', phaseAt: action.now };
       return { ...room, phase: 'playing', index: room.index + 1, phaseAt: action.now };
     case 'again':
       if (room.phase !== 'final') return room;
-      return { ...room, phase: 'lobby', seeds: [], index: 0, phaseAt: 0, scores: {}, answers: {} };
+      return {
+        ...room,
+        phase: 'lobby',
+        seeds: [],
+        index: 0,
+        phaseAt: 0,
+        scores: {},
+        answers: {},
+        finishes: {},
+        bonuses: {},
+        pausedAt: null,
+        pausedBy: null,
+        played: room.played + 1,
+      };
   }
 }

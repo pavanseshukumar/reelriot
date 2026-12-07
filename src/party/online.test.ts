@@ -43,11 +43,32 @@ test('clock sync keeps the quickest sample', () => {
   assert.equal(clock.offset, 0);
 });
 
-test('toLocalRoom shifts only phaseAt', () => {
-  const room = { ...createRoom('ABCD', { id: 'h', name: 'H' }), phaseAt: 10_000 };
-  assert.equal(toLocalRoom(room, 4_000).phaseAt, 6_000);
+test('toLocalRoom shifts the clock readings (phaseAt, pausedAt) only', () => {
+  const room = { ...createRoom('ABCD', { id: 'h', name: 'H' }), phaseAt: 10_000, pausedAt: 12_000 };
+  const local = toLocalRoom(room, 4_000);
+  assert.equal(local.phaseAt, 6_000);
+  assert.equal(local.pausedAt, 8_000);
+  assert.deepEqual({ ...local, phaseAt: 0, pausedAt: 0 }, { ...room, phaseAt: 0, pausedAt: 0 });
   const lobby = createRoom('ABCD', { id: 'h', name: 'H' });
-  assert.equal(toLocalRoom(lobby, 4_000), lobby);
+  assert.deepEqual(toLocalRoom(lobby, 4_000), lobby);
+});
+
+test('toLocalRoom fills in fields an older host leaves out', () => {
+  const { finishes: _f, bonuses: _b, pausedAt: _p, pausedBy: _pb, played: _pl, ...old } = createRoom('ABCD', {
+    id: 'h',
+    name: 'H',
+  });
+  const local = toLocalRoom({ ...old, settings: { ...old.settings, options: undefined } } as never, 0);
+  assert.deepEqual(local.finishes, {});
+  assert.deepEqual(local.bonuses, {});
+  assert.equal(local.pausedAt, null);
+  assert.deepEqual(local.settings.options, {});
+});
+
+test('guests may pause, but not resume', () => {
+  assert.ok(isGuestAction({ type: 'pause', id: 'g', now: 1 }, 'g'));
+  assert.ok(!isGuestAction({ type: 'pause', id: 'h', now: 1 }, 'g'));
+  assert.ok(!isGuestAction({ type: 'resume', id: 'g', now: 1 }, 'g'));
 });
 
 test('joinOutcome tells a guest whether they got in', () => {

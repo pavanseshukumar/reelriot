@@ -82,6 +82,16 @@ export function usePersistentReducer<S extends Persistable, A extends { type: st
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a screen is either in a party or not for its whole life
   }, [key]);
 
+  // The room's pause holds this round's clock too (the screen's own pause buttons are blocked).
+  const roomPaused = party?.paused ?? false;
+  const wasPaused = useRef(false);
+  useEffect(() => {
+    if (!party || roomPaused === wasPaused.current) return;
+    wasPaused.current = roomPaused;
+    rawDispatch({ type: roomPaused ? 'PAUSE' : 'RESUME', now: Date.now() } as unknown as A);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on a pause change
+  }, [roomPaused]);
+
   useEffect(() => {
     if (party) {
       party.onState(state);

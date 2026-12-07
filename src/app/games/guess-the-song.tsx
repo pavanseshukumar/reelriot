@@ -85,7 +85,7 @@ export default function GuessTheSongScreen() {
     }));
     return (
       <Screen back kicker="Final results" title={NAME}>
-        <Results teams={state.teams} rows={rows} onNewGame={() => dispatch({ type: 'NEW_GAME' })} onExit={() => router.replace('/')} />
+        <Results teams={state.teams} rows={rows} onNewGame={() => dispatch({ type: 'NEW_GAME' })} onExit={() => router.dismissTo('/')} />
       </Screen>
     );
   }

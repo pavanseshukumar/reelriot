@@ -95,7 +95,7 @@ export default function FillTheFilmScreen() {
           teams={state.teams}
           rows={rows}
           onNewGame={() => dispatch({ type: 'NEW_GAME' })}
-          onExit={() => router.replace('/')}
+          onExit={() => router.dismissTo('/')}
         />
       </Screen>
     );

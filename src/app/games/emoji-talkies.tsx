@@ -66,7 +66,7 @@ export default function EmojiTalkiesScreen() {
             points: r.points,
           }))}
           onNewGame={() => dispatch({ type: 'NEW_GAME' })}
-          onExit={() => router.replace('/')}
+          onExit={() => router.dismissTo('/')}
         />
       </Screen>
     );

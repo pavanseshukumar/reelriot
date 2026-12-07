@@ -7,6 +7,13 @@ import { initialOf } from '@/lib/profile';
 import { inkOn } from '@/lib/teams';
 import { color, font, radius, space } from '@/theme/tokens';
 
+/** 1st, 2nd, 3rd, 4th… */
+export const ordinal = (n: number) => {
+  const s = ['th', 'st', 'nd', 'rd'];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
+};
+
 /** Re-renders every `ms` while `on`, and returns the time. */
 export function useNow(on: boolean, ms = 250) {
   const [now, setNow] = useState(() => Date.now());

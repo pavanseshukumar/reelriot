@@ -3,7 +3,10 @@ import { Stack } from 'expo-router';
 import { PartyProvider } from '@/components/party/party-provider';
 import { color } from '@/theme/tokens';
 
-/** Party mode keeps one room alive across its screens (hub, host, join, room). */
+/** An invite link opens on top of the hub, so back from it lands somewhere sensible. */
+export const unstable_settings = { anchor: 'index' };
+
+/** Party mode keeps one room alive across its screens (hub, host, join, room, settings). */
 export default function PartyLayout() {
   return (
     <PartyProvider>

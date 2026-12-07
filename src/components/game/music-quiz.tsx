@@ -95,7 +95,7 @@ export function MusicQuizGame({ kind }: { kind: Kind }) {
     }));
     return (
       <Screen back kicker="Final results" title={look.name} accent={look.accent}>
-        <Results teams={state.teams} rows={rows} onNewGame={() => dispatch({ type: 'NEW_GAME' })} onExit={() => router.replace('/')} />
+        <Results teams={state.teams} rows={rows} onNewGame={() => dispatch({ type: 'NEW_GAME' })} onExit={() => router.dismissTo('/')} />
       </Screen>
     );
   }
