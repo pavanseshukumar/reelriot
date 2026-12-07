@@ -2,8 +2,9 @@ import { router } from 'expo-router';
 import { Check, ChevronDown, ChevronUp, Lock, Pause, Play, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
+import { DragList } from '@/components/game/drag-list';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { Scoreboard } from '@/components/game/scoreboard';
@@ -144,6 +145,8 @@ function Turn({ state, dispatch }: { state: State; dispatch: (a: Action) => void
     onPause: (t) => dispatch({ type: 'PAUSE', now: t }),
   });
 
+  const [dragging, setDragging] = useState(false);
+
   if (state.phase === 'roundOver' && state.result) return <Reveal state={state} dispatch={dispatch} />;
 
   if (state.clock.status === 'ready') {
@@ -163,12 +166,12 @@ function Turn({ state, dispatch }: { state: State; dispatch: (a: Action) => void
   }
 
   const paused = state.clock.status === 'paused';
-  const last = state.ladder.length - 1;
 
   return (
     <Screen
       back
       kicker={solo ? `Round ${round}` : `Round ${round} · ${team.name}`}
+      scrollEnabled={!dragging}
       title={NAME}
       right={
         !untimed && (
@@ -181,7 +184,7 @@ function Turn({ state, dispatch }: { state: State; dispatch: (a: Action) => void
       }>
       <View style={styles.statusRow}>
         <T variant="body" tone="dim" style={styles.flex}>
-          Oldest at the top. Move each movie with the arrows, then lock in.
+          Oldest at the top. Drag the movies or use the arrows, then lock in.
         </T>
         {!untimed && <TurnTimer clock={state.clock} now={now} />}
       </View>
@@ -196,40 +199,46 @@ function Turn({ state, dispatch }: { state: State; dispatch: (a: Action) => void
           <T variant="label" tone="muted">
             Oldest
           </T>
-          {state.ladder.map((id, i) => {
-            const movie = movieById(id);
-            return (
-              <Animated.View key={id} layout={LinearTransition.duration(180)} style={styles.rung}>
-                <View style={styles.stub}>
-                  <T style={styles.stubNum}>{i + 1}</T>
-                </View>
-                <View style={styles.rungBody}>
-                  <T style={styles.rungTitle} numberOfLines={2}>
-                    {movie?.title}
-                  </T>
-                  {!!movie?.lead && (
-                    <T style={styles.rungMeta} numberOfLines={1}>
-                      {movie.lead}
+          <DragList
+            ids={state.ladder}
+            gap={space.sm}
+            onMove={(from, to) => dispatch({ type: 'MOVE', from, to })}
+            onDragChange={setDragging}
+            renderItem={(id, i, lifted) => {
+              const movie = movieById(id);
+              return (
+                <View style={[styles.rung, lifted && styles.rungLifted]}>
+                  <View style={styles.stub}>
+                    <T style={styles.stubNum}>{i + 1}</T>
+                  </View>
+                  <View style={styles.rungBody}>
+                    <T style={styles.rungTitle} numberOfLines={2}>
+                      {movie?.title}
                     </T>
-                  )}
+                    {!!movie?.lead && (
+                      <T style={styles.rungMeta} numberOfLines={1}>
+                        {movie.lead}
+                      </T>
+                    )}
+                  </View>
+                  <View style={styles.arrows}>
+                    <IconButton
+                      label={`Move ${movie?.title} up`}
+                      disabled={i === 0}
+                      onPress={() => dispatch({ type: 'MOVE', from: i, to: i - 1 })}>
+                      <ChevronUp size={22} color={color.text} />
+                    </IconButton>
+                    <IconButton
+                      label={`Move ${movie?.title} down`}
+                      disabled={i === state.ladder.length - 1}
+                      onPress={() => dispatch({ type: 'MOVE', from: i, to: i + 1 })}>
+                      <ChevronDown size={22} color={color.text} />
+                    </IconButton>
+                  </View>
                 </View>
-                <View style={styles.arrows}>
-                  <IconButton
-                    label={`Move ${movie?.title} up`}
-                    disabled={i === 0}
-                    onPress={() => dispatch({ type: 'MOVE', from: i, to: i - 1 })}>
-                    <ChevronUp size={22} color={color.text} />
-                  </IconButton>
-                  <IconButton
-                    label={`Move ${movie?.title} down`}
-                    disabled={i === last}
-                    onPress={() => dispatch({ type: 'MOVE', from: i, to: i + 1 })}>
-                    <ChevronDown size={22} color={color.text} />
-                  </IconButton>
-                </View>
-              </Animated.View>
-            );
-          })}
+              );
+            }}
+          />
           <T variant="label" tone="muted">
             Newest
           </T>
@@ -333,6 +342,7 @@ const styles = StyleSheet.create({
   rungBody: { flex: 1, paddingHorizontal: space.md, paddingVertical: space.sm, gap: 2 },
   rungTitle: { fontFamily: font.display, fontSize: 19, lineHeight: 23, color: ticket.ink, textTransform: 'uppercase' },
   rungMeta: { fontFamily: font.body, fontSize: 12, color: '#5C4A33' },
+  rungLifted: { borderColor: color.accent },
   arrows: { flexDirection: 'row', gap: 6, paddingRight: space.sm },
   mark: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', marginRight: space.md },
   revealHead: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
