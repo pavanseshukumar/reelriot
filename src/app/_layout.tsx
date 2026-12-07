@@ -5,12 +5,14 @@ import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { NAME_KEY, ProfileProvider } from '@/components/profile/profile-provider';
 import { AnimatedSplash } from '@/components/brand/animated-splash';
+import { InviteRedirect } from '@/components/invite/invite-redirect';
 import { INTRO_KEY, IntroContext } from '@/components/brand/intro-state';
 import { SplashContext, type Measure } from '@/components/brand/splash-state';
 import { ConfirmProvider } from '@/components/ui/confirm';
@@ -28,7 +30,12 @@ const navTheme = {
   colors: { ...DarkTheme.colors, background: color.bg, card: color.bg, primary: color.accent, text: color.text },
 };
 
+/** On the web there is only the invite page, which hands over to the app. */
 export default function RootLayout() {
+  return Platform.OS === 'web' ? <InviteRedirect /> : <AppLayout />;
+}
+
+function AppLayout() {
   const [loaded, error] = useFonts({ Anton_400Regular, Manrope_400Regular, Manrope_600SemiBold, Manrope_800ExtraBold });
 
   const [introSeen, setIntroSeen] = useState<boolean | null>(null);
