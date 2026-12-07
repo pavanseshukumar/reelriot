@@ -5,8 +5,8 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AccountButton } from '@/components/auth/account-button';
-import { useProfile } from '@/components/auth/profile-provider';
+import { AccountButton } from '@/components/profile/account-button';
+import { useProfile } from '@/components/profile/profile-provider';
 import { useIntro } from '@/components/brand/intro-state';
 import { useLandedStyle, useRevealStyle, useSplash } from '@/components/brand/splash-state';
 import { DiceButton } from '@/components/hub/dice-button';

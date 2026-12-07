@@ -13,7 +13,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { Ticket } from '@/components/auth/ticket';
+import { Ticket } from '@/components/profile/ticket';
 import { Button } from '@/components/ui/button';
 import { T } from '@/components/ui/text';
 import { partyGame } from '@/party/games';
@@ -66,7 +66,7 @@ export function Lobby({
             <T variant="caption" style={styles.practiceStrong}>
               Practice room.
             </T>{' '}
-            Demo players join so you can try it out. Online rooms come next.
+            Demo players join so you can try it out. Rooms go online once the app is connected to the party server.
           </T>
         </View>
       )}

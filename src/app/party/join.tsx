@@ -3,10 +3,9 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
-import { Avatar } from '@/components/auth/avatar';
-import { CodeInput } from '@/components/auth/code-input';
-import { useAuth } from '@/components/auth/auth-provider';
-import { useProfile } from '@/components/auth/profile-provider';
+import { Avatar } from '@/components/profile/avatar';
+import { CodeInput } from '@/components/profile/code-input';
+import { useProfile } from '@/components/profile/profile-provider';
 import { useParty } from '@/components/party/party-provider';
 import { Button } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
@@ -18,7 +17,6 @@ import { color, radius, space } from '@/theme/tokens';
 export default function JoinParty() {
   const params = useLocalSearchParams<{ code?: string }>();
   const { name } = useProfile();
-  const { email } = useAuth();
   const { join } = useParty();
   const [code, setCode] = useState(() => cleanRoomCode(params.code ?? ''));
 
@@ -39,17 +37,15 @@ export default function JoinParty() {
           onChange={setCode}
           onFilled={go}
           length={CODE_LENGTH}
-          maxLength={CODE_LENGTH}
           clean={cleanRoomCode}
-          kind="code"
           label={`Room code, ${CODE_LENGTH} characters`}
           autoFocus={!params.code}
         />
         <Button size="hero" fill label="Join room" disabled={!isRoomCode(code)} onPress={() => go()} />
 
         <View style={styles.me}>
-          <Avatar name={name} size={40} filled={!!email} />
-          <View style={styles.flex}>
+          <Avatar name={name} size={40} />
+          <View style={styles.grow}>
             <T variant="caption" tone="muted">
               Joining as
             </T>
@@ -66,6 +62,7 @@ export default function JoinParty() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: color.bg },
+  grow: { flex: 1 },
   me: {
     flexDirection: 'row',
     alignItems: 'center',

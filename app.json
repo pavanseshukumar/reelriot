@@ -41,7 +41,7 @@
         }
       ],
       "expo-audio",
-      "expo-sqlite"
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

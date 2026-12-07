@@ -4,7 +4,7 @@ import { T } from '@/components/ui/text';
 import { initialOf } from '@/lib/profile';
 import { color, font } from '@/theme/tokens';
 
-/** The player's initial in a circle: filled coral when signed in, a coral outline for guests. */
+/** The player's initial in a circle: a coral outline, or filled coral to mark someone (like the host). */
 export function Avatar({ name, size = 40, filled = false }: { name: string | null; size?: number; filled?: boolean }) {
   return (
     <View

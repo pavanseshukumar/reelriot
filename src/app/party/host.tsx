@@ -3,7 +3,7 @@ import { Check, ChevronDown, Minus, Plus, Users, User, Wifi, type LucideIcon } f
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { useProfile } from '@/components/auth/profile-provider';
+import { useProfile } from '@/components/profile/profile-provider';
 import { OptionRow } from '@/components/game/setup-screen';
 import { gameInfo } from '@/components/party/game-screens';
 import { useParty } from '@/components/party/party-provider';

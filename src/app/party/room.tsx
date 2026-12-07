@@ -1,15 +1,17 @@
 import { Redirect, router, usePreventRemove, type Href } from 'expo-router';
-import { LogOut } from 'lucide-react-native';
+import { LogOut, WifiOff } from 'lucide-react-native';
 import { useState } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Lobby } from '@/components/party/lobby';
 import { useParty } from '@/components/party/party-provider';
 import { PartyRound } from '@/components/party/round';
 import { FinalView, StandingsView } from '@/components/party/standings';
-import { IconButton } from '@/components/ui/button';
+import { Button, IconButton } from '@/components/ui/button';
 import { useConfirm } from '@/components/ui/confirm';
 import { Screen } from '@/components/ui/screen';
-import { color } from '@/theme/tokens';
+import { T } from '@/components/ui/text';
+import { color, space } from '@/theme/tokens';
 
 /** Typed routes list the hub as /party/index; /party is its URL. */
 const PARTY_HUB = '/party' as Href;
@@ -37,7 +39,8 @@ export default function PartyRoom() {
   };
 
   // Android back button: ask the same question first.
-  const allowLeaving = usePreventRemove(!!room && !leaving, ({ repeat }) => {
+  const connecting = party.status === 'connecting';
+  const allowLeaving = usePreventRemove((!!room || connecting) && !leaving, ({ repeat }) => {
     sure().then((ok) => {
       if (!ok) return;
       setLeaving(true);
@@ -54,6 +57,38 @@ export default function PartyRoom() {
     if (router.canGoBack()) router.back();
     else router.replace(PARTY_HUB);
   };
+
+  if (connecting) {
+    return (
+      <Screen back={false} kicker="Party mode" title="Connecting">
+        <View style={styles.center}>
+          <ActivityIndicator size="large" color={color.accent} />
+          <T variant="body" tone="dim" style={styles.text}>
+            {party.code && !isHost ? `Joining room ${party.code}…` : 'Opening your room…'}
+          </T>
+          <Button variant="secondary" label="Cancel" onPress={leave} />
+        </View>
+      </Screen>
+    );
+  }
+
+  if (party.status === 'error') {
+    const back = () => {
+      party.leave();
+      router.replace(PARTY_HUB);
+    };
+    return (
+      <Screen back={false} kicker="Party mode" title="No party">
+        <View style={styles.center}>
+          <WifiOff size={36} color={color.textDim} />
+          <T variant="body" tone="dim" style={styles.text}>
+            {party.error}
+          </T>
+          <Button label="Back to party" onPress={back} />
+        </View>
+      </Screen>
+    );
+  }
 
   if (!room) return leaving ? null : <Redirect href={PARTY_HUB} />;
 
@@ -86,3 +121,8 @@ export default function PartyRoom() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  center: { alignItems: 'center', gap: space.lg, paddingVertical: space.xxxl },
+  text: { textAlign: 'center' },
+});

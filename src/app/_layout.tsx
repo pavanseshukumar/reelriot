@@ -9,8 +9,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AuthProvider } from '@/components/auth/auth-provider';
-import { NAME_KEY, ProfileProvider } from '@/components/auth/profile-provider';
+import { NAME_KEY, ProfileProvider } from '@/components/profile/profile-provider';
 import { AnimatedSplash } from '@/components/brand/animated-splash';
 import { INTRO_KEY, IntroContext } from '@/components/brand/intro-state';
 import { SplashContext, type Measure } from '@/components/brand/splash-state';
@@ -79,19 +78,16 @@ export default function RootLayout() {
           <ToastProvider>
             <ConfirmProvider>
               <StatusBar style="light" />
-              <AuthProvider>
                 <ProfileProvider initialName={savedName ?? null}>
                   <IntroContext value={intro}>
                     <SplashContext value={splash}>
                       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }}>
                         <Stack.Screen name="intro" options={{ animation: 'fade', gestureEnabled: false }} />
                         <Stack.Screen name="welcome" options={{ animation: 'fade', gestureEnabled: false }} />
-                        <Stack.Screen name="sign-in" options={{ animation: 'slide_from_bottom' }} />
                       </Stack>
                     </SplashContext>
                   </IntroContext>
                 </ProfileProvider>
-              </AuthProvider>
               {!splashDone && <AnimatedSplash reveal={reveal} findTarget={findTarget} onDone={endSplash} />}
             </ConfirmProvider>
           </ToastProvider>

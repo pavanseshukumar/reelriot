@@ -9,23 +9,19 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { T } from '@/components/ui/text';
-import { CODE_LENGTH, CODE_MAX, cleanCode } from '@/lib/auth';
 import { color, font, radius } from '@/theme/tokens';
 
 type Props = {
   value: string;
   onChange: (code: string) => void;
-  /** Called once the code reaches CODE_LENGTH digits, or on the keyboard's done key. */
+  /** Called once the code reaches `length` characters, or on the keyboard's done key. */
   onFilled: (code: string) => void;
   error?: boolean;
   inputRef?: Ref<ComponentRef<typeof TextInput>>;
-  /** Defaults are for the emailed sign-in code; a party room code passes its own. */
-  length?: number;
-  maxLength?: number;
-  clean?: (raw: string) => string;
-  /** 'code' is letters and digits, upper-cased (room codes). */
-  kind?: 'digits' | 'code';
-  label?: string;
+  length: number;
+  /** Keeps the allowed characters, upper-cased, at most `length` of them. */
+  clean: (raw: string) => string;
+  label: string;
   autoFocus?: boolean;
 };
 
@@ -40,9 +36,8 @@ function Caret() {
 }
 
 /**
- * One box per digit. A single invisible input sits on top and takes the typing, so paste and the
- * keyboard's one-time-code suggestion still fill every box at once. Longer codes (projects can use
- * up to 10 digits) add boxes as they're typed.
+ * One box per character, for party room codes. A single invisible input sits on top and takes the
+ * typing, so a pasted code fills every box at once.
  */
 export function CodeInput({
   value,
@@ -50,20 +45,16 @@ export function CodeInput({
   onFilled,
   error,
   inputRef,
-  length = CODE_LENGTH,
-  maxLength = CODE_MAX,
-  clean = cleanCode,
-  kind = 'digits',
-  label = `One-time code, ${CODE_LENGTH} digits`,
+  length,
+  clean,
+  label,
   autoFocus,
 }: Props) {
   const [focused, setFocused] = useState(false);
-  const shown = Math.min(maxLength, Math.max(length, value.length));
-  const digits = kind === 'digits';
 
   return (
     <View style={styles.row}>
-      {Array.from({ length: shown }, (_, i) => {
+      {Array.from({ length }, (_, i) => {
         const digit = value[i];
         const active = focused && i === value.length;
         return (
@@ -85,13 +76,12 @@ export function CodeInput({
         onSubmitEditing={() => onFilled(value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        keyboardType={digits ? 'number-pad' : 'default'}
-        autoComplete={digits ? 'one-time-code' : 'off'}
-        textContentType={digits ? 'oneTimeCode' : 'none'}
-        autoCapitalize={digits ? 'none' : 'characters'}
+        autoComplete="off"
+        textContentType="none"
+        autoCapitalize="characters"
         autoCorrect={false}
         autoFocus={autoFocus}
-        maxLength={maxLength + 4}
+        maxLength={length + 4}
         submitBehavior="submit"
         caretHidden
         accessibilityLabel={label}

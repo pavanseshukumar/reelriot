@@ -1,26 +1,21 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet } from 'react-native';
 
-import { useAuth } from './auth-provider';
 import { Avatar } from './avatar';
 import { useProfile } from './profile-provider';
 
-/**
- * The player's avatar beside the home title. It opens the account page: sign in there as a guest, or
- * see the account and sign out when signed in. Filled when signed in, outlined for guests.
- */
+/** The player's avatar beside the home title. It opens the name editor. */
 export function AccountButton() {
   const { name } = useProfile();
-  const { email } = useAuth();
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={email ? `Account: ${name ?? email}` : `${name ?? 'Guest'}, sign in`}
+      accessibilityLabel={`${name ?? 'Player'}, change name`}
       hitSlop={8}
-      onPress={() => router.push('/sign-in')}
+      onPress={() => router.push('/welcome?edit=1')}
       style={({ pressed }) => [styles.wrap, pressed && styles.pressed]}>
-      <Avatar name={name} size={44} filled={!!email} />
+      <Avatar name={name} size={44} />
     </Pressable>
   );
 }
