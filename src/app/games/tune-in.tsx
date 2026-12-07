@@ -2,9 +2,10 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Flag, Lightbulb, Pause, Play } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { breakdownRows, RoundReveal } from '@/components/game/round-reveal';
@@ -195,7 +196,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen
         back
         kicker={solo ? roundLabel : `${roundLabel} · ${team.name}`}
@@ -309,7 +310,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           </>
         )}
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

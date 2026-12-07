@@ -1,8 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { useAuth } from '@/components/auth/auth-provider';
 import { Avatar } from '@/components/auth/avatar';
 import { useProfile } from '@/components/auth/profile-provider';
@@ -35,7 +36,7 @@ export default function Welcome() {
   };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen back={editing} kicker={editing ? 'Account' : 'One last thing'} title={editing ? 'Your name' : 'Welcome'}>
         <Animated.View entering={FadeIn.duration(300)} style={styles.avatar}>
           <Avatar name={draft || null} size={96} filled={!!email} />
@@ -89,7 +90,7 @@ export default function Welcome() {
           )}
         </Animated.View>
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { ChevronLeft, LogOut } from 'lucide-react-native';
-import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import type { ComponentRef, ReactNode, Ref } from 'react';
+import { StyleSheet, View, type ScrollView as RNScrollView } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePartyPlay } from '@/lib/party-play';
@@ -19,11 +20,29 @@ type Props = {
   right?: ReactNode;
   back?: boolean;
   scroll?: boolean;
+  /** Turn off to stop the page scrolling (e.g. while a row is being dragged). */
+  scrollEnabled?: boolean;
+  /** The page's scroll view, for screens that scroll something into view themselves. */
+  scrollRef?: Ref<ComponentRef<typeof RNScrollView>>;
   /** Pinned under the content (e.g. the guess bar). */
   footer?: ReactNode;
+  /** Pinned under the header, above the scrolling content (e.g. a timer that must stay in view). */
+  pinned?: ReactNode;
 };
 
-export function Screen({ children, title, kicker, accent = color.accent, right, back, scroll = true, footer }: Props) {
+export function Screen({
+  children,
+  title,
+  kicker,
+  accent = color.accent,
+  right,
+  back,
+  scroll = true,
+  scrollEnabled = true,
+  scrollRef,
+  footer,
+  pinned,
+}: Props) {
   // In a party round the room owns the header: its round label, and leaving the room instead of back or pause.
   const party = usePartyPlay();
   if (party) {
@@ -37,7 +56,9 @@ export function Screen({ children, title, kicker, accent = color.accent, right, 
   }
   const body = scroll ? (
     <ScrollView
+      ref={scrollRef}
       contentContainerStyle={styles.content}
+      scrollEnabled={scrollEnabled}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}>
       {children}
@@ -70,6 +91,7 @@ export function Screen({ children, title, kicker, accent = color.accent, right, 
           {right}
         </View>
       )}
+      {pinned && <View style={styles.pinned}>{pinned}</View>}
       {body}
       {footer}
     </SafeAreaView>
@@ -86,6 +108,7 @@ const styles = StyleSheet.create({
     paddingTop: space.sm,
     paddingBottom: space.md,
   },
+  pinned: { paddingHorizontal: space.xl, paddingBottom: space.md },
   content: { paddingHorizontal: space.xl, paddingBottom: space.xxxl, gap: space.lg },
   flex: { flex: 1 },
 });

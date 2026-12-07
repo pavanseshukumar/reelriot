@@ -2,9 +2,10 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Flag, Lightbulb, Pause, Play } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
+import { StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import Animated, { Easing, FadeIn, LinearTransition } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ClueChips, CluePicker } from '@/components/game/clue-picker';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
@@ -124,11 +125,12 @@ function PosterTiles({ poster, stage, width }: { poster: Poster; stage: Stage; w
   // The blur works in the source image's pixels, so scale it to the poster file, not the screen.
   const blur = STAGE_BLUR[stage] * poster.w;
   return (
-    <View style={{ width, height }} accessibilityLabel="Scrambled movie poster">
+    <View style={{ width, height, overflow: 'hidden' }} accessibilityLabel="Scrambled movie poster">
       {layout.map((src, pos) => (
         <Animated.View
           key={src}
-          layout={LinearTransition.springify().damping(18)}
+          // ease without overshoot: a spring flings edge tiles past the poster before they settle
+          layout={LinearTransition.duration(520).easing(Easing.inOut(Easing.cubic))}
           style={[styles.tile, { left: (pos % COLS) * tw, top: Math.floor(pos / COLS) * th, width: tw, height: th }]}>
           <Image
             source={poster.poster}
@@ -220,7 +222,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           seconds={Math.round(state.clock.durationMs / 1000)}
           onStart={() => {
             dispatch({ type: 'START_TURN', now: Date.now() });
-            setTimeout(() => inputRef.current?.focus(), 250);
           }}
         />
       </Screen>
@@ -237,7 +238,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen
         back
         kicker={solo ? roundLabel : `${roundLabel} · ${team.name}`}
@@ -248,6 +249,18 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
             onPress={() => dispatch({ type: paused ? 'RESUME' : 'PAUSE', now: Date.now() })}>
             {paused ? <Play size={20} color={color.text} /> : <Pause size={20} color={color.text} />}
           </IconButton>
+        }
+        pinned={
+          // stays in view while the tall poster scrolls
+          <View style={styles.statusRow}>
+            <View style={styles.worth}>
+              <T variant="label" tone="muted">
+                Worth now
+              </T>
+              <T style={styles.worthNum}>{points}</T>
+            </View>
+            <TurnTimer clock={state.clock} now={now} />
+          </View>
         }
         footer={
           !paused && (
@@ -270,15 +283,28 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
             </View>
           )
         }>
-        <View style={styles.statusRow}>
-          <View style={styles.worth}>
-            <T variant="label" tone="muted">
-              Worth now
-            </T>
-            <T style={styles.worthNum}>{points}</T>
-          </View>
-          <TurnTimer clock={state.clock} now={now} />
-        </View>
+
+        {/* above the poster, which fills the screen: below it the clue button scrolls out of sight */}
+        {!paused && (
+          <>
+            <View style={styles.actions}>
+              <Button
+                variant="secondary"
+                label={`Buy a clue · −${CLUE_COST}`}
+                icon={<Lightbulb size={18} color={color.text} />}
+                onPress={() => setCluesOpen(true)}
+                disabled={state.clues.length >= 4}
+              />
+              <Button
+                variant="ghost"
+                label="Give up"
+                icon={<Flag size={18} color={color.textDim} />}
+                onPress={() => dispatch({ type: 'GIVE_UP' })}
+              />
+            </View>
+            <ClueChips movie={poster} shown={state.clues} />
+          </>
+        )}
 
         {paused ? (
           <Animated.View entering={FadeIn} style={styles.paused}>
@@ -301,22 +327,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
                 {stage === 0 ? 'Half the tiles snap back at the halfway mark' : 'Half the tiles are back. Now worth 50'}
               </T>
             )}
-            <ClueChips movie={poster} shown={state.clues} />
-            <View style={styles.actions}>
-              <Button
-                variant="secondary"
-                label={`Buy a clue · −${CLUE_COST}`}
-                icon={<Lightbulb size={18} color={color.text} />}
-                onPress={() => setCluesOpen(true)}
-                disabled={state.clues.length >= 4}
-              />
-              <Button
-                variant="ghost"
-                label="Give up"
-                icon={<Flag size={18} color={color.textDim} />}
-                onPress={() => dispatch({ type: 'GIVE_UP' })}
-              />
-            </View>
             {state.wrong.length > 0 && (
               <View style={styles.section}>
                 <T variant="label" tone="muted">
@@ -344,7 +354,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           onBuy={(clue) => dispatch({ type: 'BUY_CLUE', clue })}
         />
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

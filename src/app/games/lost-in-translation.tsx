@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { Check, Eye, Flag, Lightbulb, Pause, Play, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ClueChips, CluePicker } from '@/components/game/clue-picker';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
@@ -188,7 +189,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen
         back
         kicker={solo ? heading : `${heading} · ${team.name}`}
@@ -205,7 +206,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
                 placeholderTextColor={color.textMuted}
                 autoCorrect={false}
                 autoCapitalize="words"
-                autoFocus
                 returnKeyType="send"
                 submitBehavior="submit"
                 accessibilityLabel="Your guess"
@@ -281,7 +281,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           onBuy={(clue) => dispatch({ type: 'BUY_CLUE', clue })}
         />
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

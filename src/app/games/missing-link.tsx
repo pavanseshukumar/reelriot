@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { Flag, HelpCircle, Lightbulb, Pause, Play } from 'lucide-react-native';
 import { useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { breakdownRows, RoundReveal } from '@/components/game/round-reveal';
@@ -147,7 +148,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           seconds={Math.round(state.clock.durationMs / 1000)}
           onStart={() => {
             dispatch({ type: 'START_TURN', now: Date.now() });
-            setTimeout(() => inputRef.current?.focus(), 250);
           }}
         />
       </Screen>
@@ -164,7 +164,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen
         back
         kicker={solo ? roundLabel : `${roundLabel} · ${team.name}`}
@@ -258,7 +258,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           </>
         )}
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

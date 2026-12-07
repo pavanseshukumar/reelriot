@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { Flag, Lightbulb, Lock, Pause, Play, UserPlus } from 'lucide-react-native';
 import { useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ClueChips, CluePicker } from '@/components/game/clue-picker';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
@@ -159,7 +160,6 @@ function PlayView({ name, state, dispatch }: { name: string; state: State; dispa
           seconds={Math.round(state.clock.durationMs / 1000)}
           onStart={() => {
             dispatch({ type: 'START_TURN', now: Date.now() });
-            setTimeout(() => inputRef.current?.focus(), 250);
           }}
         />
       </Screen>
@@ -176,7 +176,7 @@ function PlayView({ name, state, dispatch }: { name: string; state: State; dispa
   };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen
         back
         kicker={solo ? roundLabel : `${roundLabel} · ${team.name}`}
@@ -266,7 +266,7 @@ function PlayView({ name, state, dispatch }: { name: string; state: State; dispa
           onBuy={(clue) => dispatch({ type: 'BUY_CLUE', clue })}
         />
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

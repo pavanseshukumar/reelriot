@@ -1,9 +1,18 @@
 import { router } from 'expo-router';
 import { Flag, Lightbulb, Pause, Play, TextCursorInput } from 'lucide-react-native';
-import { useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import {
+  Keyboard,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type ScrollView,
+} from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ClueChips, CluePicker } from '@/components/game/clue-picker';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
@@ -128,18 +137,32 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   );
 }
 
-/** Letter boxes for one title, grouped by word. */
+/** Space between boxes inside a word. */
+const BOX_GAP = 3;
+/** Boxes never shrink below this; a word that still doesn't fit wraps onto a second line. */
+const MIN_BOX = 14;
+
+/**
+ * Letter boxes for one title, grouped by word. `size` is the largest box; boxes shrink so the
+ * longest word still fits the width it is given.
+ */
 function Blanks({
   entry,
   size,
   typed = '',
   pick,
+  cursor,
+  count,
   onPick,
 }: {
   entry: Entry;
   size: number;
   typed?: string;
   pick?: boolean;
+  /** Mark the next box to type into (while the keyboard is up). */
+  cursor?: boolean;
+  /** Letters still to fill, shown as [n] after the title. */
+  count?: number;
   onPick?: (i: number) => void;
 }) {
   const title = movieById(entry.movieId)?.title ?? '';
@@ -148,13 +171,21 @@ function Blanks({
   // Typed letters fill the hidden boxes in order.
   const hiddenIdx = entry.revealed.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
   const typedAt = new Map(hiddenIdx.map((i, k) => [i, typed[k] ?? '']));
+  const cursorAt = cursor ? hiddenIdx[typed.length] : undefined;
   const groups = words.map((len, w) => {
     const start = words.slice(0, w).reduce((a, b) => a + b, 0);
     return Array.from({ length: len }, (_, k) => start + k);
   });
 
+  const [width, setWidth] = useState(0);
+  const longest = Math.max(1, ...words);
+  const fit = width ? Math.floor((width - (longest - 1) * BOX_GAP) / longest) : size;
+  const cell = Math.max(MIN_BOX, Math.min(size, fit));
+
   return (
-    <View style={styles.blankWrap}>
+    <View
+      style={[styles.blankWrap, !width && styles.unmeasured]}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       {groups.map((group, g) => (
         <View key={g} style={styles.word}>
           {group.map((i) => {
@@ -164,11 +195,12 @@ function Blanks({
               <View
                 style={[
                   styles.box,
-                  { width: size, height: size + 4 },
+                  { width: cell, height: cell + 4 },
                   shown && styles.boxShown,
                   pickable && styles.boxPick,
+                  i === cursorAt && styles.boxCursor,
                 ]}>
-                <T style={[styles.boxText, { fontSize: size * 0.6 }, !shown && styles.boxTyped]}>
+                <T style={[styles.boxText, { fontSize: cell * 0.6 }, !shown && styles.boxTyped]}>
                   {shown ? chars[i] : typedAt.get(i)}
                 </T>
               </View>
@@ -183,6 +215,11 @@ function Blanks({
           })}
         </View>
       ))}
+      {count !== undefined && count > 0 && (
+        <View style={[styles.countWrap, { height: cell + 4 }]}>
+          <T style={styles.count}>[{count}]</T>
+        </View>
+      )}
     </View>
   );
 }
@@ -198,6 +235,24 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   const [picking, setPicking] = useState(false);
   const [cluesOpen, setCluesOpen] = useState(false);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  // where the current title sits in the page: the paper's offset plus the listing's offset in it
+  const paperY = useRef(0);
+  const listingY = useRef(0);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboardOpen(true);
+      // keep the title being typed in view above the keyboard
+      scrollRef.current?.scrollTo({ y: Math.max(0, paperY.current + listingY.current - space.md), animated: true });
+    });
+    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboardOpen(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
 
   const now = useTurnClock(state.clock, {
     onTimeUp: (t) => dispatch({ type: 'TIME_UP', now: t, clockId: state.clockId }),
@@ -240,13 +295,50 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
     hiddenIdx.forEach((i, k) => (chars[i] = typed[k]));
     dispatch(guessAction(chars.join('')));
   };
+  /** Tapping the blanks brings the keyboard up, even if Android's back key hid it without a blur. */
+  const startTyping = () => {
+    const input = inputRef.current;
+    if (!input || keyboardOpen) return;
+    if (input.isFocused()) {
+      input.blur();
+      setTimeout(() => input.focus(), 50);
+    } else input.focus();
+  };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen
         back
         kicker={solo ? `${left} left` : `${team.name} · ${left} left`}
         title={NAME}
+        scrollRef={scrollRef}
+        footer={
+          !paused &&
+          !state.shown &&
+          entry && (
+            // pinned under the page, so the keyboard lifts it without scrolling the listings
+            <View style={styles.guessBar}>
+              {/* the keyboard types into this invisible field; the letters show up in the blanks */}
+              <TextInput
+                ref={inputRef}
+                value={typed}
+                onChangeText={(t) => setTyped(t.toUpperCase().replace(/[^A-Z]/g, '').slice(0, hidden))}
+                onSubmitEditing={submit}
+                autoCapitalize="characters"
+                autoCorrect={false}
+                autoComplete="off"
+                keyboardType={Platform.OS === 'android' ? 'visible-password' : 'default'}
+                returnKeyType="send"
+                blurOnSubmit={false}
+                caretHidden
+                contextMenuHidden
+                accessibilityLabel={`Type the ${hidden} missing letters`}
+                style={styles.hiddenInput}
+              />
+              <Button size="lg" fill label="Guess" disabled={typed.length !== hidden} onPress={submit} />
+            </View>
+          )
+        }
         right={
           !untimed &&
           !state.shown && (
@@ -270,14 +362,17 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
             <Button label="Resume" size="lg" onPress={() => dispatch({ type: 'RESUME', now: Date.now() })} />
           </Animated.View>
         ) : (
-          <View style={styles.paper}>
+          <View style={styles.paper} onLayout={(e) => (paperY.current = e.nativeEvent.layout.y)}>
             <T style={styles.masthead}>Today&apos;s listings</T>
             <View style={styles.rule} />
             {list.entries.map((e, i) => {
               const isCurrent = i === idx;
               const title = movieById(e.movieId)?.title ?? '';
               return (
-                <View key={e.movieId} style={[styles.listing, i > 0 && styles.listingRule]}>
+                <View
+                  key={e.movieId}
+                  style={[styles.listing, i > 0 && styles.listingRule]}
+                  onLayout={isCurrent ? (ev) => (listingY.current = ev.nativeEvent.layout.y) : undefined}>
                   <T style={styles.listingNum}>{i + 1}</T>
                   <View style={styles.flex}>
                     {e.status === 'solved' ? (
@@ -292,12 +387,14 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
                         accessibilityRole="button"
                         accessibilityLabel={`Current title, ${hidden} letters missing. Tap to type`}
                         disabled={picking || !!state.shown}
-                        onPress={() => inputRef.current?.focus()}>
+                        onPress={startTyping}>
                         <Blanks
                           entry={e}
                           size={30}
                           typed={typed}
                           pick={picking}
+                          cursor={keyboardOpen && !picking}
+                          count={hidden - typed.length}
                           onPick={(k) => {
                             dispatch({ type: 'REVEAL_LETTER', index: k });
                             setPicking(false);
@@ -308,6 +405,9 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
                       <View style={styles.future}>
                         <Blanks entry={e} size={18} />
                       </View>
+                    )}
+                    {isCurrent && !keyboardOpen && !picking && !state.shown && (
+                      <T style={styles.tapHint}>Tap the blanks to type</T>
                     )}
                     {isCurrent && e.wrong.length > 0 && (
                       <T style={styles.tried}>Tried: {e.wrong.join(', ')}</T>
@@ -343,22 +443,6 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
           !paused &&
           entry && (
             <>
-              <TextInput
-                ref={inputRef}
-                value={typed}
-                onChangeText={(t) => setTyped(t.toUpperCase().replace(/[^A-Z]/g, '').slice(0, hidden))}
-                onSubmitEditing={submit}
-                autoCapitalize="characters"
-                autoCorrect={false}
-                autoComplete="off"
-                keyboardType={Platform.OS === 'android' ? 'visible-password' : 'default'}
-                returnKeyType="send"
-                accessibilityLabel={`Type the ${hidden} missing letters`}
-                placeholder={`Type the ${hidden} missing letters`}
-                placeholderTextColor={color.textMuted}
-                style={styles.input}
-              />
-              <Button size="hero" fill label="Guess" disabled={typed.length !== hidden} onPress={submit} />
               {picking ? (
                 <View style={styles.pickHint}>
                   <T variant="bodyStrong" tone="accent">
@@ -404,7 +488,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
           onBuy={(clue) => dispatch({ type: 'BUY_CLUE', clue })}
         />
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 
@@ -435,7 +519,8 @@ const styles = StyleSheet.create({
   tried: { fontFamily: font.body, fontSize: 12, color: paper.dim, marginTop: space.xs },
   clues: { marginTop: space.sm },
   blankWrap: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.md, rowGap: space.sm },
-  word: { flexDirection: 'row', gap: 3 },
+  word: { flexDirection: 'row', flexWrap: 'wrap', gap: BOX_GAP },
+  unmeasured: { opacity: 0 },
   box: {
     borderRadius: 4,
     borderWidth: 1.5,
@@ -446,20 +531,21 @@ const styles = StyleSheet.create({
   },
   boxShown: { backgroundColor: '#E4DAC2' },
   boxPick: { backgroundColor: paper.pick, borderColor: '#9A6B00' },
+  countWrap: { justifyContent: 'center' },
+  count: { fontFamily: font.bold, fontSize: 15, color: paper.dim, fontVariant: ['tabular-nums'] },
+  boxCursor: { borderColor: '#1D4ED8', borderWidth: 2.5, backgroundColor: '#FFFFFF' },
+  tapHint: { fontFamily: font.semibold, fontSize: 12, color: '#1D4ED8', marginTop: space.xs },
   boxText: { fontFamily: font.display, color: paper.ink },
   boxTyped: { color: '#1D4ED8' },
-  input: {
-    height: 52,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: color.lineStrong,
-    backgroundColor: color.surface,
+  guessBar: {
     paddingHorizontal: space.xl,
-    color: color.text,
-    fontFamily: font.semibold,
-    fontSize: 17,
-    letterSpacing: 2,
+    paddingVertical: space.md,
+    borderTopWidth: 1,
+    borderTopColor: color.line,
+    backgroundColor: color.bg,
   },
+  // off-screen in effect: tiny and transparent, but still focusable so it can hold the keyboard
+  hiddenInput: { position: 'absolute', left: 0, top: 0, width: 1, height: 1, opacity: 0 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, justifyContent: 'center' },
   pickHint: { alignItems: 'center', gap: space.xs },
   shownCard: {

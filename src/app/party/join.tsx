@@ -1,7 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { Avatar } from '@/components/auth/avatar';
 import { CodeInput } from '@/components/auth/code-input';
 import { useAuth } from '@/components/auth/auth-provider';
@@ -28,7 +29,7 @@ export default function JoinParty() {
   };
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen back kicker="Party mode" title="Join a party">
         <T variant="body" tone="dim">
           Type the 4-letter code from your host.
@@ -59,7 +60,7 @@ export default function JoinParty() {
           <Button variant="ghost" label="Change" onPress={() => router.push('/welcome?edit=1')} />
         </View>
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

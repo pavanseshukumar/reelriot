@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { Clapperboard, Eye, Lightbulb, Music, Pause, Play, Search, User, Users } from 'lucide-react-native';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { breakdownRows, RoundReveal } from '@/components/game/round-reveal';
@@ -309,7 +310,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   const results = searchMovies(query);
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen
         back
         kicker={kicker}
@@ -341,7 +342,6 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
               <TextInput
                 value={query}
                 onChangeText={setQuery}
-                autoFocus
                 autoCorrect={false}
                 autoComplete="off"
                 autoCapitalize="words"
@@ -429,7 +429,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
           })}
         </Sheet>
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 

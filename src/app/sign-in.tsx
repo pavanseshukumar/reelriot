@@ -11,9 +11,10 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
+import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { useAuth } from '@/components/auth/auth-provider';
 import { Avatar } from '@/components/auth/avatar';
 import { CodeInput } from '@/components/auth/code-input';
@@ -38,7 +39,7 @@ export default function Account() {
   const { available, user } = useAuth();
 
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.flex}>
       <Screen back title="Account">
         <Hero signedIn={!!user} />
         <Animated.View entering={FadeInDown.delay(120).duration(380)} style={styles.body}>
@@ -50,7 +51,7 @@ export default function Account() {
           )}
         </Animated.View>
       </Screen>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 }
 
