@@ -146,3 +146,26 @@ test('save round-trips and validates', () => {
   assert.equal(r.clock.status, 'paused');
   assert.ok(validate(r));
 });
+
+/** Solve everything for the solo player until the round's list is cleared. */
+function clearList(s: State): State {
+  const round = s.round;
+  for (let k = 0; k < 20 && s.phase === 'playing' && s.round === round; k++) {
+    if (s.clock.status === 'ready') s = reducer(s, { type: 'START_TURN', now: T0 });
+    s = reducer(s, { type: 'GUESS', text: letters(current(s).movieId), now: T0 + 1 });
+  }
+  return s;
+}
+
+test('rounds: each round deals a fresh list, then the game ends', () => {
+  let s = reducer(createInitialState(), { type: 'START_GAME', mode: 'solo', names: [], size: 6, turnSeconds: 45, rounds: 2, seed: 0.25 });
+  const first = s.lists[0].entries.map((e) => e.movieId);
+  s = clearList(s);
+  assert.equal(s.phase, 'playing');
+  assert.equal(s.round, 2);
+  assert.equal(s.lastEvent?.type, 'new-round');
+  assert.ok(s.lists[0].entries.every((e) => e.status === 'open' && !first.includes(e.movieId)), 'new movies');
+  s = clearList(s);
+  assert.equal(s.phase, 'finished');
+  assert.equal(s.pastLists?.length, 1);
+});

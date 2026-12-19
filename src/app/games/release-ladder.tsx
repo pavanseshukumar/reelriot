@@ -8,7 +8,7 @@ import { DragList } from '@/components/game/drag-list';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { TeamBadge } from '@/components/game/team-badge';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
@@ -40,6 +40,7 @@ import {
   type TurnSeconds,
 } from '@/games/release-ladder/engine';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 const NAME = 'Release Ladder';
@@ -92,6 +93,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   const [size, setSize] = useState<Size>(state.settings.size);
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
   const [spread, setSpread] = useState<Spread>(state.settings.spread);
+  const [rounds, setRounds] = useState<number>(state.settings.rounds ?? 3);
 
   return (
     <SetupScreen
@@ -107,6 +109,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
           size,
           turnSeconds,
           spread,
+          rounds,
           seed: Math.random(),
         })
       }>
@@ -131,6 +134,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
           label: `${k[0].toUpperCase()}${k.slice(1)} · ${SPREADS[k]}+ yr`,
         }))}
       />
+      <RoundsRow value={rounds} onChange={setRounds} presets={[1, 3, 5]} hint="Every team climbs one ladder a round." />
     </SetupScreen>
   );
 }
@@ -154,7 +158,7 @@ function Turn({ state, dispatch }: { state: State; dispatch: (a: Action) => void
       <Screen back kicker={solo ? 'Get ready' : 'Up next'} title={NAME}>
         <Scoreboard teams={state.teams} activeId={solo ? null : team.id} />
         <ReadyCard
-          heading={`Round ${round}`}
+          heading={roundTitle(round, state.settings.rounds)}
           team={team}
           solo={solo}
           hint={`${state.ladder.length} movies to put in release order, oldest at the top.`}
@@ -170,7 +174,7 @@ function Turn({ state, dispatch }: { state: State; dispatch: (a: Action) => void
   return (
     <Screen
       back
-      kicker={solo ? `Round ${round}` : `Round ${round} · ${team.name}`}
+      kicker={solo ? roundTitle(round, state.settings.rounds) : `${roundTitle(round, state.settings.rounds)} · ${team.name}`}
       scrollEnabled={!dragging}
       title={NAME}
       right={
@@ -266,7 +270,7 @@ function Reveal({ state, dispatch }: { state: State; dispatch: (a: Action) => vo
   const hits = r.correct.filter(Boolean).length;
 
   return (
-    <Screen back kicker={`Round ${r.round}`} title={NAME}>
+    <Screen back kicker={roundTitle(r.round, state.settings.rounds)} title={NAME}>
       <View style={styles.revealHead}>
         {!solo && <TeamBadge team={team} size={44} />}
         <View style={styles.flex}>
@@ -306,7 +310,7 @@ function Reveal({ state, dispatch }: { state: State; dispatch: (a: Action) => vo
       </View>
 
       <Scoreboard teams={state.teams} />
-      <Button size="hero" label="Next ladder" fill onPress={() => dispatch({ type: 'NEXT_TURN', seed: Math.random() })} />
+      <Button size="hero" label={roundsDone(state.settings.rounds, (state.turn + 1) / state.teams.length) ? 'See results' : 'Next ladder'} fill onPress={() => dispatch({ type: 'NEXT_TURN', seed: Math.random() })} />
       <Button size="lg" variant="secondary" label="End game" fill onPress={() => dispatch({ type: 'END_GAME' })} />
     </Screen>
   );

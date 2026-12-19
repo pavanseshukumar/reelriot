@@ -9,7 +9,7 @@ import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { breakdownRows, movieLine, RoundReveal } from '@/components/game/round-reveal';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { COMMON_MESSAGES, useEventToasts } from '@/components/game/use-event-toasts';
@@ -39,6 +39,7 @@ import {
   type TurnSeconds,
 } from '@/games/jumble-rumble/engine';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 const NAME = 'Jumble Rumble';
@@ -76,7 +77,7 @@ export default function JumbleRumbleScreen() {
   }
   if (state.phase === 'roundOver' && state.result) {
     return (
-      <Screen back kicker={`Round ${state.round}`} title={NAME}>
+      <Screen back kicker={roundTitle(state.round, state.settings.rounds)} title={NAME}>
         <RoundReveal
           result={state.result}
           teams={state.teams}
@@ -85,7 +86,7 @@ export default function JumbleRumbleScreen() {
           detail={movieLine(movieById(state.movieId))}
         />
         <Scoreboard teams={state.teams} />
-        <Button size="hero" label="Next round" fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
+        <Button size="hero" label={roundsDone(state.settings.rounds, state.round) ? 'See results' : 'Next round'} fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
         <Button size="lg" variant="secondary" label="End game" fill onPress={() => dispatch({ type: 'END_GAME' })} />
       </Screen>
     );
@@ -98,6 +99,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
+  const [rounds, setRounds] = useState<number>(state.settings.rounds ?? 5);
   return (
     <SetupScreen
       name={NAME}
@@ -105,7 +107,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
       draft={draft}
       onDraft={setDraft}
       onStart={() =>
-        dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, seed: Math.random() })
+        dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, rounds, seed: Math.random() })
       }>
       <OptionRow
         label="Turn length"
@@ -113,6 +115,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
         onChange={setTurnSeconds}
         options={TURN_OPTIONS.map((s) => ({ value: s, label: `${s} s` }))}
       />
+      <RoundsRow value={rounds} onChange={setRounds} />
     </SetupScreen>
   );
 }
@@ -129,7 +132,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   });
 
   const words = wordLengths(state.answer);
-  const roundLabel = state.steal ? 'Steal chance' : `Round ${state.round}`;
+  const roundLabel = state.steal ? 'Steal chance' : roundTitle(state.round, state.settings.rounds);
 
   if (state.clock.status === 'ready') {
     return (

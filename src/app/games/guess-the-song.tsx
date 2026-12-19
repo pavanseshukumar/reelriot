@@ -9,7 +9,7 @@ import { KeyboardAvoider } from '@/components/ui/keyboard-avoider';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { TeamBadge } from '@/components/game/team-badge';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
@@ -43,6 +43,7 @@ import {
   type State,
 } from '@/games/guess-the-song/engine';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 const NAME = 'Guess the Song';
@@ -98,7 +99,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   const [draft, setDraft] = useState<TeamDraft>(() =>
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
-  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds);
+  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds ?? 3);
   return (
     <SetupScreen
       name={NAME}
@@ -106,11 +107,12 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
       draft={draft}
       onDraft={setDraft}
       onStart={() => dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, rounds, seed: Math.random() })}>
-      <OptionRow
+      <RoundsRow
         label={draft.mode === 'solo' ? 'Songs' : 'Songs per team'}
         value={rounds}
         onChange={setRounds}
-        options={ROUND_OPTIONS.map((n) => ({ value: n, label: `${n}` }))}
+        presets={ROUND_OPTIONS}
+        hint="Every team gets one song a round."
       />
     </SetupScreen>
   );
@@ -173,7 +175,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
       <Screen back kicker={solo ? 'Get ready' : 'Up next'} title={NAME} right={<EndButton dispatch={dispatch} />}>
         <Scoreboard teams={state.teams} activeId={solo ? null : team.id} />
         <ReadyCard
-          heading={`Round ${round} of ${state.settings.rounds}`}
+          heading={roundTitle(round, state.settings.rounds)}
           team={team}
           solo={solo}
           hint={`A song title of ${wordCount} ${wordCount === 1 ? 'word' : 'words'}. Act within ${IDLE_SECONDS} seconds each time, or lose a life.`}
@@ -195,7 +197,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
     <KeyboardAvoider style={styles.flex}>
       <Screen
         back
-        kicker={`Round ${round} of ${state.settings.rounds}${solo ? '' : ` · ${team.name}`}`}
+        kicker={`${roundTitle(round, state.settings.rounds)}${solo ? '' : ` · ${team.name}`}`}
         title={NAME}
         right={
           <IconButton label={paused ? 'Resume' : 'Pause'} onPress={() => dispatch({ type: paused ? 'RESUME' : 'PAUSE', now: Date.now() })}>
@@ -312,11 +314,11 @@ function Reveal({ state, dispatch }: { state: State; dispatch: (a: Action) => vo
   if (!r || !song) return null;
   const team = state.teams.find((t) => t.id === r.teamId);
   const itunes = itunesFor(song);
-  const last = state.turn + 1 >= state.settings.rounds * state.teams.length;
+  const last = roundsDone(state.settings.rounds, (state.turn + 1) / state.teams.length);
   const nextTeam = state.teams[(state.turn + 1) % state.teams.length];
   const headline = r.solved ? (solo ? 'Got it!' : `${team?.name} got it!`) : r.how === 'revealed' ? 'Revealed' : 'Out of lives';
   return (
-    <Screen back kicker={`Round ${r.round} of ${state.settings.rounds}`} title={NAME}>
+    <Screen back kicker={roundTitle(r.round, state.settings.rounds)} title={NAME}>
       <Animated.View entering={ZoomIn.springify()} style={styles.reveal}>
         <T variant="label" style={{ color: r.solved ? '#86EFAC' : color.textMuted }}>
           {headline}

@@ -9,7 +9,7 @@ import { ClueChips, CluePicker } from '@/components/game/clue-picker';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useEventToasts } from '@/components/game/use-event-toasts';
@@ -40,6 +40,7 @@ import {
 } from '@/games/lost-in-translation/engine';
 import { usePartyPlay } from '@/lib/party-play';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundTitle } from '@/lib/rounds';
 import { isGuessCorrect } from '@/lib/title-match';
 import { color, font, radius, space, touch } from '@/theme/tokens';
 
@@ -81,7 +82,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   const [draft, setDraft] = useState<TeamDraft>(() =>
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
-  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds);
+  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds ?? 3);
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
   return (
     <SetupScreen
@@ -90,11 +91,12 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
       draft={draft}
       onDraft={setDraft}
       onStart={() => dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, rounds, turnSeconds, seed: Math.random() })}>
-      <OptionRow
+      <RoundsRow
         label={draft.mode === 'solo' ? 'Titles' : 'Titles per team'}
         value={rounds}
         onChange={setRounds}
-        options={ROUND_OPTIONS.map((n) => ({ value: n, label: `${n}` }))}
+        presets={ROUND_OPTIONS}
+        hint="Every team gets one title a round."
       />
       <OptionRow label="Turn timer" value={turnSeconds} onChange={setTurnSeconds} options={TURN_OPTIONS.map((s) => ({ value: s, label: `${s} s` }))} />
     </SetupScreen>
@@ -154,7 +156,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   });
 
   if (!item) return null;
-  const heading = `Round ${round} of ${state.settings.rounds}`;
+  const heading = roundTitle(round, state.settings.rounds);
 
   if (state.clock.status === 'ready' && !state.revealed) {
     return (

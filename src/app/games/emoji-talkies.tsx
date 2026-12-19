@@ -34,7 +34,9 @@ import {
   type State,
   type TurnSeconds,
 } from '@/games/emoji-talkies/engine';
+import { RoundsRow } from '@/components/game/setup-screen';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space, touch } from '@/theme/tokens';
 
 const NAME = 'Emoji Talkies';
@@ -83,6 +85,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
+  const [rounds, setRounds] = useState<number>(state.settings.rounds ?? 5);
 
   return (
     <Screen back kicker="New game" title={NAME}>
@@ -102,12 +105,13 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
           options={TURN_OPTIONS.map((s) => ({ value: s, label: `${s} s` }))}
         />
       </View>
+      <RoundsRow value={rounds} onChange={setRounds} />
       <Button
         size="hero"
         label="Start game"
         fill
         onPress={() =>
-          dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, seed: Math.random() })
+          dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, rounds, seed: Math.random() })
         }
       />
     </Screen>
@@ -131,7 +135,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
 
   if (!puzzle) return null;
   const tiles = emojiTiles(puzzle);
-  const roundLabel = state.steal ? 'Steal chance' : `Round ${state.round}`;
+  const roundLabel = state.steal ? 'Steal chance' : roundTitle(state.round, state.settings.rounds);
   const kicker = solo ? roundLabel : `${roundLabel} · ${team.name}`;
 
   if (state.phase === 'roundOver' && state.result) {
@@ -291,7 +295,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
     r.outcome === 'solved' ? (state.settings.mode === 'solo' ? 'Got it!' : `${winner?.name} got it!`) : r.outcome === 'revealed' ? 'Revealed' : "Time's up";
 
   return (
-    <Screen back kicker={`Round ${state.round}`} title={NAME}>
+    <Screen back kicker={roundTitle(state.round, state.settings.rounds)} title={NAME}>
       <Animated.View entering={ZoomIn.springify()} style={styles.reveal}>
         <T variant="label" style={{ color: r.outcome === 'solved' ? '#86EFAC' : color.textMuted }}>
           {headline}
@@ -320,7 +324,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
         )}
       </Animated.View>
       <Scoreboard teams={state.teams} />
-      <Button size="hero" label="Next round" fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
+      <Button size="hero" label={roundsDone(state.settings.rounds, state.round) ? 'See results' : 'Next round'} fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
       <Button size="lg" variant="secondary" label="End game" fill onPress={() => dispatch({ type: 'END_GAME' })} />
     </Screen>
   );

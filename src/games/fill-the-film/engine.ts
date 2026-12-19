@@ -3,6 +3,7 @@
  * The list is chained: each title starts with the last letter of the one before.
  * A right guess keeps the turn; a wrong guess, a letter, a clue or a give-up passes it.
  */
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { fillTheFilmExtraMovies, mergeMovies, moviePool, tileTitle, type Movie } from '../../data';
 import { isTimeUp, pauseClock, readyClock, restoreClock, resumeClock, startClock, type Clock } from '../../lib/clock';
 import { canBuyClue, type ClueKey } from '../../lib/clues';
@@ -24,7 +25,8 @@ export const FIRST_CLEAR_BONUS = 30;
 const SEARCH_BUDGET = 40_000;
 const RECENT_LIMIT = 120;
 
-export type Settings = { mode: Mode; size: Size; turnSeconds: TurnSeconds };
+/** rounds: one round = one list per team; 0 = endless. */
+export type Settings = { mode: Mode; size: Size; turnSeconds: TurnSeconds; rounds: number };
 
 export type Entry = {
   movieId: string;
@@ -47,6 +49,12 @@ export type State = {
   settings: Settings;
   teams: Team[];
   lists: TeamList[];
+  /** Lists from rounds already played (for the results screen). */
+  pastLists?: TeamList[];
+  /** 1-based; missing in saves from before rounds existed. */
+  round?: number;
+  /** Seed the game was started with; later rounds deal from it. */
+  seed?: number;
   activeTeam: number;
   shown: Shown | null;
   clock: Clock;
@@ -60,7 +68,7 @@ export type State = {
 };
 
 export type Action =
-  | { type: 'START_GAME'; mode: Mode; names: string[]; size: Size; turnSeconds: TurnSeconds; seed: number }
+  | { type: 'START_GAME'; mode: Mode; names: string[]; size: Size; turnSeconds: TurnSeconds; rounds?: number; seed: number }
   | { type: 'START_TURN'; now: number }
   | { type: 'PAUSE'; now: number }
   | { type: 'RESUME'; now: number }
@@ -163,7 +171,7 @@ export const activeList = (s: State) => s.lists[s.activeTeam];
 const turnMs = (s: Settings) => s.turnSeconds * 1000;
 
 export function createInitialState(): State {
-  const settings: Settings = { mode: 'teams', size: 8, turnSeconds: 45 };
+  const settings: Settings = { mode: 'teams', size: 8, turnSeconds: 45, rounds: 1 };
   return {
     version: VERSION,
     phase: 'setup',
@@ -206,10 +214,55 @@ function stopClock(state: State): State {
   return { ...state, clock: { ...state.clock, status: 'paused', endsAt: null } };
 }
 
+/** Deal a fresh list to every team, back to the first team's ready card. Null if the pool ran dry. */
+function deal(state: State, teams: Team[], seed: number): State | null {
+  const { size } = state.settings;
+  const { lists, chained } = buildLists(teams.length, size, seed, state.recentIds);
+  if (lists.some((l) => l.length === 0)) return null;
+  const rand = mulberry32(seedFrom(seed) ^ 0x9e3779b9);
+  const dealt = lists.flat();
+  return emit(
+    {
+      ...state,
+      phase: 'playing' as const,
+      teams,
+      lists: teams.map((t, i) => ({
+        teamId: t.id,
+        done: false,
+        entries: lists[i].map((movieId) => ({
+          movieId,
+          revealed: startingReveal(movieId, rand),
+          status: 'open' as const,
+          wrong: [],
+          clues: [],
+          points: 0,
+        })),
+      })),
+      activeTeam: 0,
+      shown: null,
+      clock: readyClock(turnMs(state.settings)),
+      firstFinisher: null,
+      chained,
+      recentIds: [...state.recentIds.filter((id) => !dealt.includes(id)), ...dealt].slice(-RECENT_LIMIT),
+    },
+    chained ? 'dealt' : 'dealt-unchained',
+  );
+}
+
 /** Hand the turn on: a ready card for the next team, or straight back on for solo. */
 function passTurn(state: State, now: number): State {
   const next = nextActive(state);
-  if (next == null) return emit(stopClock({ ...state, phase: 'finished', shown: null }), 'game-over');
+  if (next == null) {
+    const round = state.round ?? 1;
+    if (roundsDone(state.settings.rounds, round)) return emit(stopClock({ ...state, phase: 'finished', shown: null }), 'game-over');
+    const dealt = deal(
+      { ...state, pastLists: [...(state.pastLists ?? []), ...state.lists], round: round + 1 },
+      state.teams,
+      ((state.seed ?? 0.5) + round * 0.6180339887) % 1,
+    );
+    if (dealt) return emit(dealt, 'new-round', { round: round + 1 });
+    return emit(stopClock({ ...state, phase: 'finished', shown: null }), 'game-over');
+  }
   const base: State = { ...state, activeTeam: next, shown: null, clock: readyClock(turnMs(state.settings)) };
   if (state.settings.mode === 'solo') {
     return { ...base, clock: startClock(base.clock, now), clockId: state.clockId + 1 };
@@ -222,39 +275,15 @@ const canAct = (s: State) => s.phase === 'playing' && s.shown == null && s.clock
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
-      const settings: Settings = { mode: action.mode, size: action.size, turnSeconds: action.turnSeconds };
+      const settings: Settings = {
+        mode: action.mode,
+        size: action.size,
+        turnSeconds: action.turnSeconds,
+        rounds: cleanRounds(action.rounds, 1),
+      };
       const teams = makeTeams(action.mode, action.names);
-      const { lists, chained } = buildLists(teams.length, action.size, action.seed, state.recentIds);
-      if (lists.some((l) => l.length === 0)) return emit(state, 'no-movies');
-      const rand = mulberry32(seedFrom(action.seed) ^ 0x9e3779b9);
-      const dealt = lists.flat();
-      return emit(
-        {
-          ...state,
-          phase: 'playing',
-          settings,
-          teams,
-          lists: teams.map((t, i) => ({
-            teamId: t.id,
-            done: false,
-            entries: lists[i].map((movieId) => ({
-              movieId,
-              revealed: startingReveal(movieId, rand),
-              status: 'open' as const,
-              wrong: [],
-              clues: [],
-              points: 0,
-            })),
-          })),
-          activeTeam: 0,
-          shown: null,
-          clock: readyClock(turnMs(settings)),
-          firstFinisher: null,
-          chained,
-          recentIds: [...state.recentIds.filter((id) => !dealt.includes(id)), ...dealt].slice(-RECENT_LIMIT),
-        },
-        chained ? 'dealt' : 'dealt-unchained',
-      );
+      const dealt = deal({ ...state, settings, teams, pastLists: [], round: 1, seed: action.seed }, teams, action.seed);
+      return dealt ?? emit(state, 'no-movies');
     }
 
     case 'START_TURN':

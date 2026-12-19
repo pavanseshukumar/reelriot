@@ -2,6 +2,7 @@
  * Release Ladder: put a handful of movies into release order, oldest at the top.
  * Turn pattern B: every team plays its own ladder each round, always in the same order.
  */
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { moviePool, type Movie } from '../../data';
 import { pauseClock, readyClock, restoreClock, resumeClock, startClock, isTimeUp, type Clock } from '../../lib/clock';
 import { award, emit, PHASES, type Phase } from '../../lib/game';
@@ -22,7 +23,7 @@ export const RUNG_POINTS = 10;
 export const PERFECT_BONUS = 20;
 const RECENT_LIMIT = 60;
 
-export type Settings = { mode: Mode; size: Size; turnSeconds: TurnSeconds; spread: Spread };
+export type Settings = { mode: Mode; size: Size; turnSeconds: TurnSeconds; spread: Spread; rounds: number };
 
 export type LadderResult = {
   round: number;
@@ -51,7 +52,7 @@ export type State = {
 };
 
 export type Action =
-  | { type: 'START_GAME'; mode: Mode; names: string[]; size: Size; turnSeconds: TurnSeconds; spread: Spread; seed: number }
+  | { type: 'START_GAME'; mode: Mode; names: string[]; size: Size; turnSeconds: TurnSeconds; spread: Spread; rounds?: number; seed: number }
   | { type: 'START_TURN'; now: number }
   | { type: 'PAUSE'; now: number }
   | { type: 'RESUME'; now: number }
@@ -100,7 +101,7 @@ export function dealLadder(size: number, spread: number, recent: readonly string
 const turnMs = (s: Settings) => s.turnSeconds * 1000;
 
 export function createInitialState(): State {
-  const settings: Settings = { mode: 'teams', size: 5, turnSeconds: 60, spread: 'easy' };
+  const settings: Settings = { mode: 'teams', size: 5, turnSeconds: 60, spread: 'easy', rounds: 3 };
   return {
     version: VERSION,
     phase: 'setup',
@@ -160,6 +161,7 @@ export function reducer(state: State, action: Action): State {
         mode: action.mode,
         size: action.size,
         turnSeconds: action.turnSeconds,
+        rounds: cleanRounds(action.rounds),
         spread: action.spread,
       };
       if (pool.length < action.size) return emit(state, 'no-movies');
@@ -197,6 +199,7 @@ export function reducer(state: State, action: Action): State {
 
     case 'NEXT_TURN':
       if (state.phase !== 'roundOver') return state;
+      if (roundsDone(state.settings.rounds, (state.turn + 1) / state.teams.length)) return { ...state, phase: 'finished' };
       return dealTurn(state, action.seed, state.turn + 1);
 
     case 'END_GAME':

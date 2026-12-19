@@ -9,7 +9,7 @@ import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { breakdownRows, RoundReveal } from '@/components/game/round-reveal';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useEventToasts } from '@/components/game/use-event-toasts';
@@ -44,6 +44,7 @@ import {
   type TurnSeconds,
 } from '@/games/hot-and-cold/engine';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 const NAME = 'Hot & Cold';
@@ -114,7 +115,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   const [draft, setDraft] = useState<TeamDraft>(() =>
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
-  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds);
+  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds ?? 3);
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
   return (
     <SetupScreen
@@ -125,11 +126,12 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
       onStart={() =>
         dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, rounds, turnSeconds, seed: Math.random() })
       }>
-      <OptionRow
+      <RoundsRow
         label="Secrets"
         value={rounds}
         onChange={setRounds}
-        options={ROUND_OPTIONS.map((n) => ({ value: n, label: `${n} ${n === 1 ? 'movie' : 'movies'}` }))}
+        presets={ROUND_OPTIONS}
+        hint="One secret movie a round."
       />
       <OptionRow
         label="Turn timer"
@@ -279,7 +281,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
     onPause: (t) => dispatch({ type: 'PAUSE', now: t }),
   });
 
-  const kicker = solo ? `Secret ${state.round} of ${state.settings.rounds}` : `Secret ${state.round} · ${team.name}`;
+  const kicker = solo ? roundTitle(state.round, state.settings.rounds, 'Secret') : `Secret ${state.round} · ${team.name}`;
 
   if (state.clock.status === 'ready') {
     const hottest = [...state.board].sort((a, b) => b.temp - a.temp)[0];
@@ -287,7 +289,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
       <Screen back kicker={solo ? 'Get ready' : 'Up next'} title={NAME}>
         <Scoreboard teams={state.teams} activeId={solo ? null : team.id} />
         <ReadyCard
-          heading={`Secret ${state.round} of ${state.settings.rounds}`}
+          heading={roundTitle(state.round, state.settings.rounds, 'Secret')}
           team={team}
           solo={solo}
           hint={
@@ -436,7 +438,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
 function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) => void }) {
   const result = state.history[state.history.length - 1];
   const secret = state.secret!;
-  const last = state.round >= state.settings.rounds;
+  const last = roundsDone(state.settings.rounds, state.round);
   const detail = [
     secret.year,
     secret.hints.star,
@@ -446,7 +448,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
     .filter(Boolean)
     .join(' · ');
   return (
-    <Screen back kicker={`Secret ${state.round} of ${state.settings.rounds}`} title={NAME}>
+    <Screen back kicker={roundTitle(state.round, state.settings.rounds, 'Secret')} title={NAME}>
       {result && (
         <RoundReveal result={result} teams={state.teams} solo={state.settings.mode === 'solo'} answer={secret.title} detail={detail}>
           <T variant="caption" tone="muted">

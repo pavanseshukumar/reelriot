@@ -13,6 +13,7 @@ import { isTimeUp, isWithinTime, pauseClock, readyClock, restoreClock, resumeClo
 import { canBuyClue, type ClueKey, type ClueSource } from '../../lib/clues';
 import { award, emit, PHASES, stealSeconds, type Outcome, type Phase, type RoundRecord } from '../../lib/game';
 import type { GameEvent } from '../../lib/persist';
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { drawWithoutRepeat } from '../../lib/random';
 import { makeTeams, type Mode, type Team } from '../../lib/teams';
 import { isExactTitle, isGuessCorrect, titleKey } from '../../lib/title-match';
@@ -35,7 +36,8 @@ export const KINDS = {
   director: { start: [1], extras: [0], starCost: 30, clues: ['year', 'music'] as ClueKey[] },
 } as const;
 
-export type Settings = { mode: Mode; turnSeconds: TurnSeconds };
+/** rounds: how many before the game ends; 0 = endless. */
+export type Settings = { mode: Mode; turnSeconds: TurnSeconds; rounds: number };
 
 /* ---------- movies ---------- */
 
@@ -98,7 +100,7 @@ export type State = {
 };
 
 export type Action =
-  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; seed: number }
+  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; rounds?: number; seed: number }
   | { type: 'START_TURN'; now: number }
   | { type: 'PAUSE'; now: number }
   | { type: 'RESUME'; now: number }
@@ -123,7 +125,7 @@ export function currentPoints(state: Pick<State, 'kind' | 'extra' | 'clues' | 's
 export const canAddStar = (s: Pick<State, 'kind' | 'extra'>) => s.extra < KINDS[s.kind].extras.length;
 
 export function createInitialState(kind: Kind): State {
-  const settings: Settings = { mode: 'teams', turnSeconds: 45 };
+  const settings: Settings = { mode: 'teams', turnSeconds: 45, rounds: 5 };
   return {
     version: VERSION,
     kind,
@@ -188,7 +190,7 @@ export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
       if (!idsFor[state.kind].length) return emit(state, 'no-movies');
-      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds };
+      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds, rounds: cleanRounds(action.rounds) };
       return dealRound({ ...state, settings, teams: makeTeams(action.mode, action.names), history: [], movieId: null }, action.seed, 1, 0);
     }
 
@@ -242,6 +244,7 @@ export function reducer(state: State, action: Action): State {
 
     case 'NEXT_ROUND':
       if (state.phase !== 'roundOver') return state;
+      if (roundsDone(state.settings.rounds, state.round)) return { ...state, phase: 'finished' };
       return dealRound(state, action.seed, state.round + 1, (state.startTeam + 1) % state.teams.length);
 
     case 'END_GAME':

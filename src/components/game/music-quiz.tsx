@@ -8,7 +8,7 @@ import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TeamBadge } from '@/components/game/team-badge';
 import { TurnTimer } from '@/components/game/turn-timer';
@@ -40,6 +40,7 @@ import {
 } from '@/games/music-quiz/engine';
 import { usePartyPlay } from '@/lib/party-play';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 /** Each quiz has its own look: a studio mixing desk, or a microphone under a spotlight. */
@@ -108,7 +109,7 @@ function Setup({ state, dispatch, kind }: { state: State; dispatch: (a: Action) 
   const [draft, setDraft] = useState<TeamDraft>(() =>
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
-  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds);
+  const [rounds, setRounds] = useState<Rounds>(state.settings.rounds ?? 3);
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
   return (
     <SetupScreen
@@ -119,11 +120,12 @@ function Setup({ state, dispatch, kind }: { state: State; dispatch: (a: Action) 
       onStart={() =>
         dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, rounds, turnSeconds, seed: Math.random() })
       }>
-      <OptionRow
+      <RoundsRow
         label={draft.mode === 'solo' ? 'Songs' : 'Songs per team'}
         value={rounds}
         onChange={setRounds}
-        options={ROUND_OPTIONS.map((n) => ({ value: n, label: `${n}` }))}
+        presets={ROUND_OPTIONS}
+        hint="Every team gets one song a round."
       />
       <OptionRow
         label="Answer timer"
@@ -175,14 +177,14 @@ function PlayView({ state, dispatch, kind }: { state: State; dispatch: (a: Actio
   });
 
   if (!song) return null;
-  const kicker = `Round ${round} of ${state.settings.rounds}${solo ? '' : ` · ${team.name}`}`;
+  const kicker = `${roundTitle(round, state.settings.rounds)}${solo ? '' : ` · ${team.name}`}`;
 
   if (state.clock.status === 'ready') {
     return (
       <Screen back kicker={solo ? 'Get ready' : 'Up next'} title={look.name} accent={look.accent} right={<EndButton dispatch={dispatch} />}>
         <Scoreboard teams={state.teams} activeId={solo ? null : team.id} />
         <ReadyCard
-          heading={`Round ${round} of ${state.settings.rounds}`}
+          heading={roundTitle(round, state.settings.rounds)}
           team={team}
           solo={solo}
           accent={look.accent}
@@ -276,12 +278,12 @@ function Reveal({ state, dispatch, kind }: { state: State; dispatch: (a: Action)
   const song = songById(state.songId);
   const team = state.teams.find((t) => t.id === r?.teamId);
   const solo = state.settings.mode === 'solo';
-  const last = state.turn + 1 >= state.settings.rounds * state.teams.length;
+  const last = roundsDone(state.settings.rounds, (state.turn + 1) / state.teams.length);
   const nextTeam = state.teams[(state.turn + 1) % state.teams.length];
   if (!r || !song) return null;
   const credit = kind === 'director' ? `Sung by ${song.artist}` : `Music by ${song.composer}`;
   return (
-    <Screen back kicker={`Round ${r.round} of ${state.settings.rounds}`} title={look.name} accent={look.accent}>
+    <Screen back kicker={roundTitle(r.round, state.settings.rounds)} title={look.name} accent={look.accent}>
       <Animated.View entering={ZoomIn.springify()} style={[styles.reveal, { borderColor: look.line }]}>
         <View style={styles.verdict}>
           {r.correct ? <Check size={22} color="#86EFAC" /> : <X size={22} color="#FCA5A5" />}

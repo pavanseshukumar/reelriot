@@ -11,7 +11,7 @@ import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { breakdownRows, RoundReveal } from '@/components/game/round-reveal';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { COMMON_MESSAGES, useEventToasts } from '@/components/game/use-event-toasts';
@@ -42,6 +42,7 @@ import {
   type TurnSeconds,
 } from '@/games/poster-puzzle/engine';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 const NAME = 'Poster Puzzle';
@@ -92,19 +93,21 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
+  const [rounds, setRounds] = useState<number>(state.settings.rounds ?? 5);
   return (
     <SetupScreen
       name={NAME}
       blurb={`A Telugu movie poster, cut into tiles, swapped around and blurred. Halfway through the turn half the tiles snap back. Name it early for 100, after that for 50; each clue costs ${CLUE_COST}. Run out of time and the next team can steal. Posters come from Wikipedia, so this game needs internet.`}
       draft={draft}
       onDraft={setDraft}
-      onStart={() => dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, seed: Math.random() })}>
+      onStart={() => dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, rounds, seed: Math.random() })}>
       <OptionRow
         label="Turn timer"
         value={turnSeconds}
         onChange={setTurnSeconds}
         options={TURN_OPTIONS.map((s) => ({ value: s, label: `${s} s` }))}
       />
+      <RoundsRow value={rounds} onChange={setRounds} />
     </SetupScreen>
   );
 }
@@ -202,7 +205,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   });
 
   if (!poster) return null;
-  const roundLabel = state.steal ? 'Steal chance' : `Round ${state.round}`;
+  const roundLabel = state.steal ? 'Steal chance' : roundTitle(state.round, state.settings.rounds);
 
   if (state.clock.status === 'ready') {
     return (
@@ -366,7 +369,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
     ? [poster.year, poster.lead, poster.director && `dir. ${poster.director}`].filter(Boolean).join(' · ')
     : '';
   return (
-    <Screen back kicker={`Round ${state.round}`} title={NAME}>
+    <Screen back kicker={roundTitle(state.round, state.settings.rounds)} title={NAME}>
       {result && (
         <RoundReveal result={result} teams={state.teams} solo={state.settings.mode === 'solo'} answer={result.label} detail={detail}>
           {poster && (
@@ -382,7 +385,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
         </RoundReveal>
       )}
       <Scoreboard teams={state.teams} />
-      <Button size="hero" label="Next round" fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
+      <Button size="hero" label={roundsDone(state.settings.rounds, state.round) ? 'See results' : 'Next round'} fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
       <Button size="lg" variant="secondary" label="End game" fill onPress={() => dispatch({ type: 'END_GAME' })} />
       <T variant="caption" tone="muted" style={styles.center}>
         Poster from Wikipedia

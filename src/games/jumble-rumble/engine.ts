@@ -17,6 +17,7 @@ import {
 import { canBuyClue, type ClueKey } from '../../lib/clues';
 import { award, emit, nextIndex, PHASES, stealSeconds, type Outcome, type Phase, type RoundRecord } from '../../lib/game';
 import type { GameEvent } from '../../lib/persist';
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { drawWithoutRepeat, mulberry32, seedFrom, shuffle, shuffleChanged } from '../../lib/random';
 import { makeTeams, type Mode, type Team } from '../../lib/teams';
 
@@ -30,7 +31,8 @@ export const MIN_BASE = 20;
 /** Reveal-a-letter always leaves at least this many letters for the team. */
 export const MIN_LEFT = 2;
 
-export type Settings = { mode: Mode; turnSeconds: TurnSeconds };
+/** rounds: how many before the game ends; 0 = endless. */
+export type Settings = { mode: Mode; turnSeconds: TurnSeconds; rounds: number };
 export type Tile = { id: number; ch: string };
 
 export type State = {
@@ -61,7 +63,7 @@ export type State = {
 };
 
 export type Action =
-  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; seed: number }
+  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; rounds?: number; seed: number }
   | { type: 'START_TURN'; now: number }
   | { type: 'PAUSE'; now: number }
   | { type: 'RESUME'; now: number }
@@ -127,7 +129,7 @@ export function currentPoints(state: State, now: number) {
 }
 
 export function createInitialState(): State {
-  const settings: Settings = { mode: 'teams', turnSeconds: 45 };
+  const settings: Settings = { mode: 'teams', turnSeconds: 45, rounds: 5 };
   return {
     version: VERSION,
     phase: 'setup',
@@ -240,7 +242,7 @@ export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
       if (poolIds.length === 0) return emit(state, 'no-movies');
-      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds };
+      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds, rounds: cleanRounds(action.rounds) };
       return dealRound({ ...state, settings, teams: makeTeams(action.mode, action.names), history: [] }, action.seed, 1, 0);
     }
 
@@ -345,6 +347,7 @@ export function reducer(state: State, action: Action): State {
 
     case 'NEXT_ROUND':
       if (state.phase !== 'roundOver') return state;
+      if (roundsDone(state.settings.rounds, state.round)) return { ...state, phase: 'finished' };
       return dealRound(state, action.seed, state.round + 1, nextIndex(state.startTeam, state.teams.length));
 
     case 'END_GAME':

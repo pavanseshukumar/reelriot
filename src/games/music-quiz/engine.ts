@@ -9,15 +9,18 @@ import { filmSongs, type FilmSong } from '../../data';
 import { elapsedFraction, isTimeUp, isWithinTime, pauseClock, readyClock, restoreClock, resumeClock, startClock, type Clock } from '../../lib/clock';
 import { award, emit, PHASES, type Phase } from '../../lib/game';
 import type { GameEvent } from '../../lib/persist';
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { mulberry32, seedFrom, shuffle } from '../../lib/random';
 import { makeTeams, type Mode, type Team } from '../../lib/teams';
 
 export const VERSION = 1;
 export type Kind = 'director' | 'singer';
 export const TURN_OPTIONS = [15, 20, 30] as const;
+/** The standard choices on the setup screen (∞ and Custom sit beside them). */
 export const ROUND_OPTIONS = [3, 5, 8] as const;
 export type TurnSeconds = (typeof TURN_OPTIONS)[number];
-export type Rounds = (typeof ROUND_OPTIONS)[number];
+/** A round count, or 0 for endless (see lib/rounds). */
+export type Rounds = number;
 
 export const START_WORTH = 100;
 export const END_WORTH = 50;
@@ -215,7 +218,7 @@ export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
       if (!pools[state.kind].length) return emit(state, 'no-songs');
-      const settings: Settings = { mode: action.mode, rounds: action.rounds, turnSeconds: action.turnSeconds };
+      const settings: Settings = { mode: action.mode, rounds: cleanRounds(action.rounds), turnSeconds: action.turnSeconds };
       const base: State = { ...state, settings, teams: makeTeams(action.mode, action.names), history: [], songId: null };
       return dealTurn(base, action.seed, 0);
     }
@@ -247,8 +250,7 @@ export function reducer(state: State, action: Action): State {
 
     case 'NEXT': {
       if (state.phase !== 'roundOver') return state;
-      const total = state.settings.rounds * state.teams.length;
-      if (state.turn + 1 >= total) return emit({ ...state, phase: 'finished' }, 'game-over');
+      if (roundsDone(state.settings.rounds, (state.turn + 1) / state.teams.length)) return emit({ ...state, phase: 'finished' }, 'game-over');
       return dealTurn(state, action.seed, state.turn + 1);
     }
 

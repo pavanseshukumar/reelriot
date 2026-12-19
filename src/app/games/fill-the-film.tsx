@@ -17,7 +17,7 @@ import { ClueChips, CluePicker } from '@/components/game/clue-picker';
 import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { useEventToasts } from '@/components/game/use-event-toasts';
@@ -49,6 +49,7 @@ import {
   type TurnSeconds,
 } from '@/games/fill-the-film/engine';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 const NAME = 'Fill the Film';
@@ -72,17 +73,18 @@ export default function FillTheFilmScreen() {
     wrong: (e) => [`Not "${String(e.guess)}". Turn passes`, 'wrong'],
     timeout: (e) => [`Time's up for ${String(e.teamName)}`, 'wrong'],
     'dealt-unchained': () => ["Couldn't build chains this time, so these lists aren't chained"],
+    'new-round': (e) => [`Round ${String(e.round)}: fresh lists for everyone`, 'right'],
     'no-movies': () => ['Not enough movies to deal lists', 'wrong'],
   });
 
   if (!hydrated) return <Screen back title={NAME}>{null}</Screen>;
   if (state.phase === 'setup') return <Setup state={state} dispatch={dispatch} />;
   if (state.phase === 'finished') {
-    const rows = state.lists.flatMap((l) =>
+    const rows = [...(state.pastLists ?? []), ...state.lists].flatMap((l, li) =>
       l.entries
         .filter((e) => e.status === 'solved')
         .map((e, i) => ({
-          key: `${l.teamId}-${i}`,
+          key: `${li}-${l.teamId}-${i}`,
           label: movieById(e.movieId)?.title ?? '',
           detail: state.teams.find((t) => t.id === l.teamId)?.name ?? '',
           teamId: l.teamId,
@@ -112,6 +114,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
   );
   const [size, setSize] = useState<Size>(state.settings.size);
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
+  const [rounds, setRounds] = useState<number>(state.settings.rounds ?? 1);
   return (
     <SetupScreen
       name={NAME}
@@ -119,7 +122,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
       draft={draft}
       onDraft={setDraft}
       onStart={() =>
-        dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, size, turnSeconds, seed: Math.random() })
+        dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, size, turnSeconds, rounds, seed: Math.random() })
       }>
       <OptionRow
         label="List size"
@@ -133,6 +136,7 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
         onChange={setTurnSeconds}
         options={TURN_OPTIONS.map((s) => ({ value: s, label: s === 0 ? 'Untimed' : `${s} s` }))}
       />
+      <RoundsRow value={rounds} onChange={setRounds} presets={[1, 2, 3]} hint="Every team gets a fresh list each round." />
     </SetupScreen>
   );
 }
@@ -263,7 +267,7 @@ function Board({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
 
   if (state.clock.status === 'ready' && !state.shown) {
     return (
-      <Screen back kicker={solo ? 'Get ready' : 'Up next'} title={NAME}>
+      <Screen back kicker={`${roundTitle(state.round ?? 1, state.settings.rounds)} · ${solo ? 'Get ready' : 'Up next'}`} title={NAME}>
         <Scoreboard teams={state.teams} activeId={solo ? null : team.id} />
         <ReadyCard
           heading={`${left} ${left === 1 ? 'movie' : 'movies'} left on the list`}

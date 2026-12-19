@@ -17,6 +17,7 @@ import {
   type Clock,
 } from '../../lib/clock';
 import type { GameEvent } from '../../lib/persist';
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { drawWithoutRepeat } from '../../lib/random';
 import { makeTeams, type Mode, type Team } from '../../lib/teams';
 import { isExactTitle, isGuessCorrect, titleKey } from '../../lib/title-match';
@@ -34,7 +35,8 @@ const MAX_WRONG = 12;
 
 export type Phase = 'setup' | 'playing' | 'roundOver' | 'finished';
 export type Outcome = 'solved' | 'unsolved' | 'revealed';
-export type Settings = { mode: Mode; turnSeconds: TurnSeconds };
+/** rounds: how many before the game ends; 0 = endless. */
+export type Settings = { mode: Mode; turnSeconds: TurnSeconds; rounds: number };
 
 export type RoundRecord = {
   round: number;
@@ -67,7 +69,7 @@ export type State = {
 };
 
 export type Action =
-  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; seed: number }
+  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; rounds?: number; seed: number }
   | { type: 'START_TURN'; now: number }
   | { type: 'PAUSE'; now: number }
   | { type: 'RESUME'; now: number }
@@ -89,7 +91,7 @@ export function puzzleById(id: string | null | undefined): EmojiMovie | null {
 const turnMs = (s: Settings, steal: boolean) => (steal ? Math.ceil(s.turnSeconds / 2) : s.turnSeconds) * 1000;
 
 export function createInitialState(): State {
-  const settings: Settings = { mode: 'teams', turnSeconds: 45 };
+  const settings: Settings = { mode: 'teams', turnSeconds: 45, rounds: 5 };
   return {
     version: VERSION,
     phase: 'setup',
@@ -169,7 +171,7 @@ export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
       if (deckIds.length === 0) return emit(state, 'no-puzzles');
-      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds };
+      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds, rounds: cleanRounds(action.rounds) };
       const base: State = { ...state, settings, teams: makeTeams(action.mode, action.names), history: [], puzzleId: null };
       return dealRound(base, action.seed, 1, 0);
     }
@@ -228,6 +230,7 @@ export function reducer(state: State, action: Action): State {
 
     case 'NEXT_ROUND': {
       if (state.phase !== 'roundOver') return state;
+      if (roundsDone(state.settings.rounds, state.round)) return { ...state, phase: 'finished' };
       const startTeam = (state.startTeam + 1) % state.teams.length;
       return dealRound(state, action.seed, state.round + 1, startTeam);
     }

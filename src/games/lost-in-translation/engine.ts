@@ -11,12 +11,15 @@ import { pauseClock, readyClock, restoreClock, resumeClock, startClock, isTimeUp
 import { canBuyClue, type ClueKey } from '../../lib/clues';
 import { award, emit, PHASES, type Phase } from '../../lib/game';
 import type { GameEvent } from '../../lib/persist';
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { drawWithoutRepeat } from '../../lib/random';
 import { makeTeams, type Mode, type Team } from '../../lib/teams';
 
 export const VERSION = 1;
+/** The standard choices on the setup screen (∞ and Custom sit beside them). */
 export const ROUND_OPTIONS = [3, 5, 8] as const;
-export type Rounds = (typeof ROUND_OPTIONS)[number];
+/** A round count, or 0 for endless (see lib/rounds). */
+export type Rounds = number;
 export const TURN_OPTIONS = [15, 20, 30] as const;
 export type TurnSeconds = (typeof TURN_OPTIONS)[number];
 
@@ -125,7 +128,7 @@ export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
       if (!titleIds.length) return emit(state, 'no-titles');
-      const settings: Settings = { mode: action.mode, rounds: action.rounds, turnSeconds: action.turnSeconds };
+      const settings: Settings = { mode: action.mode, rounds: cleanRounds(action.rounds), turnSeconds: action.turnSeconds };
       return dealTurn({ ...state, settings, teams: makeTeams(action.mode, action.names), history: [], itemId: null }, action.seed, 0);
     }
 
@@ -158,7 +161,7 @@ export function reducer(state: State, action: Action): State {
       const judged: State = { ...state, teams: award(state.teams, team.id, points), history: [...state.history, record] };
       const event = action.correct ? 'right' : 'missed';
       const extra = { teamName: team.name, points };
-      if (state.turn + 1 >= state.settings.rounds * state.teams.length) return emit({ ...judged, phase: 'finished' }, event, extra);
+      if (roundsDone(state.settings.rounds, (state.turn + 1) / state.teams.length)) return emit({ ...judged, phase: 'finished' }, event, extra);
       return emit(dealTurn(judged, action.seed, state.turn + 1), event, extra);
     }
 

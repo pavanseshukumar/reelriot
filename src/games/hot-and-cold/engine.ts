@@ -7,15 +7,18 @@ import pool from '../../data/hotcold-pool.json';
 import { isTimeUp, pauseClock, readyClock, restoreClock, resumeClock, startClock, type Clock } from '../../lib/clock';
 import { award, emit, PHASES, type Phase, type RoundRecord } from '../../lib/game';
 import type { GameEvent } from '../../lib/persist';
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { mulberry32, seedFrom, shuffle } from '../../lib/random';
 import { makeTeams, type Mode, type Team } from '../../lib/teams';
 import { titleKey } from '../../lib/title-match';
 
 export const VERSION = 1;
 export const TURN_OPTIONS = [20, 30, 45] as const;
+/** The standard choices on the setup screen (∞ and Custom sit beside them). */
 export const ROUND_OPTIONS = [1, 3, 5] as const;
 export type TurnSeconds = (typeof TURN_OPTIONS)[number];
-export type Rounds = (typeof ROUND_OPTIONS)[number];
+/** A round count, or 0 for endless (see lib/rounds). */
+export type Rounds = number;
 
 export const MAX_POT = 100;
 export const MIN_POT = 20;
@@ -317,7 +320,7 @@ function endRound(state: State, outcome: RoundRecord['outcome'], teamId: string 
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
-      const settings: Settings = { mode: action.mode, rounds: action.rounds, turnSeconds: action.turnSeconds };
+      const settings: Settings = { mode: action.mode, rounds: cleanRounds(action.rounds), turnSeconds: action.turnSeconds };
       const teams = makeTeams(action.mode, action.names);
       const base: State = { ...state, settings, teams, history: [], clock: readyClock(turnMs(settings)) };
       const next = dealRound(base, action.seed, 1);
@@ -385,7 +388,7 @@ export function reducer(state: State, action: Action): State {
 
     case 'NEXT_ROUND': {
       if (state.phase !== 'roundOver') return state;
-      if (state.round >= state.settings.rounds) return emit({ ...state, phase: 'finished' }, 'game-over');
+      if (roundsDone(state.settings.rounds, state.round)) return emit({ ...state, phase: 'finished' }, 'game-over');
       return dealRound(state, action.seed, state.round + 1);
     }
 

@@ -13,6 +13,9 @@ import { movieById as jumbleMovie, type State as JumbleState } from '../games/ju
 import { titleById, type State as LitState } from '../games/lost-in-translation/engine';
 import type { State as LinkState } from '../games/missing-link/engine';
 import type { State as QuizState } from '../games/music-quiz/engine';
+import { filmById as oddFilm, personName } from '../games/missing-link/engine';
+import type { State as OddState } from '../games/odd-one-out/engine';
+import { movieById as plotMovie, type State as PlotState } from '../games/plot-call/engine';
 import { SIZE_OPTIONS as FILL_SIZES, type State as FillState } from '../games/fill-the-film/engine';
 import { posterById, type State as PosterState } from '../games/poster-puzzle/engine';
 import {
@@ -231,6 +234,40 @@ export const PARTY_GAMES: PartyGame[] = [
     settings: (turnSeconds) => ({ turnSeconds, rounds: 1 }),
     answer: (s) => titleById((s as LitState).itemId)?.title ?? null,
     how: 'Same English title for everyone. Type the Telugu original.',
+  },
+  {
+    slug: 'odd-one-out',
+    times: [30, 45, 60],
+    defaultTime: 45,
+    defaultRounds: 5,
+    roundMs: clocked,
+    settings: (turnSeconds) => ({ turnSeconds }),
+    solved: (s) => ((s as OddState).history.at(-1)?.points ?? 0) > 0,
+    answer: (s) => {
+      const p = (s as OddState).puzzle;
+      return p ? `${personName(p.person)} · odd one: ${oddFilm(p.oddId)?.title ?? ''}` : null;
+    },
+    how: 'Same four movies for everyone. Tap the odd one out; the link is revealed after.',
+  },
+  {
+    slug: 'the-gist',
+    times: [30, 45, 60],
+    defaultTime: 45,
+    defaultRounds: 5,
+    roundMs: clocked,
+    settings: (turnSeconds) => ({ turnSeconds }),
+    answer: (s) => plotMovie((s as PlotState).movieId)?.title ?? null,
+    how: 'Same story for everyone. Name the movie; reading on costs points.',
+  },
+  {
+    slug: 'cast-list',
+    times: [30, 45, 60],
+    defaultTime: 45,
+    defaultRounds: 5,
+    roundMs: clocked,
+    settings: (turnSeconds) => ({ turnSeconds }),
+    answer: (s) => plotMovie((s as PlotState).movieId)?.title ?? null,
+    how: 'Same characters for everyone. Name the movie on as few names as you can.',
   },
 ];
 

@@ -10,7 +10,7 @@ import { ReadyCard } from '@/components/game/ready-card';
 import { Results } from '@/components/game/results';
 import { breakdownRows, RoundReveal } from '@/components/game/round-reveal';
 import { Scoreboard } from '@/components/game/scoreboard';
-import { OptionRow, SetupScreen } from '@/components/game/setup-screen';
+import { OptionRow, RoundsRow, SetupScreen } from '@/components/game/setup-screen';
 import { draftFromTeams, type TeamDraft } from '@/components/game/team-setup';
 import { TurnTimer } from '@/components/game/turn-timer';
 import { COMMON_MESSAGES, useEventToasts } from '@/components/game/use-event-toasts';
@@ -37,6 +37,7 @@ import {
   type TurnSeconds,
 } from '@/games/tune-in/engine';
 import { usePersistentReducer } from '@/lib/persist';
+import { roundsDone, roundTitle } from '@/lib/rounds';
 import { color, font, radius, space } from '@/theme/tokens';
 
 const NAME = 'Tune In';
@@ -86,19 +87,21 @@ function Setup({ state, dispatch }: { state: State; dispatch: (a: Action) => voi
     draftFromTeams(state.settings.mode, state.settings.mode === 'teams' ? state.teams.map((t) => t.name) : []),
   );
   const [turnSeconds, setTurnSeconds] = useState<TurnSeconds>(state.settings.turnSeconds);
+  const [rounds, setRounds] = useState<number>(state.settings.rounds ?? 5);
   return (
     <SetupScreen
       name={NAME}
       blurb={`Hear a 30-second clip of a Telugu film song and name the movie (not the song). Play and pause as you like: name it within 5 seconds of clip for 100, 10 for 75, 20 for 50, after that 25. The clue costs ${CLUE_COST}. Run out of time and the next team can steal. Clips stream from iTunes, so this needs internet.`}
       draft={draft}
       onDraft={setDraft}
-      onStart={() => dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, seed: Math.random() })}>
+      onStart={() => dispatch({ type: 'START_GAME', mode: draft.mode, names: draft.names, turnSeconds, rounds, seed: Math.random() })}>
       <OptionRow
         label="Turn timer"
         value={turnSeconds}
         onChange={setTurnSeconds}
         options={TURN_OPTIONS.map((s) => ({ value: s, label: `${s} s` }))}
       />
+      <RoundsRow value={rounds} onChange={setRounds} />
     </SetupScreen>
   );
 }
@@ -163,7 +166,7 @@ function PlayView({ state, dispatch }: { state: State; dispatch: (a: Action) => 
   }, [second, state.heard, dispatch]);
 
   if (!song) return null;
-  const roundLabel = state.steal ? 'Steal chance' : `Round ${state.round}`;
+  const roundLabel = state.steal ? 'Steal chance' : roundTitle(state.round, state.settings.rounds);
 
   if (state.clock.status === 'ready') {
     return (
@@ -318,7 +321,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
   const result = state.history[state.history.length - 1];
   const song = songById(state.songId);
   return (
-    <Screen back kicker={`Round ${state.round}`} title={NAME}>
+    <Screen back kicker={roundTitle(state.round, state.settings.rounds)} title={NAME}>
       {result && song && (
         <RoundReveal
           result={result}
@@ -332,7 +335,7 @@ function RoundOver({ state, dispatch }: { state: State; dispatch: (a: Action) =>
         </RoundReveal>
       )}
       <Scoreboard teams={state.teams} />
-      <Button size="hero" label="Next round" fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
+      <Button size="hero" label={roundsDone(state.settings.rounds, state.round) ? 'See results' : 'Next round'} fill onPress={() => dispatch({ type: 'NEXT_ROUND', seed: Math.random() })} />
       <Button size="lg" variant="secondary" label="End game" fill onPress={() => dispatch({ type: 'END_GAME' })} />
       <T variant="caption" tone="muted" style={styles.center}>
         Clip and artwork from iTunes

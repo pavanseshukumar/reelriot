@@ -9,6 +9,8 @@ import * as hotCold from '../games/hot-and-cold/engine';
 import * as jumble from '../games/jumble-rumble/engine';
 import * as lit from '../games/lost-in-translation/engine';
 import * as link from '../games/missing-link/engine';
+import * as odd from '../games/odd-one-out/engine';
+import * as plot from '../games/plot-call/engine';
 import * as quiz from '../games/music-quiz/engine';
 import * as poster from '../games/poster-puzzle/engine';
 import * as ladder from '../games/release-ladder/engine';
@@ -63,6 +65,9 @@ const ENGINES: Record<string, Engine> = {
   'directors-cut': { reducer: castCall.reducer as never, create: () => castCall.createInitialState('director') },
   'missing-link': { reducer: link.reducer as never, create: link.createInitialState },
   'lost-in-translation': { reducer: lit.reducer as never, create: lit.createInitialState },
+  'odd-one-out': { reducer: odd.reducer as never, create: odd.createInitialState },
+  'the-gist': { reducer: plot.reducer as never, create: () => plot.createInitialState('gist') },
+  'cast-list': { reducer: plot.reducer as never, create: () => plot.createInitialState('cast') },
 };
 
 /** What a phone holds at the start of a round: the earlier rounds' deals replayed, then this one. */
@@ -81,7 +86,8 @@ function phoneState(slug: string, seeds: number[], round: number, name: string) 
 const comparable = (s: PlayState) => JSON.stringify({ ...s, teams: s.teams.map((t) => ({ ...t, name: '' })) });
 
 test('every hub game can be played in a party', () => {
-  assert.equal(PARTY_GAMES.length, 14);
+  // Every hub game but Hum It, which needs one hummer and a room full of guessers.
+  assert.equal(PARTY_GAMES.length, 17);
   for (const g of PARTY_GAMES) {
     assert.ok(ENGINES[g.slug], g.slug);
     assert.equal(clampRounds(g.defaultRounds), g.defaultRounds, g.slug);

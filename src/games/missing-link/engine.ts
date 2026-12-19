@@ -10,6 +10,7 @@ import hotColdPool from '../../data/hotcold-pool.json';
 import { isTimeUp, isWithinTime, pauseClock, readyClock, restoreClock, resumeClock, startClock, type Clock } from '../../lib/clock';
 import { award, emit, PHASES, stealSeconds, type Outcome, type Phase, type RoundRecord } from '../../lib/game';
 import type { GameEvent } from '../../lib/persist';
+import { cleanRounds, roundsDone } from '../../lib/rounds';
 import { drawWithoutRepeat, mulberry32, seedFrom, shuffle } from '../../lib/random';
 import { makeTeams, type Mode, type Team } from '../../lib/teams';
 import { isGuessCorrect, titleKey } from '../../lib/title-match';
@@ -33,7 +34,8 @@ const FAMOUS_LINKS = 5;
 export type Role = 'actor' | 'director' | 'composer';
 export type Hint = 'role' | 'initials';
 export const HINTS: readonly Hint[] = ['role', 'initials'];
-export type Settings = { mode: Mode; turnSeconds: TurnSeconds };
+/** rounds: how many before the game ends; 0 = endless. */
+export type Settings = { mode: Mode; turnSeconds: TurnSeconds; rounds: number };
 
 /* ---------- people and films ---------- */
 
@@ -73,6 +75,10 @@ const candidates = buildCandidates();
 const candidateById = new Map(candidates.map((c) => [c.id, c]));
 const candidateIds = candidates.map((c) => c.id);
 export const candidateCount = candidateIds.length;
+/** Every playable link (role:person), for games built on the same people. */
+export const linkIds: readonly string[] = candidateIds;
+/** Well-known films (Odd One Out draws its odd film from these). */
+export const famousFilmIds: readonly string[] = films.filter((m) => m.links >= FAMOUS_LINKS).map((m) => m.id);
 
 export type Puzzle = { linkId: string; person: string; role: Role; films: string[] };
 
@@ -157,7 +163,7 @@ export type State = {
 };
 
 export type Action =
-  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; seed: number }
+  | { type: 'START_GAME'; mode: Mode; names: string[]; turnSeconds: TurnSeconds; rounds?: number; seed: number }
   | { type: 'START_TURN'; now: number }
   | { type: 'PAUSE'; now: number }
   | { type: 'RESUME'; now: number }
@@ -178,7 +184,7 @@ export function currentPoints(state: Pick<State, 'hints' | 'steal'>) {
 }
 
 export function createInitialState(): State {
-  const settings: Settings = { mode: 'teams', turnSeconds: 45 };
+  const settings: Settings = { mode: 'teams', turnSeconds: 45, rounds: 5 };
   return {
     version: VERSION,
     phase: 'setup',
@@ -242,7 +248,7 @@ export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'START_GAME': {
       if (!candidateIds.length) return emit(state, 'no-puzzles');
-      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds };
+      const settings: Settings = { mode: action.mode, turnSeconds: action.turnSeconds, rounds: cleanRounds(action.rounds) };
       return dealRound({ ...state, settings, teams: makeTeams(action.mode, action.names), history: [], puzzle: null }, action.seed, 1, 0);
     }
 
@@ -291,6 +297,7 @@ export function reducer(state: State, action: Action): State {
 
     case 'NEXT_ROUND':
       if (state.phase !== 'roundOver') return state;
+      if (roundsDone(state.settings.rounds, state.round)) return { ...state, phase: 'finished' };
       return dealRound(state, action.seed, state.round + 1, (state.startTeam + 1) % state.teams.length);
 
     case 'END_GAME':
